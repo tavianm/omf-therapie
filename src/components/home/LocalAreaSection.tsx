@@ -1,12 +1,12 @@
 import { Car, MapPin, Video } from "lucide-react";
+import { CABINET, CABINET_ADDRESS } from '../../config/cabinet';
 
 const MODES = [
   {
     Icon: MapPin,
-    title: "En cabinet à Montpellier",
-    description:
-      "Je vous reçois au 1086 Avenue Albert Einstein, 34000 Montpellier — accessible depuis le centre-ville et les communes voisines.",
-    note: "Parking gratuit sur place.",
+    title: "En cabinet à Castelnau-le-Lez",
+    description: `${CABINET_ADDRESS}. Consultations les mardis et mercredis sur rendez-vous.`,
+    note: CABINET.access,
   },
   {
     Icon: Video,
@@ -22,7 +22,7 @@ export default function LocalAreaSection() {
     <section aria-label="Modalités de consultation" className="py-12 bg-sage-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className="text-xl font-serif font-semibold text-sage-800 mb-8 text-center">
-          Thérapeute à Montpellier — en cabinet ou en visio
+          Consultations en cabinet ou en visio
         </h2>
         <div className="grid sm:grid-cols-2 gap-6">
           {MODES.map(({ Icon, title, description, note }) => (

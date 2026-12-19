@@ -22,6 +22,7 @@ import {
   Section,
   Text,
 } from '@react-email/components';
+import { CABINET_ADDRESS } from '../config/cabinet';
 import type { ReactNode } from 'react';
 
 // ---------------------------------------------------------------------------
@@ -203,7 +204,7 @@ export function BaseLayout({ preview, children }: BaseLayoutProps) {
             </Text>
 
             <Text style={styles.footerAddress}>
-              1086 Av. Albert Einstein, 34000 Montpellier
+              {CABINET_ADDRESS}
             </Text>
 
             <Text style={styles.footerAddress}>

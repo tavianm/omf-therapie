@@ -81,7 +81,7 @@ imageUrl: "https://images.pexels.com/photos/3759657/pexels-photo-3759657.jpeg"
 
 <h2>Consultation pour l'anxiété à Montpellier</h2>
 
-<p>J'accompagne les personnes souffrant d'anxiété, de stress chronique et de troubles apparentés dans mon cabinet du <strong>1086 Avenue Albert Einstein, 34000 Montpellier</strong>. Je reçois également les patients de Castelnau-le-Lez, Lattes, Pérols et des communes voisines de l'Hérault.</p>
+<p>J'accompagne les personnes souffrant d'anxiété, de stress chronique et de troubles apparentés au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>. Je reçois également les patients de Castelnau-le-Lez, Lattes, Pérols et des communes voisines de l'Hérault.</p>
 
 <p>Mon approche TCCE s'adapte à ce que vous traversez, avec des séances qui peuvent mêler compréhension des mécanismes anxieux, travail sur les pensées, techniques de relaxation et exposition progressive lorsque c'est pertinent. Si vous souhaitez prendre rendez-vous ou poser une première question, vous pouvez utiliser le <a href="/contact">formulaire de contact</a>.</p>
 

@@ -38,7 +38,7 @@ Guide complet pour démarrer, développer et tester le projet en local avec Dock
 
 - **PostgREST + nginx** simule l'API Supabase : le SDK `@supabase/supabase-js` envoie ses requêtes à `SUPABASE_DATABASE_URL/rest/v1/` — nginx relaie vers PostgREST.
 - **Mailpit** capture tous les emails sortants (Resend remplacé par nodemailer/SMTP local) — aucun mail n'est envoyé à de vrais destinataires.
-- **Google Calendar mock** : `GOOGLE_CALENDAR_MOCK=true` génère des créneaux fictifs les mercredis, sans appel à l'API Google.
+- **Google Calendar mock** : `GOOGLE_CALENDAR_MOCK=true` génère des créneaux fictifs les mardis et mercredis, sans appel à l'API Google.
 
 ---
 
@@ -142,7 +142,7 @@ STRIPE_SUCCESS_URL=http://localhost:4321/rdv/merci
 MOCK_WEBHOOK_TOKEN=
 
 # ── Google Calendar (mode mock) ──────────────────────────────────
-# true = créneaux fictifs les mercredis, aucun appel API Google
+# true = créneaux fictifs les mardis et mercredis, aucun appel API Google
 GOOGLE_CALENDAR_MOCK=true
 GOOGLE_SERVICE_ACCOUNT_EMAIL=mock@example.iam.gserviceaccount.com
 GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nmock\n-----END PRIVATE KEY-----"
@@ -294,7 +294,7 @@ Ouvrir Mailpit : **http://localhost:8025**. Vérifier que `SMTP_HOST=localhost` 
 
 ### Les créneaux de RDV sont vides
 
-Vérifier `GOOGLE_CALENDAR_MOCK=true` dans `.env`. En mode mock, seuls les **mercredis** ont des créneaux disponibles.
+Vérifier `GOOGLE_CALENDAR_MOCK=true` dans `.env`. En mode mock, seuls les **mardis et mercredis** ont des créneaux disponibles.
 
 ### Stripe — paiements non fonctionnels
 

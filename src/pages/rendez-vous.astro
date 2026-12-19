@@ -9,44 +9,16 @@
  */
 import Layout from '../layouts/Layout.astro';
 import BookingWizard from '../components/booking/BookingWizard';
+import { buildLocalBusinessSchema } from '../utils/schema';
 import {
   BOOKING_OPEN,
   BOOKING_SLOTS_RESUME_HINT,
 } from '../config/booking.config';
 
-const canonicalUrl = new URL('/rendez-vous', Astro.site).href;
+const canonicalUrl = new URL('/rendez-vous/', Astro.site).href;
 
 const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'HealthAndBeautyBusiness',
-  name: 'OMF Thérapie — Oriane Montabonnet',
-  url: 'https://omf-therapie.fr',
-  telephone: '',
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'FR',
-  },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Wednesday'],
-      opens: '08:00',
-      closes: '19:00',
-    },
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Thursday', 'Friday'],
-      opens: '08:00',
-      closes: '19:00',
-      description: 'Téléconsultation uniquement',
-    },
-  ],
-  hasMap: '',
-  priceRange: '€€',
-  description:
-    'Thérapie individuelle, de couple et familiale. Séances en présentiel (mercredi) et en téléconsultation.',
-  // ReserveAction advertises a working booking flow to crawlers — omitted
-  // while bookings are paused (must stay last to keep key order stable).
+  ...buildLocalBusinessSchema(),
   ...(BOOKING_OPEN
     ? {
         potentialAction: {
@@ -73,7 +45,7 @@ const jsonLd = {
 <Layout
   title="Prendre rendez-vous — OMF Thérapie"
   description={BOOKING_OPEN
-    ? 'Prenez rendez-vous en ligne pour une séance de thérapie individuelle, de couple ou familiale. Consultations en présentiel le mercredi et en téléconsultation du lundi au vendredi.'
+    ? 'Prenez rendez-vous en ligne pour une séance de thérapie individuelle, de couple ou familiale. Consultations en cabinet à Castelnau-le-Lez les mardis et mercredis, et en téléconsultation les lundis, jeudis et vendredis.'
     : `Les nouvelles demandes de rendez-vous sont en pause (congé maternité). Les créneaux reprendront ${BOOKING_SLOTS_RESUME_HINT} ; la date de réouverture des réservations en ligne n'est pas encore fixée. Oriane reste joignable par email via la page contact.`}
   canonical={canonicalUrl}
   jsonLd={jsonLd}
@@ -83,7 +55,7 @@ const jsonLd = {
       <!-- En-tête -->
       <header class="mb-10 text-center">
         <p
-          class="mb-3 text-sm font-medium uppercase tracking-widest text-sage-500"
+          class="mb-3 text-sm font-medium uppercase tracking-widest text-sage-600"
         >
           OMF Thérapie
         </p>
@@ -162,25 +134,25 @@ const jsonLd = {
       <aside class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div class="rounded-xl border border-sage-200 bg-white px-5 py-4">
           <h2
-            class="mb-1.5 text-xs font-semibold uppercase tracking-widest text-sage-500"
+            class="mb-1.5 text-xs font-semibold uppercase tracking-widest text-sage-600"
           >
             Présentiel
           </h2>
           <p class="text-sm text-sage-700">
-            📍 Cabinet — <span class="font-medium">mercredi uniquement</span>
+            📍 Cabinet à Castelnau-le-Lez — <span class="font-medium">mardi et mercredi</span>
           </p>
-          <p class="mt-0.5 text-xs text-sage-500">8h–12h et 14h–19h</p>
+          <p class="mt-0.5 text-xs text-sage-600">8h–12h et 14h–19h</p>
         </div>
         <div class="rounded-xl border border-sage-200 bg-white px-5 py-4">
           <h2
-            class="mb-1.5 text-xs font-semibold uppercase tracking-widest text-sage-500"
+            class="mb-1.5 text-xs font-semibold uppercase tracking-widest text-sage-600"
           >
             Téléconsultation
           </h2>
           <p class="text-sm text-sage-700">
-            💻 En ligne — <span class="font-medium">lundi au vendredi</span>
+            💻 En ligne — <span class="font-medium">lundi, jeudi et vendredi</span>
           </p>
-          <p class="mt-0.5 text-xs text-sage-500">Prépaiement Stripe requis</p>
+          <p class="mt-0.5 text-xs text-sage-600">Prépaiement Stripe requis</p>
         </div>
       </aside>
     </div>

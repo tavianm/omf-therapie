@@ -12,8 +12,8 @@ Toute variation (abréviations, fautes, formats différents) affaiblit le signal
 | Champ | Valeur exacte |
 |-------|---------------|
 | **Nom** | Oriane Montabonnet — Psychopraticienne |
-| **Adresse ligne 1** | 1086 Avenue Albert Einstein |
-| **Ville + Code postal** | 34000 Montpellier |
+| **Adresse ligne 1** | Cabinet EnCorps, Castel Med Park, 1 allée des Meulières |
+| **Ville + Code postal** | 34170 Castelnau-le-Lez |
 | **Pays** | France |
 | **Téléphone** | 06 50 33 18 53 |
 | **Téléphone (format intl.)** | +33 6 50 33 18 53 |
@@ -50,7 +50,7 @@ Toute variation (abréviations, fautes, formats différents) affaiblit le signal
 ### 2.4 PagesJaunes.fr ⭐⭐⭐ (à mettre à jour si déjà présente)
 - **URL** : https://www.pagesjaunes.fr/pro/espace-pro
 - **Type** : Gratuit
-- **Action** : Réclamer/créer la fiche et vérifier que l'adresse est EXACTEMENT : `1086 Avenue Albert Einstein, 34000 Montpellier`
+- **Action** : Réclamer/créer la fiche et vérifier que l'adresse est EXACTEMENT : `Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez`
 - **Points clés** : Signal local majeur utilisé par Google pour vérifier le NAP
 - **Estimation** : 20 minutes
 
@@ -68,7 +68,7 @@ Toute variation (abréviations, fautes, formats différents) affaiblit le signal
 - [ ] **Nom exact** : `Oriane Montabonnet — Psychopraticienne` (cohérent avec le NAP)
 - [ ] **Catégorie principale** : Psychothérapeute (ou la catégorie disponible la plus proche)
 - [ ] **Catégories secondaires** : Thérapeute, Conseil en santé mentale (si disponibles)
-- [ ] **Adresse** : `1086 Avenue Albert Einstein, 34000 Montpellier` ← vérifier l'orthographe exacte
+- [ ] **Adresse** : `Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez` ← vérifier l'orthographe exacte
 - [ ] **Téléphone** : `06 50 33 18 53`
 - [ ] **Site web** : `https://omf-therapie.fr`
 - [ ] **Horaires** : À jour (heures d'ouverture du cabinet)
@@ -80,7 +80,7 @@ Utiliser cette description (max 750 caractères, optimisée pour les mots-clés 
 ```
 Psychopraticienne TCCE à Montpellier, Oriane Montabonnet vous accompagne en 
 thérapie individuelle, de couple, familiale et dans la gestion de l'anxiété 
-et des troubles alimentaires. Cabinet situé au 1086 Avenue Albert Einstein. 
+et des troubles alimentaires. Consultations sur rendez-vous les mardis et mercredis au Cabinet EnCorps à Castelnau-le-Lez.
 Consultations en présentiel et en visioconférence. Premier entretien disponible 
 rapidement. Approche bienveillante, centrée sur votre bien-être et vos objectifs.
 ```
@@ -108,7 +108,7 @@ rapidement. Approche bienveillante, centrée sur votre bien-être et vos objecti
 
 ### 3.6 Questions & Réponses GBP
 Ajouter ces Q&A dans la section "Questions fréquentes" du GBP :
-- *Proposez-vous des consultations en visioconférence ?* → Oui, en plus des consultations en cabinet à Montpellier.
+- *Proposez-vous des consultations en visioconférence ?* → Oui, en plus des consultations en cabinet à Castelnau-le-Lez.
 - *Acceptez-vous les nouvelles demandes ?* → Oui, contactez-moi via le formulaire ou par téléphone.
 - *Vos séances sont-elles remboursées ?* → Pas par la Sécu, mais certaines mutuelles proposent un remboursement partiel.
 

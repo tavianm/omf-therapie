@@ -97,7 +97,7 @@ Rappelez-vous : prendre soin de sa santé mentale n'est pas un luxe, c'est une n
 
 ## Thérapeute à Montpellier : commencer votre démarche
 
-Si cet article vous a donné envie de franchir le pas, je vous reçois en cabinet au **1086 Avenue Albert Einstein, 34000 Montpellier**. J'accompagne les habitants de Montpellier et des communes voisines (Castelnau-le-Lez, Lattes, Pérols, Juvignac, Grabels, Clapiers) dans leur parcours thérapeutique, qu'il soit individuel, de couple ou familial. N'hésitez pas à me contacter au **06 50 33 18 53** pour un premier rendez-vous.
+Si cet article vous a donné envie de franchir le pas, je vous reçois en cabinet au **Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez**. J'accompagne les habitants de Montpellier et des communes voisines (Castelnau-le-Lez, Lattes, Pérols, Juvignac, Grabels, Clapiers) dans leur parcours thérapeutique, qu'il soit individuel, de couple ou familial. N'hésitez pas à me contacter au **06 50 33 18 53** pour un premier rendez-vous.
 
 <p>Si vous souffrez de stress chronique ou d'anxiété, découvrez aussi <a href="/services/anxiete-montpellier" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à l'accompagnement de l'anxiété à Montpellier</a>.</p>
 

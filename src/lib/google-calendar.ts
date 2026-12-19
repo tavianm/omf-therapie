@@ -14,6 +14,7 @@ import {
   DAY_HALF_PERIODS,
   DAY_HALVES,
   cabinetEligibility,
+  isDefaultCabinetWeekday,
   type DayHalf,
 } from './appointment-eligibility.js';
 import { isCalendarMockEnabled } from './mock-mode.server.js';
@@ -234,7 +235,7 @@ async function resolveCalendarId(explicit?: string): Promise<string> {
 const TIMEZONE = 'Europe/Paris';
 
 /** Délai minimum avant un créneau proposable (24h en ms) */
-const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
+export const MIN_NOTICE_MS = 24 * 60 * 60 * 1000;
 
 // ---------------------------------------------------------------------------
 // Authentification Google
@@ -604,10 +605,10 @@ export function generateSlotsForRange(input: GenerateSlotsInput): TimeSlot[] {
 
     // Jours ouvrés uniquement (lundi–vendredi)
     if (weekday >= 1 && weekday <= 5) {
-      const isWednesday = weekday === 3;
+      const isDefaultCabinetDay = isDefaultCabinetWeekday(weekday);
       const dateKey = formatDate(currentDay);
       const manualPeriods = input.manualSlots.get(dateKey) ?? EMPTY_PERIOD_SET;
-      const cabinet = cabinetEligibility(isWednesday, manualPeriods);
+      const cabinet = cabinetEligibility(isDefaultCabinetDay, manualPeriods);
 
       const { year, month, day } = toParisLocalParts(currentDay);
 
@@ -990,7 +991,7 @@ export async function getAvailableSlots(
     );
 
     // Mock = pas de Google Calendar : on réutilise le même moteur de génération
-    // que la production (cabinet = mercredi, visio = inverse), sans slots manuels.
+    // que la production (cabinet = mardi/mercredi, visio = inverse), sans slots manuels.
     // Avantage : le mock respecte la même règle métier que la prod, plus de
     // logique dupliquée ni de dérive entre les deux chemins.
     const candidates = generateSlotsForRange({

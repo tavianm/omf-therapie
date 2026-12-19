@@ -4,7 +4,7 @@
  *   - les portes de validation de prise de rendez-vous (API create / admin / report).
  *
  * Centraliser la règle ici évite la dérive : la validation ne peut plus durcir
- * « mercredi uniquement » en ignorant les `manual_time_slots`.
+ * « mardi/mercredi uniquement » en ignorant les `manual_time_slots`.
  */
 import type { Period } from '@/types/manual-slots';
 import { fetchManualSlots } from './manual-slots.js';
@@ -33,29 +33,33 @@ export const DAY_HALF_PERIODS: Record<DayHalf, { startHour: number; endHour: num
 
 export const DAY_HALVES: readonly DayHalf[] = ['morning', 'afternoon'];
 
+export function isDefaultCabinetWeekday(weekday: number): boolean {
+  return weekday === 2 || weekday === 3;
+}
+
 // ---------------------------------------------------------------------------
-// Règle d'éligibilité (additive, manuel par-dessus mercredi)
+// Règle d'éligibilité (additive, manuel par-dessus mardi/mercredi)
 // ---------------------------------------------------------------------------
 
 /**
  * Éligibilité cabinet par demi-journée :
  *
- *   cabinet-eligible(period) = mercredi OU manual_slot couvre la période
+ *   cabinet-eligible(period) = mardi/mercredi OU manual_slot couvre la période
  *
  * Le modèle est **additif** : un manual_slot ajoute des demi-journées cabinet
- * par-dessus le mercredi par défaut, sans jamais le retirer.
+ * par-dessus mardi/mercredi par défaut, sans jamais les retirer.
  *
- * @param isWednesday    true si le jour est mercredi (cabinet par défaut)
+ * @param isDefaultCabinetDay true si le jour est mardi ou mercredi (cabinet par défaut)
  * @param manualPeriods  périodes couvertes par au moins un manual_slot ce jour
  */
 export function cabinetEligibility(
-  isWednesday: boolean,
+  isDefaultCabinetDay: boolean,
   manualPeriods: Set<Period>,
 ): Record<DayHalf, boolean> {
   const allDay = manualPeriods.has('all_day');
   return {
-    morning: isWednesday || allDay || manualPeriods.has('morning'),
-    afternoon: isWednesday || allDay || manualPeriods.has('afternoon'),
+    morning: isDefaultCabinetDay || allDay || manualPeriods.has('morning'),
+    afternoon: isDefaultCabinetDay || allDay || manualPeriods.has('afternoon'),
   };
 }
 
@@ -106,7 +110,8 @@ export async function fetchManualPeriodsForDate(isoDate: string): Promise<Set<Pe
  * des créneaux proposés au patient.
  */
 export async function isCabinetEligibleSlot(isoDate: string): Promise<boolean> {
-  const isWednesday = getParisISOWeekday(new Date(isoDate)) === 3;
+  const weekday = getParisISOWeekday(new Date(isoDate));
+  const isDefaultCabinetDay = isDefaultCabinetWeekday(weekday);
   const manualPeriods = await fetchManualPeriodsForDate(isoDate);
-  return cabinetEligibility(isWednesday, manualPeriods)[dayHalfFor(isoDate)];
+  return cabinetEligibility(isDefaultCabinetDay, manualPeriods)[dayHalfFor(isoDate)];
 }

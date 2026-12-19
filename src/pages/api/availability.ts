@@ -1,13 +1,13 @@
 /**
  * GET /api/availability
  *
- * Retourne les créneaux disponibles pour la prise de rendez-vous sur
- * les N prochaines semaines en interrogeant Google Calendar Freebusy.
+ * Returns available appointments from Google Calendar and the booking database.
  *
  * Query params :
  *   - mode      : "in-person" | "video"  (obligatoire)
  *   - duration  : "60" | "90"            (obligatoire, en minutes)
  *   - weeks     : "1"–"8"               (optionnel, défaut 4)
+ *   - scope     : "public"              (facultatif, fenêtre ancrée au premier créneau)
  */
 
 import type { APIRoute } from 'astro';
@@ -17,6 +17,7 @@ import {
   filterSlotsByBusy,
   getAvailableSlots,
   GoogleCalendarError,
+  MIN_NOTICE_MS,
   type AppointmentDuration,
   type AppointmentMode,
   type TimeSlot,
@@ -24,6 +25,7 @@ import {
 import { supabaseAdmin } from '@/lib/supabase';
 import { getSchedulingSettings } from '@/lib/scheduling-settings';
 import type { SchedulingSettings } from '@/types/scheduling-settings';
+import { shiftParisDay } from '@/utils/date';
 import {
   BLOCKING_STATUSES,
   VALID_DURATIONS,
@@ -45,6 +47,14 @@ export const prerender = false;
 const MIN_WEEKS = 1;
 const MAX_WEEKS = 8;
 const DEFAULT_WEEKS = 4;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const DAYS_PER_WEEK = 7;
+const PARIS_DATE = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Paris',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
 
 // ---------------------------------------------------------------------------
 // DB busy periods
@@ -53,6 +63,7 @@ const DEFAULT_WEEKS = 4;
 async function fetchDbBusyPeriods(
   from: Date,
   to: Date,
+  strict = false,
 ): Promise<Array<{ start: string; end: string }>> {
   const [appointmentsResult, schedulingSettings] = await Promise.all([
     supabaseAdmin
@@ -86,6 +97,7 @@ async function fetchDbBusyPeriods(
 
   if (error) {
     console.error('[api/availability] Erreur DB busy periods :', error.message);
+    if (strict) throw new Error('Database availability unavailable');
     return []; // dégradation gracieuse — pas pire qu'avant ce fix (AC-5)
   }
 
@@ -220,10 +232,51 @@ export const GET: APIRoute = async ({ request }) => {
 
   // --- Calcul de la plage de dates ---
   const now = new Date();
-  const endDate = new Date(now.getTime() + weeks * 7 * 24 * 60 * 60 * 1000);
+  const endDate = new Date(now.getTime() + weeks * DAYS_PER_WEEK * DAY_MS);
 
   // --- Appel Google Calendar (+ DB busy periods en parallèle) ---
   try {
+    if (params.get('scope') === 'public') {
+      // The first bookable slot must fall within eight weeks. The display
+      // window is four Paris calendar weeks from that slot's date.
+      const horizon = now.getTime() + MAX_WEEKS * DAYS_PER_WEEK * DAY_MS;
+      const rangeStart = new Date(now);
+      rangeStart.setUTCHours(0, 0, 0, 0);
+      // Include a full last UTC day so the daily cache covers every request's horizon.
+      const rangeEnd = new Date(rangeStart.getTime() + (MAX_WEEKS * DAYS_PER_WEEK + 1) * DAY_MS);
+      const key = `public:${mode}:${duration}:${rangeStart.toISOString().slice(0, 10)}`;
+      const [dbBusy, cached] = await Promise.all([
+        fetchDbBusyPeriods(rangeStart, rangeEnd, true),
+        getCachedAvailability(key),
+      ]);
+      const primary = cached ?? await getAvailableSlots(rangeStart, rangeEnd, duration, mode, []);
+      if (!cached) await setCachedAvailability(key, primary).catch(() => 'failed');
+      const minimumStart = now.getTime() + MIN_NOTICE_MS;
+      const currentCandidates = filterSlotsByBusy(primary, dbBusy).filter(slot => {
+        const start = new Date(slot.start).getTime();
+        return slot.available && start >= minimumStart && start < rangeEnd.getTime();
+      }).sort((a, b) => a.start.localeCompare(b.start));
+      const firstSlot = currentCandidates[0];
+      if (!firstSlot || new Date(firstSlot.start).getTime() >= horizon) return jsonSuccess([]);
+
+      const firstDay = PARIS_DATE.format(new Date(firstSlot.start));
+      const endDay = shiftParisDay(firstDay, DEFAULT_WEEKS * DAYS_PER_WEEK);
+      let all = currentCandidates;
+      if (PARIS_DATE.format(rangeEnd) < endDay) {
+        // UTC midnight also covers the preceding Paris evening. The final
+        // filter below enforces the exclusive Paris date boundary.
+        const extensionEnd = new Date(`${endDay}T00:00:00Z`);
+        const [extensionBusy, extension] = await Promise.all([
+          fetchDbBusyPeriods(rangeEnd, extensionEnd, true),
+          getAvailableSlots(rangeEnd, extensionEnd, duration, mode, []),
+        ]);
+        all = all.concat(filterSlotsByBusy(extension, extensionBusy).filter(slot => {
+          const start = new Date(slot.start).getTime();
+          return slot.available && start >= rangeEnd.getTime() && start < extensionEnd.getTime();
+        }));
+      }
+      return jsonSuccess(all.filter(slot => PARIS_DATE.format(new Date(slot.start)) < endDay));
+    }
     const cacheKey = buildAvailabilityCacheKey(mode, duration, weeks, now);
     const dbBusy = await fetchDbBusyPeriods(now, endDate);
     const cached = await getCachedAvailability(cacheKey);

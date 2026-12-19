@@ -1069,7 +1069,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     // busy overlap on Wednesday morning), and the expected payloads are
     // computed by an INDEPENDENT oracle below — plain UTC+1 arithmetic per
     // the spec (half-days 08:00–12:00 / 14:00–19:00 Paris, 30-min grid,
-    // 24 h notice, cabinet = mercredi ∪ manual, video = inverse, busy =
+    // 24 h notice, cabinet = Tuesday and Wednesday plus manual, video = inverse, busy =
     // strict overlap) — NOT by the production engine. If the cron ignored
     // manual slots or busy periods, expected ≠ actual.
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -1132,12 +1132,12 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
           .slice(0, 10);
         const weekday = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
         if (weekday === 0 || weekday === 6) continue; // Mon–Fri only
-        const wed = weekday === 3;
+        const cabinetDay = weekday === 2 || weekday === 3;
         const periods = MANUAL[dateStr] ?? [];
         const cabinet = {
-          morning: wed || periods.includes('all_day') || periods.includes('morning'),
+          morning: cabinetDay || periods.includes('all_day') || periods.includes('morning'),
           afternoon:
-            wed || periods.includes('all_day') || periods.includes('afternoon'),
+            cabinetDay || periods.includes('all_day') || periods.includes('afternoon'),
         };
         for (const { half, start, end } of HALVES) {
           const eligible = mode === 'in-person' ? cabinet[half] : !cabinet[half];

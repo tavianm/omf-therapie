@@ -23,6 +23,8 @@ const MON_MORNING = '2026-06-15T07:00:00.000Z';
 const MON_AFTERNOON = '2026-06-15T13:00:00.000Z';
 const TUE_MORNING = '2026-06-16T07:00:00.000Z';
 const WED_MORNING = '2026-06-17T07:00:00.000Z';
+const TUE_AFTERNOON = '2026-06-16T13:00:00.000Z';
+const WED_AFTERNOON = '2026-06-17T13:00:00.000Z';
 
 function record(date: string, period: Period): ManualTimeSlot {
   return {
@@ -46,11 +48,7 @@ beforeEach(() => {
 describe('cabinetEligibility — additive rule', () => {
   const empty = new Set<Period>();
 
-  it('treats Wednesday as cabinet-eligible both halves by default', () => {
-    expect(cabinetEligibility(true, empty)).toEqual({ morning: true, afternoon: true });
-  });
-
-  it('is not eligible on a non-Wednesday day without manual slots', () => {
+  it('is not eligible on a non-default day without manual slots', () => {
     expect(cabinetEligibility(false, empty)).toEqual({ morning: false, afternoon: false });
   });
 
@@ -78,6 +76,12 @@ describe('dayHalfFor', () => {
 describe('isCabinetEligibleSlot — booking validation gate', () => {
   it('allows in-person on Wednesday without manual slots', async () => {
     expect(await isCabinetEligibleSlot(WED_MORNING)).toBe(true);
+    expect(await isCabinetEligibleSlot(WED_AFTERNOON)).toBe(true);
+  });
+
+  it('allows in-person on Tuesday without manual slots', async () => {
+    expect(await isCabinetEligibleSlot(TUE_MORNING)).toBe(true);
+    expect(await isCabinetEligibleSlot(TUE_AFTERNOON)).toBe(true);
   });
 
   it('rejects in-person on Monday without manual slots', async () => {

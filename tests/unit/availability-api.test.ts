@@ -201,6 +201,56 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
+describe('GET /api/availability — public booking window', () => {
+  it('finds a distant first slot and extends the displayed window', async () => {
+    const far = { start: '2026-08-03T08:00:00.000Z', end: '2026-08-03T09:00:00.000Z', available: true };
+    const later = { start: '2026-08-17T08:00:00.000Z', end: '2026-08-17T09:00:00.000Z', available: true };
+    h.getAvailableSlots.mockResolvedValueOnce([far]).mockResolvedValueOnce([later]);
+    const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
+    expect(result.slots).toEqual([far, later]);
+    expect(h.getAvailableSlots).toHaveBeenCalledTimes(2);
+  });
+
+  it('filters occupied cached slots before finding the first date', async () => {
+    seedDbBusyAppointment();
+    h.cachedSlots = [BUSY_OVERLAPPED_SLOT, FREE_SLOT];
+    const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
+    expect(result.slots).toEqual([FREE_SLOT]);
+    expect(h.getAvailableSlots).not.toHaveBeenCalled();
+  });
+
+  it('returns an empty result when no candidate exists within eight weeks', async () => {
+    h.getAvailableSlots.mockResolvedValue([]);
+    const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
+    expect(result.slots).toEqual([]);
+    expect(h.getAvailableSlots).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not report an empty calendar when the database fails', async () => {
+    h.appointmentsError = { message: 'unavailable' };
+    const response = await callGet('mode=video&duration=60&scope=public');
+    expect(response.status).toBe(500);
+  });
+
+  it('reapplies the 24-hour notice to cached candidates', async () => {
+    h.cachedSlots = [
+      { start: '2026-06-16T08:59:00.000Z', end: '2026-06-16T09:59:00.000Z', available: true },
+      FREE_SLOT,
+    ];
+    const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
+    expect(result.slots).toEqual([FREE_SLOT]);
+  });
+
+  it('keeps only the appropriate side of the extension boundary', async () => {
+    const first = { start: '2026-08-03T08:00:00.000Z', end: '2026-08-03T09:00:00.000Z', available: true };
+    const before = { start: '2026-08-10T23:00:00.000Z', end: '2026-08-11T00:00:00.000Z', available: true };
+    const after = { start: '2026-08-11T08:00:00.000Z', end: '2026-08-11T09:00:00.000Z', available: true };
+    h.getAvailableSlots.mockResolvedValueOnce([first, before, after]).mockResolvedValueOnce([before, after]);
+    const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
+    expect(result.slots).toEqual([first, before, after]);
+  });
+});
+
 // ===========================================================================
 // 200 happy path — shape, headers, Google seam args, cache write
 // ===========================================================================

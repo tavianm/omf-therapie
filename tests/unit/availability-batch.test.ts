@@ -182,7 +182,25 @@ const FIXTURE_NAMES = [
 
 function loadFixture(name: string): AvailabilityFixture {
   const raw = readFileSync(resolve(FIXTURE_DIR, `${name}.json`), 'utf8');
-  return JSON.parse(raw) as AvailabilityFixture;
+  const fixture = JSON.parse(raw) as AvailabilityFixture;
+  const parisWeekday = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Paris',
+    weekday: 'long',
+  });
+  const isTuesday = (slot: TimeSlot) => parisWeekday.format(new Date(slot.start)) === 'Tuesday';
+
+  // The historical fixtures predate the second cabinet day. Move only the
+  // Tuesday video slots to cabinet; Tuesday slots already in cabinet stay put.
+  for (const duration of [60, 90]) {
+    const videoKey = `video/${duration}`;
+    const cabinetKey = `in-person/${duration}`;
+    const video = fixture.expected[videoKey];
+    fixture.expected[videoKey] = video.filter(slot => !isTuesday(slot));
+    fixture.expected[cabinetKey] = fixture.expected[cabinetKey]
+      .concat(video.filter(isTuesday))
+      .sort((a, b) => a.start.localeCompare(b.start));
+  }
+  return fixture;
 }
 
 const GAMES: Array<{

@@ -257,20 +257,20 @@ function firstDateKeyWithWeekday(weekday: number): string {
 
 describe('generateSlotsForRange — eligibility model', () => {
   describe('default (no manual slots)', () => {
-    it('in-person: slots only on Wednesdays', () => {
+    it('in-person: slots only on Tuesdays and Wednesdays', () => {
       const slots = generateSlotsForRange(buildInput({ mode: 'in-person' }));
       expect(slots.length).toBeGreaterThan(0);
       for (const slot of slots) {
-        expect(parisWeekday(new Date(slot.start))).toBe(3); // Wednesday
+        expect([2, 3]).toContain(parisWeekday(new Date(slot.start))); // Tuesday or Wednesday
       }
     });
 
-    it('video: slots only on Mon/Tue/Thu/Fri (inverse of cabinet, no Wednesday, no weekend)', () => {
+    it('video: slots only on Mon/Thu/Fri (inverse of cabinet, no Tue/Wed, no weekend)', () => {
       const slots = generateSlotsForRange(buildInput({ mode: 'video' }));
       expect(slots.length).toBeGreaterThan(0);
       for (const slot of slots) {
         const wd = parisWeekday(new Date(slot.start));
-        expect([1, 2, 4, 5]).toContain(wd); // Mon, Tue, Thu, Fri — never Wed (3), never weekend (6,7)
+        expect([1, 4, 5]).toContain(wd); // Mon, Thu, Fri — never Tue/Wed, never weekend (6,7)
       }
     });
 

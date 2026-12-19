@@ -4,11 +4,11 @@ import {
   COMPANY_NAME,
   CONTACT_INFO,
   GBP_PROFILE_URL,
-  GEO_COORDINATES,
   OWNER_IMAGE,
   SITE_URL,
   SOCIAL_LINKS,
 } from '../config/global.config';
+import { CABINET, CABINET_MAP_URL } from '../config/cabinet';
 import type { BlogPost } from '../types/blog';
 
 export interface FAQItem {
@@ -17,6 +17,14 @@ export interface FAQItem {
 }
 
 const SAME_AS = [...SOCIAL_LINKS.map((l) => l.url), GBP_PROFILE_URL];
+const CABINET_POSTAL_ADDRESS = {
+  '@type': 'PostalAddress',
+  name: `${CABINET.name}, ${CABINET.building}`,
+  streetAddress: CABINET.street,
+  addressLocality: CABINET.city,
+  postalCode: CABINET.postalCode,
+  addressCountry: 'FR',
+};
 
 const FRENCH_MONTHS: Record<string, string> = {
   janvier: '01',
@@ -53,21 +61,11 @@ export function buildLocalBusinessSchema(): Record<string, unknown> {
     priceRange: '€€',
     telephone: CONTACT_INFO.phoneE164,
     email: CONTACT_INFO.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '1086 Av. Albert Einstein',
-      addressLocality: 'Montpellier',
-      postalCode: '34000',
-      addressCountry: 'FR',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: GEO_COORDINATES.latitude,
-      longitude: GEO_COORDINATES.longitude,
-    },
+    address: CABINET_POSTAL_ADDRESS,
+    hasMap: CABINET_MAP_URL,
     openingHoursSpecification: BUSINESS_HOURS.hours.map((h) => ({
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      dayOfWeek: ['Tuesday', 'Wednesday'],
       opens: h.start.replace('h', ':00'),
       closes: h.end.replace('h', ':00'),
     })),
@@ -170,13 +168,7 @@ export function buildServiceSchema(
       name: COMPANY_NAME,
       url: SITE_URL,
       telephone: CONTACT_INFO.phoneE164,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '1086 Av. Albert Einstein',
-        addressLocality: 'Montpellier',
-        postalCode: '34000',
-        addressCountry: 'FR',
-      },
+      address: CABINET_POSTAL_ADDRESS,
     },
   };
 }
@@ -231,24 +223,24 @@ export function buildWebSiteSchema(): Record<string, unknown> {
 export const FAQ_ITEMS: FAQItem[] = [
   {
     question:
-      "Où se situe le cabinet d'Oriane Montabonnet, thérapeute à Montpellier ?",
+      "Où se situe le cabinet d'Oriane Montabonnet à Castelnau-le-Lez ?",
     answer:
-      'Mon cabinet est situé au 1086 Avenue Albert Einstein, 34000 Montpellier, facilement accessible depuis Castelnau-le-Lez, Lattes, Pérols et les communes voisines.',
+      `Je vous reçois au ${CONTACT_INFO.address}, les mardis et mercredis sur rendez-vous. ${CABINET.access}`,
   },
   {
     question:
-      'Comment prendre rendez-vous chez Oriane Montabonnet, thérapeute à Montpellier ?',
+      'Comment prendre rendez-vous chez Oriane Montabonnet ?',
     answer:
-      'Vous pouvez me contacter par téléphone au 06 50 33 18 53 ou via le formulaire de contact sur omf-therapie.fr.',
+      `Vous pouvez prendre rendez-vous sur ${SITE_URL}/rendez-vous/ ou me contacter au ${CONTACT_INFO.phone}.`,
   },
   {
     question:
-      'Quelles thérapies sont proposées à Montpellier par Oriane Montabonnet ?',
+      'Quelles thérapies sont proposées au cabinet ?',
     answer:
-      "Je propose des accompagnements individuels, de couple et familiaux à Montpellier, incluant la gestion du stress, de l'anxiété, le développement personnel et le bien-être émotionnel.",
+      "Je propose des accompagnements individuels, de couple et familiaux à Castelnau-le-Lez, près de Montpellier, incluant la gestion du stress, de l'anxiété, le développement personnel et le bien-être émotionnel.",
   },
   {
-    question: "Quels sont les tarifs d'une séance de thérapie à Montpellier ?",
+    question: "Quels sont les tarifs d'une séance de thérapie ?",
     answer:
       'Les tarifs varient selon le type de séance. Consultez la page Tarifs sur omf-therapie.fr pour connaître les honoraires en vigueur.',
   },
@@ -256,11 +248,11 @@ export const FAQ_ITEMS: FAQItem[] = [
     question:
       'Oriane Montabonnet accompagne-t-elle les patients de Castelnau-le-Lez, Lattes, Pérols et des communes voisines ?',
     answer:
-      'Oui, mon cabinet de Montpellier est facilement accessible depuis Castelnau-le-Lez, Lattes, Pérols, Juvignac, Grabels et Clapiers.',
+      'Oui, mon cabinet de Castelnau-le-Lez accueille aussi les patients de Montpellier, de Lattes, de Pérols, de Juvignac, de Grabels et de Clapiers.',
   },
   {
     question:
-      'La thérapie individuelle à Montpellier est-elle remboursée par la sécurité sociale ?',
+      'La thérapie individuelle est-elle remboursée par la Sécurité sociale ?',
     answer:
       'Mes séances ne sont pas remboursées par la Sécurité sociale. Certaines mutuelles proposent cependant une prise en charge partielle — renseignez-vous auprès de la vôtre.',
   },

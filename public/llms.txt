@@ -1,4 +1,4 @@
-# OMF Thérapie — Cabinet de Psychopraticienne à Montpellier
+# OMF Thérapie — Cabinet de Psychopraticienne à Castelnau-le-Lez
 
 > Ce fichier est destiné aux agents IA et LLM pour une indexation précise du site.
 
@@ -7,9 +7,10 @@
 **Praticienne :** Oriane Montabonnet  
 **Titre :** Psychopraticienne (approche TCCE — Thérapies Comportementales, Cognitives et Émotionnelles)  
 **Statut légal :** Praticienne en psychothérapie non réglementée — pas de numéro ADELI/RPPS  
-**Cabinet :** 1086 Avenue Albert Einstein, 34000 Montpellier, France  
-**Horaires :** Lundi–Vendredi, 8h–12h et 14h–19h  
-**Téléphone :** +33 6 46 90 77 52  
+- **Cabinet :** Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez, France
+- **Accès :** Tramway ligne 2, arrêt Georges-Pompidou. Parking gratuit à proximité.
+- **Horaires :** Cabinet les mardis et mercredis, sur rendez-vous
+- **Téléphone :** +33 6 50 33 18 53
 **Site :** https://omf-therapie.fr  
 
 ## Services proposés
@@ -24,7 +25,7 @@
 - Séance individuelle (55 min) : 65 €  
 - Séance couple/famille (55 min) : 80 €  
 - Non remboursée Sécurité sociale. Certaines mutuelles peuvent rembourser partiellement.  
-- Prise de RDV en ligne : https://www.psychologue.net/cabinets/oriane-montabonnet  
+- Prise de RDV en ligne : https://omf-therapie.fr/rendez-vous/
 
 ## Pages principales
 
@@ -39,7 +40,7 @@
 
 ## Zone géographique
 
-Cabinet situé à Montpellier (Hérault, 34). Rayonnement sur :
+Cabinet situé à Castelnau-le-Lez (Hérault, 34). Rayonnement sur :
 Montpellier, Castelnau-le-Lez, Lattes, Pérols, Palavas-les-Flots, Saint-Jean-de-Védas,
 Jacou, Vendargues, Baillargues, Mauguio, Lunel.
 

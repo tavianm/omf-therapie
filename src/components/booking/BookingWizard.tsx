@@ -168,8 +168,8 @@ function StepIndicator({ currentStep }: { currentStep: BookingStep }) {
                     flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold
                     transition-all duration-200
                     ${isDone ? 'bg-sage-600 text-white' : ''}
-                    ${isActive ? 'text-white ring-2 ring-offset-2' : ''}
-                    ${!isDone && !isActive ? 'bg-sage-100 text-sage-400' : ''}
+                    ${isActive ? 'text-sage-900 ring-2 ring-offset-2' : ''}
+                    ${!isDone && !isActive ? 'bg-sage-100 text-sage-600' : ''}
                   `}
                   style={isActive ? { backgroundColor: ACCENT, outlineColor: ACCENT } : undefined}
                 >
@@ -187,7 +187,7 @@ function StepIndicator({ currentStep }: { currentStep: BookingStep }) {
                     </>
                   )}
                 </span>
-                <span className={`text-xs font-medium ${isActive ? 'block text-sage-800' : 'hidden sm:block text-sage-400'}`}>
+                <span className={`text-xs font-medium ${isActive ? 'block text-sage-800' : 'hidden sm:block text-sage-600'}`}>
                   {step.label}
                 </span>
               </div>
@@ -231,8 +231,8 @@ function TypeModeStep({
   ];
 
   const modes: { value: 'in-person' | 'video'; label: string; desc: string }[] = [
-    { value: 'in-person', label: 'Présentiel', desc: 'Mercredi uniquement — au cabinet' },
-    { value: 'video', label: 'Téléconsultation', desc: 'Lundi au vendredi — en ligne' },
+    { value: 'in-person', label: 'Présentiel', desc: 'Mardi et mercredi au cabinet' },
+    { value: 'video', label: 'Téléconsultation', desc: 'Lundi, jeudi et vendredi en ligne' },
   ];
 
   return (
@@ -262,7 +262,7 @@ function TypeModeStep({
             >
               <TypeIcon value={type.value} />
               <span className="text-sm font-semibold text-sage-800">{type.label}</span>
-              <span className="text-xs text-sage-500">{type.desc}</span>
+              <span className="text-xs text-sage-600">{type.desc}</span>
             </button>
           ))}
         </div>
@@ -292,7 +292,7 @@ function TypeModeStep({
             >
               <ModeIcon value={mode.value} />
               <span className="text-sm font-semibold text-sage-800">{mode.label}</span>
-              <span className="text-xs text-sage-500">{mode.desc}</span>
+              <span className="text-xs text-sage-600">{mode.desc}</span>
             </button>
           ))}
         </div>
@@ -340,7 +340,7 @@ function TypeModeStep({
         />
         <span className="text-sm text-sage-700">
           C'est ma <span className="font-semibold">première consultation</span>
-          <span className="ml-1 text-xs text-sage-500">(−15€ de réduction)</span>
+          <span className="ml-1 text-xs text-sage-600">(−15€ de réduction)</span>
         </span>
       </label>
 
@@ -351,7 +351,7 @@ function TypeModeStep({
           style={{ backgroundColor: `${ACCENT}15`, border: `1.5px solid ${ACCENT}40` }}
         >
           <span className="text-sm font-medium text-sage-700">Tarif estimé</span>
-          <span className="text-lg font-bold text-sage-800" style={{ color: ACCENT }}>
+          <span className="text-lg font-bold text-sage-800">
             {pricingLabel}
           </span>
         </div>
@@ -365,7 +365,7 @@ function TypeModeStep({
           disabled={!isValid}
           className={`
             inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold
-            text-white transition-all duration-150
+            text-sage-900 transition-all duration-150
             focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2
             disabled:cursor-not-allowed disabled:opacity-40
           `}
@@ -409,7 +409,7 @@ function DatetimeStep({
     setFetchError(null);
 
     fetch(
-      `/api/availability/?mode=${state.appointment_mode}&duration=${state.duration}&weeks=4`,
+      `/api/availability/?mode=${state.appointment_mode}&duration=${state.duration}&scope=public`,
     )
       .then(res => {
         if (!res.ok) throw new Error('Impossible de charger les disponibilités.');
@@ -466,9 +466,9 @@ function DatetimeStep({
         {!isLoading && !fetchError && groups.length === 0 && (
           <div className="rounded-xl border border-sage-200 bg-sage-50 px-5 py-8 text-center">
             <p className="text-sm text-sage-600">
-              Aucun créneau disponible dans les 4 prochaines semaines.
+              Aucun créneau disponible dans les 8 prochaines semaines.
             </p>
-            <p className="mt-1 text-xs text-sage-500">
+            <p className="mt-1 text-xs text-sage-600">
               Vous pouvez nous contacter directement pour trouver un arrangement.
             </p>
           </div>
@@ -499,7 +499,7 @@ function DatetimeStep({
                          rounded-lg border-2 px-3 py-2 text-sm font-medium transition-all duration-150
                          focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2
                          ${isSelected
-                           ? 'text-white shadow-xs'
+                           ? 'text-sage-900 shadow-xs'
                            : 'border-sage-200 bg-white text-sage-700 hover:border-sage-400 hover:bg-sage-50'
                          }
                        `}
@@ -532,7 +532,7 @@ function DatetimeStep({
           type="button"
           onClick={nextStep}
           disabled={!isValid}
-          className="inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-sage-900 transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
           style={{ backgroundColor: ACCENT }}
         >
           Continuer
@@ -566,7 +566,7 @@ function PatientInfoStep({
   const MAX_REASON = 1500;
 
   const inputClass = (value: string) =>
-    `w-full rounded-xl border-2 px-4 py-2.5 text-sm text-sage-800 placeholder:text-sage-400
+    `w-full rounded-xl border-2 px-4 py-2.5 text-sm text-sage-800 placeholder:text-sage-600
      transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-sage-600
      ${value.length > 0 ? 'border-sage-300' : 'border-sage-200'} bg-white`;
 
@@ -625,7 +625,7 @@ function PatientInfoStep({
           placeholder="06 12 34 56 78"
           className={inputClass(state.patient_phone)}
         />
-        <p className="mt-1 text-xs text-sage-500">Format français : 06 xx xx xx xx ou +33 6 xx xx xx xx</p>
+        <p className="mt-1 text-xs text-sage-600">Format français : 06 xx xx xx xx ou +33 6 xx xx xx xx</p>
       </div>
 
       {/* Code postal + Ville (sur 2 colonnes) */}
@@ -678,13 +678,13 @@ function PatientInfoStep({
           placeholder="Décrivez brièvement ce qui vous amène à consulter..."
           className={`${inputClass(state.patient_reason)} resize-none`}
         />
-        <div className="mt-1 flex justify-between text-xs text-sage-500">
+        <div className="mt-1 flex justify-between text-xs text-sage-600">
           <span>Minimum 10 caractères</span>
           <span className={reasonLength > MAX_REASON ? 'text-red-500' : ''}>
             {reasonLength} / {MAX_REASON}
           </span>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-sage-400">
+        <p className="mt-2 text-xs leading-relaxed text-sage-600">
           Si vous traversez une période financière difficile (RSA, ASS, études, chômage…), n'hésitez pas à le mentionner ici — un tarif adapté peut être proposé.
         </p>
       </div>
@@ -705,7 +705,7 @@ function PatientInfoStep({
           type="button"
           onClick={nextStep}
           disabled={!isValid}
-          className="inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-sage-900 transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
           style={{ backgroundColor: ACCENT }}
         >
           Vérifier
@@ -754,7 +754,7 @@ function ReviewStep({
 
       {/* Bloc séance */}
       <section className="rounded-xl border border-sage-200 bg-white p-5 shadow-xs">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-sage-500">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-sage-600">
           Séance
         </h3>
         <div className="divide-y divide-sage-100">
@@ -777,7 +777,7 @@ function ReviewStep({
           {pricingLabel && (
             <div className="flex items-center gap-3 py-2.5 text-sm">
               <span className="w-36 shrink-0 font-medium text-sage-600">Tarif</span>
-              <span className="font-semibold text-sage-800" style={{ color: ACCENT }}>
+              <span className="font-semibold text-sage-800">
                 {pricingLabel}
               </span>
             </div>
@@ -787,7 +787,7 @@ function ReviewStep({
 
       {/* Bloc patient */}
       <section className="rounded-xl border border-sage-200 bg-white p-5 shadow-xs">
-        <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-sage-500">
+        <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-sage-600">
           Vos informations
         </h3>
         <div className="divide-y divide-sage-100">
@@ -848,7 +848,7 @@ function ReviewStep({
           type="button"
           onClick={submitBooking}
           disabled={state.isSubmitting}
-          className="inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-white transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl px-6 py-2.5 text-sm font-semibold text-sage-900 transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           style={{ backgroundColor: ACCENT }}
         >
           {state.isSubmitting ? (
