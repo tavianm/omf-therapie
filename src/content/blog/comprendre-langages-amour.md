@@ -61,9 +61,9 @@ Posez-vous (et à votre partenaire) ces deux questions :
 
 Les réponses révèlent souvent des décalages... mais aussi un point de départ précieux pour **réapprendre à se rencontrer**.
 
-<p>Pour en savoir plus sur l'accompagnement que je propose à Montpellier, découvrez <a href="/services/therapie-de-couple" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à la thérapie de couple</a>.</p>
+<p>Pour en savoir plus sur mon accompagnement, découvrez <a href="/services/therapie-de-couple" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à la thérapie de couple</a>.</p>
 
 <div class="mt-8 p-6 bg-sage-50 rounded-xl border border-sage-200">
   <p class="text-sage-800 font-semibold mb-2">Envie d'aller plus loin ?</p>
-  <p class="text-sage-700 mb-4">Je vous accompagne à Montpellier ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
+  <p class="text-sage-700 mb-4">Je vous reçois à Castelnau-le-Lez, près de Montpellier, ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
 </div>

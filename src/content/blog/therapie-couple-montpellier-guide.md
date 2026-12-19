@@ -68,13 +68,13 @@ imageUrl: "https://images.pexels.com/photos/5217833/pexels-photo-5217833.jpeg"
 
 <p>Le nombre de séances varie beaucoup selon les couples. Certains trouvent un nouvel élan en quelques mois, d'autres ont besoin d'un temps plus long pour réparer, comprendre ou décider. Là encore, rien n'est imposé : le rythme se construit avec vous.</p>
 
-<h2>Prendre rendez-vous pour une thérapie de couple à Montpellier</h2>
+<h2>Prendre rendez-vous pour une thérapie de couple près de Montpellier</h2>
 
-<p>Je reçois les couples au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>, les mardis et mercredis sur rendez-vous. Mon approche TCCE (Thérapies Comportementales, Cognitives et Émotionnelles) m'aide à proposer un cadre à la fois contenant, concret et profondément bienveillant, pour que chacun puisse reprendre sa place dans la relation.</p>
+<p>Je reçois les couples au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>, les mardis et mercredis sur rendez-vous. Les consultations sont proposées du lundi au vendredi, en cabinet ou en téléconsultation selon le jour. Mon approche TCCE (Thérapies Comportementales, Cognitives et Émotionnelles) m'aide à proposer un cadre à la fois contenant, concret et profondément bienveillant, pour que chacun puisse reprendre sa place dans la relation.</p>
 
 <p>Pour en savoir plus sur mon accompagnement, consultez la page <a href="/services/therapie-de-couple">thérapie de couple</a> ou <a href="/contact">prenez rendez-vous directement</a>. Le premier entretien est l'occasion de poser toutes vos questions, simplement, sans pression.</p>
 
 <div class="mt-8 p-6 bg-sage-50 rounded-xl border border-sage-200">
   <p class="text-sage-800 font-semibold mb-2">Envie d'aller plus loin ?</p>
-  <p class="text-sage-700 mb-4">Je vous accompagne à Montpellier ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
+  <p class="text-sage-700 mb-4">Je vous reçois à Castelnau-le-Lez, près de Montpellier, ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
 </div>
