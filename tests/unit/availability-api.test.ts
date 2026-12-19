@@ -216,6 +216,7 @@ describe('GET /api/availability — public booking window', () => {
     h.cachedSlots = [BUSY_OVERLAPPED_SLOT, FREE_SLOT];
     const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
     expect(result.slots).toEqual([FREE_SLOT]);
+    expect(h.getCachedAvailability).toHaveBeenCalledWith('public:video:60:2026-06-15');
     expect(h.getAvailableSlots).not.toHaveBeenCalled();
   });
 
@@ -224,6 +225,29 @@ describe('GET /api/availability — public booking window', () => {
     const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
     expect(result.slots).toEqual([]);
     expect(h.getAvailableSlots).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['just before the cutoff', '2026-08-10T08:30:00.000Z', true],
+    ['at the cutoff', '2026-08-10T09:00:00.000Z', false],
+    ['after the cutoff', '2026-08-10T12:00:00.000Z', false],
+  ])('anchors the public window only before eight weeks (%s)', async (_label, start, bookable) => {
+    const end = new Date(Date.parse(start) + 60 * 60 * 1000).toISOString();
+    const slot = { start, end, available: true };
+    h.getAvailableSlots.mockResolvedValueOnce([slot]).mockResolvedValueOnce([]);
+
+    const result = await readJson(await callGet('mode=video&duration=60&scope=public'));
+
+    expect(result.slots).toEqual(bookable ? [slot] : []);
+    expect(h.getAvailableSlots).toHaveBeenNthCalledWith(
+      1,
+      new Date('2026-06-15T00:00:00.000Z'),
+      new Date('2026-08-11T00:00:00.000Z'),
+      60,
+      'video',
+      [],
+    );
+    expect(h.getAvailableSlots).toHaveBeenCalledTimes(bookable ? 2 : 1);
   });
 
   it('does not report an empty calendar when the database fails', async () => {

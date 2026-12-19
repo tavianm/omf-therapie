@@ -15,6 +15,7 @@ import {
   DAY_HALVES,
   cabinetEligibility,
   isDefaultCabinetWeekday,
+  isPublicModeEligible,
   type DayHalf,
 } from './appointment-eligibility.js';
 import { isCalendarMockEnabled } from './mock-mode.server.js';
@@ -615,7 +616,7 @@ export function generateSlotsForRange(input: GenerateSlotsInput): TimeSlot[] {
       for (const half of DAY_HALVES) {
         const isCabinet = cabinet[half];
         // in-person = cabinet ; video = inverse du cabinet
-        const eligible = input.mode === 'in-person' ? isCabinet : !isCabinet;
+        const eligible = isPublicModeEligible(input.mode, isCabinet);
         if (!eligible) continue;
 
         slots.push(

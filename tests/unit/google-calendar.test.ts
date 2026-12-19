@@ -259,19 +259,14 @@ describe('generateSlotsForRange — eligibility model', () => {
   describe('default (no manual slots)', () => {
     it('in-person: slots only on Tuesdays and Wednesdays', () => {
       const slots = generateSlotsForRange(buildInput({ mode: 'in-person' }));
-      expect(slots.length).toBeGreaterThan(0);
-      for (const slot of slots) {
-        expect([2, 3]).toContain(parisWeekday(new Date(slot.start))); // Tuesday or Wednesday
-      }
+      const weekdays = new Set(slots.map(slot => parisWeekday(new Date(slot.start))));
+      expect(weekdays).toEqual(new Set([2, 3]));
     });
 
     it('video: slots only on Mon/Thu/Fri (inverse of cabinet, no Tue/Wed, no weekend)', () => {
       const slots = generateSlotsForRange(buildInput({ mode: 'video' }));
-      expect(slots.length).toBeGreaterThan(0);
-      for (const slot of slots) {
-        const wd = parisWeekday(new Date(slot.start));
-        expect([1, 4, 5]).toContain(wd); // Mon, Thu, Fri — never Tue/Wed, never weekend (6,7)
-      }
+      const weekdays = new Set(slots.map(slot => parisWeekday(new Date(slot.start))));
+      expect(weekdays).toEqual(new Set([1, 4, 5]));
     });
 
     it('video and in-person are strictly disjoint (no shared slot start)', () => {

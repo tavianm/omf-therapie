@@ -23,7 +23,7 @@ Full list lives in `.env.example` (shared) and `.env.local.example` (machine-loc
 The codebase degrades gracefully when secrets are placeholders — do not remove these guards:
 
 - `STRIPE_SECRET_KEY=sk_test_placeholder` → Stripe mock (no real API calls).
-- `GOOGLE_CALENDAR_MOCK=true` → fictional Wednesday slots instead of the real calendar.
+- `GOOGLE_CALENDAR_MOCK=true` → fictional in-person slots on Tuesdays and Wednesdays and video slots on Mondays, Thursdays and Fridays.
 
 ## Environment variables — Netlify functions side
 

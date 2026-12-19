@@ -27,6 +27,11 @@ import { getSchedulingSettings } from '@/lib/scheduling-settings';
 import type { SchedulingSettings } from '@/types/scheduling-settings';
 import { shiftParisDay } from '@/utils/date';
 import {
+  buildPublicAvailabilityCacheKey,
+  getPublicAvailabilityRange,
+  PUBLIC_DISPLAY_WEEKS,
+} from '@/utils/public-availability';
+import {
   BLOCKING_STATUSES,
   VALID_DURATIONS,
   VALID_MODES,
@@ -239,12 +244,8 @@ export const GET: APIRoute = async ({ request }) => {
     if (params.get('scope') === 'public') {
       // The first bookable slot must fall within eight weeks. The display
       // window is four Paris calendar weeks from that slot's date.
-      const horizon = now.getTime() + MAX_WEEKS * DAYS_PER_WEEK * DAY_MS;
-      const rangeStart = new Date(now);
-      rangeStart.setUTCHours(0, 0, 0, 0);
-      // Include a full last UTC day so the daily cache covers every request's horizon.
-      const rangeEnd = new Date(rangeStart.getTime() + (MAX_WEEKS * DAYS_PER_WEEK + 1) * DAY_MS);
-      const key = `public:${mode}:${duration}:${rangeStart.toISOString().slice(0, 10)}`;
+      const { start: rangeStart, end: rangeEnd, searchEnd } = getPublicAvailabilityRange(now);
+      const key = buildPublicAvailabilityCacheKey(mode, duration, rangeStart);
       const [dbBusy, cached] = await Promise.all([
         fetchDbBusyPeriods(rangeStart, rangeEnd, true),
         getCachedAvailability(key),
@@ -257,10 +258,10 @@ export const GET: APIRoute = async ({ request }) => {
         return slot.available && start >= minimumStart && start < rangeEnd.getTime();
       }).sort((a, b) => a.start.localeCompare(b.start));
       const firstSlot = currentCandidates[0];
-      if (!firstSlot || new Date(firstSlot.start).getTime() >= horizon) return jsonSuccess([]);
+      if (!firstSlot || new Date(firstSlot.start) >= searchEnd) return jsonSuccess([]);
 
       const firstDay = PARIS_DATE.format(new Date(firstSlot.start));
-      const endDay = shiftParisDay(firstDay, DEFAULT_WEEKS * DAYS_PER_WEEK);
+      const endDay = shiftParisDay(firstDay, PUBLIC_DISPLAY_WEEKS * DAYS_PER_WEEK);
       let all = currentCandidates;
       if (PARIS_DATE.format(rangeEnd) < endDay) {
         // UTC midnight also covers the preceding Paris evening. The final

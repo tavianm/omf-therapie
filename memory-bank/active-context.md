@@ -54,7 +54,7 @@ Issues implémentées et testées E2E (Playwright MCP) :
 - **Auth** : BetterAuth (monocompte thérapeute) — `admin@localhost.dev` / `DevPassword!LocalOnly123`
 - **Emails** : Mailpit sur `http://localhost:8025`
 - **Stripe** : mode mock local (pas de vraies clés nécessaires pour le dev)
-- **Google Calendar** : `GOOGLE_CALENDAR_MOCK=true` — créneaux fictifs les mardis et mercredis uniquement
+- **Google Calendar** : `GOOGLE_CALENDAR_MOCK=true` — créneaux fictifs en cabinet les mardis et mercredis, en visio les lundis, jeudis et vendredis
 
 ## Current Branch
 

@@ -7,6 +7,7 @@
  * « mardi/mercredi uniquement » en ignorant les `manual_time_slots`.
  */
 import type { Period } from '@/types/manual-slots';
+import type { AppointmentMode } from '@/types/appointment';
 import { fetchManualSlots } from './manual-slots.js';
 import { getParisISOWeekday, toParisDateString } from '../utils/date.js';
 
@@ -35,6 +36,10 @@ export const DAY_HALVES: readonly DayHalf[] = ['morning', 'afternoon'];
 
 export function isDefaultCabinetWeekday(weekday: number): boolean {
   return weekday === 2 || weekday === 3;
+}
+
+export function isPublicModeEligible(mode: AppointmentMode, isCabinet: boolean): boolean {
+  return mode === 'in-person' ? isCabinet : !isCabinet;
 }
 
 // ---------------------------------------------------------------------------

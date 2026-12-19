@@ -78,7 +78,7 @@ Toute variation (abréviations, fautes, formats différents) affaiblit le signal
 Utiliser cette description (max 750 caractères, optimisée pour les mots-clés locaux) :
 
 ```
-Psychopraticienne TCCE à Montpellier, Oriane Montabonnet vous accompagne en 
+Oriane Montabonnet, psychopraticienne TCCE à Castelnau-le-Lez près de Montpellier, vous accompagne en
 thérapie individuelle, de couple, familiale et dans la gestion de l'anxiété 
 et des troubles alimentaires. Consultations sur rendez-vous les mardis et mercredis au Cabinet EnCorps à Castelnau-le-Lez.
 Consultations en présentiel et en visioconférence. Premier entretien disponible 

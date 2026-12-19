@@ -357,9 +357,6 @@ import keepwarmHandler, {
   shouldRefreshToken,
   warmAvailabilityCache,
 } from '../../netlify/functions/calendar-keepwarm';
-// REAL calendar-cache (only its @netlify/blobs leaf is mocked above) — used
-// to compute the expected `available:{mode}:{duration}:4w:{weekStart}` keys.
-import { buildAvailabilityCacheKey } from '../../src/lib/calendar-cache';
 import type { TimeSlot } from '../../src/lib/google-calendar';
 
 // ---------------------------------------------------------------------------
@@ -909,13 +906,13 @@ describe('warm-up fall-through contract (B1/B2/W2)', () => {
 describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
   const WARM_MODES = ['in-person', 'video'] as const;
   const WARM_DURATIONS = [60, 90] as const;
-  const FOUR_WEEKS_MS = 28 * 24 * 3600 * 1000;
+  const PUBLIC_END = Date.parse('2027-01-12T00:00:00.000Z');
 
-  /** The 4 expected cache keys, built by the REAL calendar-cache key fn. */
+  /** The four expected public cache keys. */
   function expectedCacheKeys(from: Date): string[] {
     return WARM_MODES.flatMap(mode =>
       WARM_DURATIONS.map(duration =>
-        buildAvailabilityCacheKey(mode, duration, 4, from),
+         `public:${mode}:${duration}:${from.toISOString().slice(0, 10)}`.trim(),
       ),
     );
   }
@@ -954,7 +951,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     // ONE google_oauth_tokens select — the token step's own; the warm-up
     // performs NO token lookup of its own.
     expect(supabaseQuery).toHaveBeenCalledTimes(1);
-    // The 4 derived keys, written through the REAL calendar-cache key fn.
+    // The four public cache keys.
     expect(blobsStore.store.setJSON).toHaveBeenCalledTimes(4);
     expect(new Set(blobsStore.store.setJSON.mock.calls.map(c => c[0]))).toEqual(
       new Set(expectedCacheKeys(new Date())),
@@ -1063,9 +1060,9 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     expect(resendSend).not.toHaveBeenCalled();
   });
 
-  it('derives the 4 games from NON-EMPTY upstream data: payloads equal an INDEPENDENT oracle, ONE query with the 4-week horizon (frozen clock)', async () => {
+  it('derives the 4 games from NON-EMPTY upstream data: payloads equal an INDEPENDENT oracle, ONE query with the public horizon (frozen clock)', async () => {
     // Anti-tautology contract (revue #154): the upstream snapshot is seeded
-    // with REAL data (a manual slot that flips Tuesday morning + a Freebusy
+    // with REAL data (a manual slot that flips Thursday morning + a Freebusy
     // busy overlap on Wednesday morning), and the expected payloads are
     // computed by an INDEPENDENT oracle below — plain UTC+1 arithmetic per
     // the spec (half-days 08:00–12:00 / 14:00–19:00 Paris, 30-min grid,
@@ -1073,14 +1070,14 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     // strict overlap) — NOT by the production engine. If the cron ignored
     // manual slots or busy periods, expected ≠ actual.
     vi.useFakeTimers({ toFake: ['Date'] });
-    const NOW = new Date('2026-11-16T09:00:00.000Z'); // Monday; whole 4-week window is CET (UTC+1)
+    const NOW = new Date('2026-11-16T09:00:00.000Z'); // Monday; whole public window is CET (UTC+1)
     vi.setSystemTime(NOW);
 
     // Upstream seeds — NON-EMPTY on both snapshot stages.
-    // Manual row: Tuesday 2026-11-17 MORNING flips cabinet-eligible (video
+    // Manual row: Thursday 2026-11-19 MORNING flips cabinet-eligible (video
     // loses that half-day, in-person gains it).
     manualSlotsApi.fetchManualSlots.mockResolvedValue([
-      { slot_date: '2026-11-17', period: 'morning' },
+      { slot_date: '2026-11-19', period: 'morning' },
     ]);
     // Freebusy busy: Wednesday 2026-11-18 10:15–11:15 Paris — overlaps and
     // removes every Wednesday-morning in-person candidate ≥ the 24 h notice.
@@ -1105,7 +1102,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
       { half: 'morning', start: 8 * 60, end: 12 * 60 },
       { half: 'afternoon', start: 14 * 60, end: 19 * 60 },
     ] as const;
-    const MANUAL: Record<string, string[]> = { '2026-11-17': ['morning'] };
+    const MANUAL: Record<string, string[]> = { '2026-11-19': ['morning'] };
     const BUSY = [
       {
         start: Date.parse('2026-11-18T09:15:00.000Z'),
@@ -1116,7 +1113,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     function oracleSlots(mode: 'in-person' | 'video', duration: 60 | 90): TimeSlot[] {
       const nowMs = NOW.getTime();
       const minStart = nowMs + 24 * 3600_000;
-      const endMs = nowMs + FOUR_WEEKS_MS;
+      const endMs = PUBLIC_END;
       // Paris-midnight anchors: shift to Paris wall clock, floor to a day,
       // shift back — no Intl/timezone machinery involved.
       const firstDay = new Date(nowMs + PARIS_OFFSET_MS);
@@ -1166,13 +1163,13 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
 
     await keepwarmHandler();
 
-    const now = new Date();
-    const end = new Date(now.getTime() + FOUR_WEEKS_MS);
-    // ONE Freebusy query covering the run's exact 4-week horizon.
+    const start = new Date('2026-11-16T00:00:00.000Z');
+    const end = new Date(PUBLIC_END);
+    // ONE Freebusy query covering the run's exact public horizon.
     expect(googleMocks.freebusyQuery).toHaveBeenCalledTimes(1);
     expect(googleMocks.freebusyQuery).toHaveBeenCalledWith({
       requestBody: {
-        timeMin: now.toISOString(),
+        timeMin: start.toISOString(),
         timeMax: end.toISOString(),
         timeZone: 'Europe/Paris',
         items: [{ id: 'primary' }],
@@ -1183,7 +1180,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
 
     for (const mode of WARM_MODES) {
       for (const duration of WARM_DURATIONS) {
-        const key = buildAvailabilityCacheKey(mode, duration, 4, now);
+        const key = `public:${mode}:${duration}:2026-11-16`;
         const entry = (await blobsStore.store.get(key)) as {
           slots: TimeSlot[];
           expiresAt: number;
@@ -1206,13 +1203,13 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     // the output shape (they are also covered by the oracle equality above).
     const inPerson60 = oracleSlots('in-person', 60);
     const video60 = oracleSlots('video', 60);
-    // 1. Tuesday morning (manual) gained for in-person…
-    expect(inPerson60.some(s => s.start === '2026-11-17T09:00:00.000Z')).toBe(
+    // 1. Thursday morning (manual) gained for in-person…
+    expect(inPerson60.some(s => s.start === '2026-11-19T09:00:00.000Z')).toBe(
       true,
     );
-    // 2. …and lost for video (no Tuesday-morning video slot).
+    // 2. …and lost for video (no Thursday-morning video slot).
     expect(
-      video60.some(s => s.start.startsWith('2026-11-17T09') || s.start.startsWith('2026-11-17T10')),
+      video60.some(s => s.start.startsWith('2026-11-19T09') || s.start.startsWith('2026-11-19T10')),
     ).toBe(false);
     // 3. The Wednesday-morning busy overlap removes every candidate ≥ the
     //    notice cutoff for in-person (the busy window swallows 09:00–10:30Z).
