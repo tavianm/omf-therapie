@@ -6,8 +6,7 @@
  *   - RFC 6868 : paramètres encodés
  */
 
-/** Adresse du cabinet OMF Thérapie */
-export const CABINET_ADDRESS = '1086 Av. Albert Einstein, 34000 Montpellier';
+export { CABINET_ADDRESS } from '../config/cabinet';
 
 /** PRODID conforme RFC 5545 */
 const PRODID = '-//OMF Thérapie//Rendez-vous//FR';

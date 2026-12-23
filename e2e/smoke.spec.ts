@@ -50,10 +50,12 @@ test.describe('/rendez-vous — pause des réservations', () => {
     expect(res?.status()).toBeLessThan(400);
 
     if (BOOKING_OPEN) {
-      // Open: the wizard options are back, unchanged.
-      await expect(
-        page.getByText(/individuel|couple|familial/i).first(),
-      ).toBeVisible();
+      await expect(page.getByText('Individuelle', { exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Une petite pause' })).toHaveCount(0);
+      await expect(page.getByText('mercredi et jeudi', { exact: true })).toBeVisible();
+      const structuredData = await page.locator('script[type="application/ld+json"]').textContent();
+      expect(structuredData).toContain('ReserveAction');
+      expect(structuredData).toContain('Castelnau-le-Lez');
       return;
     }
 

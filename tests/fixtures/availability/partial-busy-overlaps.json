@@ -1,6 +1,6 @@
 {
   "scenario": "partial-busy-overlaps",
-  "description": "Freebusy busy periods overlapping some generated slots: a partial mid-slot overlap (Tue video afternoon), a cabinet-day overlap (Wed in-person morning), a boundary-touching busy ending exactly at a slot start (Fri 09:00, kept), plus one DB busy period (Thu video afternoon) to pin the [...busy, ...dbBusy] merge.",
+  "description": "Freebusy busy periods overlapping some generated slots: a partial mid-slot overlap (Tue video afternoon), a cabinet-day overlap (Wed in-person morning), a boundary-touching busy ending exactly at a slot start (Fri 09:00, kept), plus one DB busy period (Thu cabinet afternoon) to pin the [...busy, ...dbBusy] merge.",
   "inputs": {
     "frozenNow": "2026-06-15T09:00:00.000Z",
     "range": {

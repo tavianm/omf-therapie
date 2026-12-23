@@ -103,9 +103,9 @@ Dans ces situations, un accompagnement thérapeutique peut offrir un espace séc
 
 Rappelez-vous que les transitions, même difficiles, portent en elles un potentiel de renouveau et de développement personnel. Elles nous invitent à nous reconnecter à nos valeurs profondes et à redéfinir ce qui compte vraiment pour nous.
 
-<p>Pour en savoir plus sur l'accompagnement que je propose à Montpellier, découvrez <a href="/services/therapie-individuelle" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à la thérapie individuelle</a>.</p>
+<p>Pour en savoir plus sur mon accompagnement, découvrez <a href="/services/therapie-individuelle" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à la thérapie individuelle</a>.</p>
 
 <div class="mt-8 p-6 bg-sage-50 rounded-xl border border-sage-200">
   <p class="text-sage-800 font-semibold mb-2">Envie d'aller plus loin ?</p>
-  <p class="text-sage-700 mb-4">Je vous accompagne à Montpellier ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
+  <p class="text-sage-700 mb-4">Je vous reçois à Castelnau-le-Lez, près de Montpellier, ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
 </div>

@@ -11,7 +11,7 @@
  * DEFINITIVELY broken (no token row / empty refresh_token / invalid_grant)
  * or transient without enough persisted margin (issue #153 / SC2), the four
  * availability cache keys the booking wizard reads ({in-person,
- * video} × {60, 90}, weeks=4) are pre-computed, so patients are served from a
+ * video} × {60, 90}, public search) are pre-computed, so patients are served from a
  * warm cache instead of paying the Google Freebusy round-trip. The warm-up
  * runs on the ONE authenticated OAuth2Client the token step returns
  * (KeepwarmSession) — no per-call fallback, no hidden token refresh: the
@@ -104,10 +104,13 @@ import {
   type KeepwarmSession,
 } from '../../src/lib/google-calendar';
 import {
-  buildAvailabilityCacheKey,
   setCachedAvailability,
   type CacheWriteResult,
 } from '../../src/lib/calendar-cache';
+import {
+  buildPublicAvailabilityCacheKey,
+  getPublicAvailabilityRange,
+} from '../../src/utils/public-availability';
 import { initSentry, captureAndFlush } from './_lib/sentry';
 import { logger } from './_lib/logger';
 
@@ -378,9 +381,6 @@ async function sendInvalidGrantAlert(
 // Availability-cache warm-up (V2 — issue #132 / T6)
 // ---------------------------------------------------------------------------
 
-/** The booking wizard always requests weeks=4 — the only keys the patient path reads. */
-const WARMUP_WEEKS = 4;
-
 /**
  * 15 minutes, deliberately longer than the 10-minute cron cadence so a patient
  * request between two runs never hits a miss window; the read path layers its
@@ -390,8 +390,7 @@ const WARMUP_TTL_SECONDS = 900;
 
 /**
  * Pre-computes the four availability cache keys the booking path reads
- * ({in-person, video} × {60, 90}, weeks=4), so a patient request is served
- * from the cache instead of paying the Google Freebusy round-trip.
+ * ({in-person, video} × {60, 90}) with the same primary range as the public API.
  *
  * MONO-SNAPSHOT (issue #153 / SC3): the whole run is served by ONE
  * `loadAvailabilitySnapshot` call on the ok session's authenticated client —
@@ -440,17 +439,11 @@ export async function warmAvailabilityCache(
   }
 
   // KEEP IN SYNC with the booking wizard's options
-  // (src/components/booking/BookingWizard.tsx — mode picker + duration picker)
-  // and the availability API's accepted values: the wizard only ever requests
-  // these {mode} × {duration} × weeks=4 keys. A wizard change without a
-  // matching change here SILENTLY invalidates the warm-up — the cron would
-  // warm keys nobody requests while patients pay the cold Freebusy
-  // round-trip again.
+  // (src/components/booking/BookingWizard.tsx — mode picker + duration picker).
   const modes = ['in-person', 'video'] as const;
   const durations = [60, 90] as const;
   const now = new Date();
-  // 4 weeks ahead in ms — same horizon as the availability API's weeks=4.
-  const end = new Date(now.getTime() + WARMUP_WEEKS * 7 * 24 * 3600 * 1000);
+  const { start, end } = getPublicAvailabilityRange(now);
 
   // ONE shared snapshot for the whole run (issue #153 / SC3), bounded by the
   // run deadline when one is provided (revue #154): the manual-slots read
@@ -461,7 +454,7 @@ export async function warmAvailabilityCache(
   try {
     snapshot = await loadAvailabilitySnapshot(
       session.oauth2Client,
-      now,
+      start,
       end,
       deadline
         ? { timeoutMs: deadline.msRemaining(), signal: deadline.signal }
@@ -496,7 +489,7 @@ export async function warmAvailabilityCache(
     duration,
     slots: filterSlotsByBusy(
       generateSlotsForRange({
-        startDate: now,
+        startDate: start,
         endDate: end,
         duration,
         mode,
@@ -515,7 +508,7 @@ export async function warmAvailabilityCache(
   let written = 0;
   let failed = 0;
   for (const { mode, duration, slots } of games) {
-    const key = buildAvailabilityCacheKey(mode, duration, WARMUP_WEEKS, now);
+    const key = buildPublicAvailabilityCacheKey(mode, duration, start);
     let result: CacheWriteResult;
     try {
       const write = setCachedAvailability(key, slots, WARMUP_TTL_SECONDS);

@@ -21,7 +21,8 @@
 import type { TimeSlot } from './google-calendar.js';
 import { isCalendarMockEnabled } from './mock-mode.server.js';
 
-const STORE_NAME = 'calendar-availability';
+// Isolate availability computed before the change to Wednesday/Thursday.
+const STORE_NAME = 'calendar-availability-v2';
 const DEFAULT_TTL_SECONDS = 600; // 10 minutes
 
 type AvailabilityStore = ReturnType<
