@@ -65,7 +65,7 @@ export function buildLocalBusinessSchema(): Record<string, unknown> {
     hasMap: CABINET_MAP_URL,
     openingHoursSpecification: BUSINESS_HOURS.hours.map((h) => ({
       '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Tuesday', 'Wednesday'],
+      dayOfWeek: ['Wednesday', 'Thursday'],
       opens: h.start.replace('h', ':00'),
       closes: h.end.replace('h', ':00'),
     })),
@@ -225,7 +225,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question:
       "Où se situe le cabinet d'Oriane Montabonnet à Castelnau-le-Lez ?",
     answer:
-      `Je vous reçois au ${CONTACT_INFO.address}, les mardis et mercredis sur rendez-vous. ${CABINET.access}`,
+      `Je vous reçois au ${CONTACT_INFO.address}, les mercredis et jeudis sur rendez-vous. ${CABINET.access}`,
   },
   {
     question:

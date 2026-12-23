@@ -257,7 +257,7 @@ vi.mock('@react-email/render', () => ({
 // TTL → expiresAt math); only the store leaf is faked.
 //
 // TWO named stores are served from the SAME in-memory implementation
-// (contract B4): 'calendar-availability' (calendar-cache's warm-up store) and
+// (contract B4): 'calendar-availability-v2' (calendar-cache's warm-up store) and
 // 'calendar-keepwarm-state' (the invalid_grant alert-cooldown store). Stores
 // have REAL get/set semantics — writes go through to a per-store Map, get
 // reads it back — because the cooldown contract needs a SECOND handler run to
@@ -302,7 +302,7 @@ const blobsStore = vi.hoisted(() => {
   const misc = createStore();
 
   const stores: Record<string, FakeStore> = {
-    'calendar-availability': availability.store,
+    'calendar-availability-v2': availability.store,
     'calendar-keepwarm-state': state.store,
   };
   const defaultGetStore = (name: string) => stores[name] ?? misc.store;
@@ -1062,11 +1062,11 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
 
   it('derives the 4 games from NON-EMPTY upstream data: payloads equal an INDEPENDENT oracle, ONE query with the public horizon (frozen clock)', async () => {
     // Anti-tautology contract (revue #154): the upstream snapshot is seeded
-    // with REAL data (a manual slot that flips Thursday morning + a Freebusy
+    // with REAL data (a manual slot that flips Tuesday morning + a Freebusy
     // busy overlap on Wednesday morning), and the expected payloads are
     // computed by an INDEPENDENT oracle below — plain UTC+1 arithmetic per
     // the spec (half-days 08:00–12:00 / 14:00–19:00 Paris, 30-min grid,
-    // 24 h notice, cabinet = Tuesday and Wednesday plus manual, video = inverse, busy =
+    // 24 h notice, cabinet = Wednesday and Thursday plus manual, video = inverse, busy =
     // strict overlap) — NOT by the production engine. If the cron ignored
     // manual slots or busy periods, expected ≠ actual.
     vi.useFakeTimers({ toFake: ['Date'] });
@@ -1074,10 +1074,10 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     vi.setSystemTime(NOW);
 
     // Upstream seeds — NON-EMPTY on both snapshot stages.
-    // Manual row: Thursday 2026-11-19 MORNING flips cabinet-eligible (video
+    // Manual row: Tuesday 2026-11-17 MORNING flips cabinet-eligible (video
     // loses that half-day, in-person gains it).
     manualSlotsApi.fetchManualSlots.mockResolvedValue([
-      { slot_date: '2026-11-19', period: 'morning' },
+      { slot_date: '2026-11-17', period: 'morning' },
     ]);
     // Freebusy busy: Wednesday 2026-11-18 10:15–11:15 Paris — overlaps and
     // removes every Wednesday-morning in-person candidate ≥ the 24 h notice.
@@ -1102,7 +1102,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
       { half: 'morning', start: 8 * 60, end: 12 * 60 },
       { half: 'afternoon', start: 14 * 60, end: 19 * 60 },
     ] as const;
-    const MANUAL: Record<string, string[]> = { '2026-11-19': ['morning'] };
+    const MANUAL: Record<string, string[]> = { '2026-11-17': ['morning'] };
     const BUSY = [
       {
         start: Date.parse('2026-11-18T09:15:00.000Z'),
@@ -1129,7 +1129,7 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
           .slice(0, 10);
         const weekday = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
         if (weekday === 0 || weekday === 6) continue; // Mon–Fri only
-        const cabinetDay = weekday === 2 || weekday === 3;
+        const cabinetDay = weekday === 3 || weekday === 4;
         const periods = MANUAL[dateStr] ?? [];
         const cabinet = {
           morning: cabinetDay || periods.includes('all_day') || periods.includes('morning'),
@@ -1203,13 +1203,13 @@ describe('warmAvailabilityCache — mono-snapshot (SC3/SC5/SC6)', () => {
     // the output shape (they are also covered by the oracle equality above).
     const inPerson60 = oracleSlots('in-person', 60);
     const video60 = oracleSlots('video', 60);
-    // 1. Thursday morning (manual) gained for in-person…
-    expect(inPerson60.some(s => s.start === '2026-11-19T09:00:00.000Z')).toBe(
+    // 1. Tuesday morning (manual) gained for in-person…
+    expect(inPerson60.some(s => s.start === '2026-11-17T09:00:00.000Z')).toBe(
       true,
     );
-    // 2. …and lost for video (no Thursday-morning video slot).
+    // 2. …and lost for video (no Tuesday-morning video slot).
     expect(
-      video60.some(s => s.start.startsWith('2026-11-19T09') || s.start.startsWith('2026-11-19T10')),
+      video60.some(s => s.start.startsWith('2026-11-17T09') || s.start.startsWith('2026-11-17T10')),
     ).toBe(false);
     // 3. The Wednesday-morning busy overlap removes every candidate ≥ the
     //    notice cutoff for in-person (the busy window swallows 09:00–10:30Z).

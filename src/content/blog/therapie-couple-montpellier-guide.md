@@ -70,7 +70,7 @@ imageUrl: "https://images.pexels.com/photos/5217833/pexels-photo-5217833.jpeg"
 
 <h2>Prendre rendez-vous pour une thérapie de couple près de Montpellier</h2>
 
-<p>Je reçois les couples au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>, les mardis et mercredis sur rendez-vous. Les consultations sont proposées du lundi au vendredi, en cabinet ou en téléconsultation selon le jour. Mon approche TCCE (Thérapies Comportementales, Cognitives et Émotionnelles) m'aide à proposer un cadre à la fois contenant, concret et profondément bienveillant, pour que chacun puisse reprendre sa place dans la relation.</p>
+<p>Je reçois les couples au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>, les mercredis et jeudis sur rendez-vous. Les consultations sont proposées du lundi au vendredi, en cabinet ou en téléconsultation selon le jour. Mon approche TCCE (Thérapies Comportementales, Cognitives et Émotionnelles) m'aide à proposer un cadre à la fois contenant, concret et profondément bienveillant, pour que chacun puisse reprendre sa place dans la relation.</p>
 
 <p>Pour en savoir plus sur mon accompagnement, consultez la page <a href="/services/therapie-de-couple">thérapie de couple</a> ou <a href="/contact">prenez rendez-vous directement</a>. Le premier entretien est l'occasion de poser toutes vos questions, simplement, sans pression.</p>
 

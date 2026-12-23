@@ -38,7 +38,7 @@ Guide complet pour démarrer, développer et tester le projet en local avec Dock
 
 - **PostgREST + nginx** simule l'API Supabase : le SDK `@supabase/supabase-js` envoie ses requêtes à `SUPABASE_DATABASE_URL/rest/v1/` — nginx relaie vers PostgREST.
 - **Mailpit** capture tous les emails sortants (Resend remplacé par nodemailer/SMTP local) — aucun mail n'est envoyé à de vrais destinataires.
-- **Google Calendar mock** : `GOOGLE_CALENDAR_MOCK=true` génère des créneaux fictifs en présentiel les mardis et mercredis et en visio les lundis, jeudis et vendredis, sans appel à l’API Google.
+- **Google Calendar mock** : `GOOGLE_CALENDAR_MOCK=true` génère des créneaux fictifs en présentiel les mercredis et jeudis et en visio les lundis, mardis et vendredis, sans appel à l’API Google.
 
 ---
 
@@ -294,7 +294,7 @@ Ouvrir Mailpit : **http://localhost:8025**. Vérifier que `SMTP_HOST=localhost` 
 
 ### Les créneaux de RDV sont vides
 
-Vérifier `GOOGLE_CALENDAR_MOCK=true` dans `.env`. En mode mock, le présentiel est disponible les **mardis et mercredis** et la visio les **lundis, jeudis et vendredis**.
+Vérifier `GOOGLE_CALENDAR_MOCK=true` dans `.env`. En mode mock, le présentiel est disponible les **mercredis et jeudis** et la visio les **lundis, mardis et vendredis**.
 
 ### Stripe — paiements non fonctionnels
 

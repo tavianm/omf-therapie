@@ -5,7 +5,7 @@ const MODES = [
   {
     Icon: MapPin,
     title: "En cabinet à Castelnau-le-Lez",
-    description: `${CABINET_ADDRESS}. Consultations les mardis et mercredis sur rendez-vous.`,
+    description: `${CABINET_ADDRESS}. Consultations les mercredis et jeudis sur rendez-vous.`,
     note: CABINET.access,
   },
   {

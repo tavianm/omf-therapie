@@ -80,7 +80,7 @@ Utiliser cette description (max 750 caractères, optimisée pour les mots-clés 
 ```
 Oriane Montabonnet, psychopraticienne TCCE à Castelnau-le-Lez près de Montpellier, vous accompagne en
 thérapie individuelle, de couple, familiale et dans la gestion de l'anxiété 
-et des troubles alimentaires. Consultations sur rendez-vous les mardis et mercredis au Cabinet EnCorps à Castelnau-le-Lez.
+et des troubles alimentaires. Consultations sur rendez-vous les mercredis et jeudis au Cabinet EnCorps à Castelnau-le-Lez.
 Consultations en présentiel et en visioconférence. Premier entretien disponible 
 rapidement. Approche bienveillante, centrée sur votre bien-être et vos objectifs.
 ```

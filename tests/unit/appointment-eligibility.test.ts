@@ -17,7 +17,7 @@ import {
 import type { Period } from '@/types/manual-slots';
 
 // Deterministic Paris dates (UTC+2 in June 2026):
-//   Mon 2026-06-15 · Tue 2026-06-16 · Wed 2026-06-17
+//   Mon 2026-06-15 · Tue 2026-06-16 · Wed 2026-06-17 · Thu 2026-06-18
 // Morning 09:00 Paris = 07:00Z ; Afternoon 15:00 Paris = 13:00Z.
 const MON_MORNING = '2026-06-15T07:00:00.000Z';
 const MON_AFTERNOON = '2026-06-15T13:00:00.000Z';
@@ -25,6 +25,8 @@ const TUE_MORNING = '2026-06-16T07:00:00.000Z';
 const WED_MORNING = '2026-06-17T07:00:00.000Z';
 const TUE_AFTERNOON = '2026-06-16T13:00:00.000Z';
 const WED_AFTERNOON = '2026-06-17T13:00:00.000Z';
+const THU_MORNING = '2026-06-18T07:00:00.000Z';
+const THU_AFTERNOON = '2026-06-18T13:00:00.000Z';
 
 function record(date: string, period: Period): ManualTimeSlot {
   return {
@@ -79,9 +81,14 @@ describe('isCabinetEligibleSlot — booking validation gate', () => {
     expect(await isCabinetEligibleSlot(WED_AFTERNOON)).toBe(true);
   });
 
-  it('allows in-person on Tuesday without manual slots', async () => {
-    expect(await isCabinetEligibleSlot(TUE_MORNING)).toBe(true);
-    expect(await isCabinetEligibleSlot(TUE_AFTERNOON)).toBe(true);
+  it('allows in-person on Thursday without manual slots', async () => {
+    expect(await isCabinetEligibleSlot(THU_MORNING)).toBe(true);
+    expect(await isCabinetEligibleSlot(THU_AFTERNOON)).toBe(true);
+  });
+
+  it('rejects in-person on Tuesday without manual slots', async () => {
+    expect(await isCabinetEligibleSlot(TUE_MORNING)).toBe(false);
+    expect(await isCabinetEligibleSlot(TUE_AFTERNOON)).toBe(false);
   });
 
   it('rejects in-person on Monday without manual slots', async () => {
@@ -106,6 +113,7 @@ describe('isCabinetEligibleSlot — booking validation gate', () => {
   it('covers both halves with an all_day manual slot', async () => {
     mockSlots([record('2026-06-16', 'all_day')]);
     expect(await isCabinetEligibleSlot(TUE_MORNING)).toBe(true);
+    expect(await isCabinetEligibleSlot(TUE_AFTERNOON)).toBe(true);
   });
 
   it('does not leak an adjacent day manual slot into the checked day', async () => {

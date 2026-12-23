@@ -992,7 +992,7 @@ export async function getAvailableSlots(
     );
 
     // Mock = pas de Google Calendar : on réutilise le même moteur de génération
-    // que la production (cabinet = mardi/mercredi, visio = inverse), sans slots manuels.
+    // que la production (cabinet = mercredi/jeudi, visio = inverse), sans slots manuels.
     // Avantage : le mock respecte la même règle métier que la prod, plus de
     // logique dupliquée ni de dérive entre les deux chemins.
     const candidates = generateSlotsForRange({

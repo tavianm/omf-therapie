@@ -67,7 +67,7 @@ Re-implementing any of these inside a business domain is the **layer-pollution a
 
 - All env access via `import.meta.env.*` (Astro convention), typed in `src/types/env.d.ts` if present.
 - Server-only vars (Supabase service role, Stripe secret, Resend key) must **never** be prefixed `PUBLIC_` — they'd ship to the client.
-- Mocks: `STRIPE_SECRET_KEY=sk_test_placeholder` → Stripe mock; `GOOGLE_CALENDAR_MOCK=true` → fictional Wednesday slots.
+- Mocks: `STRIPE_SECRET_KEY=sk_test_placeholder` → Stripe mock; `GOOGLE_CALENDAR_MOCK=true` → fictional in-person slots on Wednesdays and Thursdays.
 
 ## AI Quick Reference
 

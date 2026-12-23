@@ -231,8 +231,8 @@ function TypeModeStep({
   ];
 
   const modes: { value: 'in-person' | 'video'; label: string; desc: string }[] = [
-    { value: 'in-person', label: 'Présentiel', desc: 'Mardi et mercredi au cabinet' },
-    { value: 'video', label: 'Téléconsultation', desc: 'Lundi, jeudi et vendredi en ligne' },
+    { value: 'in-person', label: 'Présentiel', desc: 'Mercredi et jeudi au cabinet' },
+    { value: 'video', label: 'Téléconsultation', desc: 'Lundi, mardi et vendredi en ligne' },
   ];
 
   return (

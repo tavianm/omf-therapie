@@ -39,7 +39,7 @@ describe('public video scheduling', () => {
   });
   afterEach(() => vi.useRealTimers());
 
-  it.each(['2027-01-05T09:00:00Z', '2027-01-06T09:00:00Z'])(
+  it.each(['2027-01-06T09:00:00Z', '2027-01-07T09:00:00Z'])(
     'rejects video on a default cabinet day (%s)', async date => {
       const response = await book(date);
       expect(response.status).toBe(422);
@@ -59,7 +59,7 @@ describe('public video scheduling', () => {
   });
 
   it('checks conflicts for an eligible video slot', async () => {
-    const response = await book('2027-01-04T09:00:00Z');
+    const response = await book('2027-01-05T09:00:00Z');
     expect(response.status).toBe(409);
     expect(mocks.hasAppointmentConflict).toHaveBeenCalledOnce();
     expect(mocks.from).not.toHaveBeenCalled();

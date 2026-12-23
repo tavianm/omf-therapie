@@ -8,7 +8,7 @@ export const LocationMap = () => {
         Cabinet
       </h2>
       <p className="text-sage-600 mb-4">
-        Consultations les mardis et mercredis sur rendez-vous. {CABINET.access}
+        Consultations les mercredis et jeudis sur rendez-vous. {CABINET.access}
       </p>
       <div className="aspect-w-16 aspect-h-9">
         <iframe

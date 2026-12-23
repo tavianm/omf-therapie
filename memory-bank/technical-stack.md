@@ -27,7 +27,7 @@
 - **Supabase / PostgreSQL 16** — base de données principale. Migrations dans `supabase/migrations/` (`001_init.sql` → `008_credits.sql`).
 - **BetterAuth 1.6** — authentification session-based, backend PostgreSQL. **Monocompte** (une seule praticienne ; le hook `beforeUserCreated` bloque toute inscription).
 - **Stripe** — Payment Links uniquement pour `appointment_mode = 'video'` (ADR-014). Avoirs internes plutôt que refunds (ADR-015).
-- **Google Calendar / Meet API** — créneaux + liens Meet (`googleapis`). `GOOGLE_CALENDAR_MOCK=true` en dev (cabinet fictif les mardis et mercredis, visio les lundis, jeudis et vendredis).
+- **Google Calendar / Meet API** — créneaux + liens Meet (`googleapis`). `GOOGLE_CALENDAR_MOCK=true` en dev (cabinet fictif les mercredis et jeudis, visio les lundis, mardis et vendredis).
 - **Resend** — transport email prod (templates React Email). **Nodemailer → Mailpit** en dev local.
 
 ## Build & Deploy

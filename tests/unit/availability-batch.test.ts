@@ -187,17 +187,17 @@ function loadFixture(name: string): AvailabilityFixture {
     timeZone: 'Europe/Paris',
     weekday: 'long',
   });
-  const isTuesday = (slot: TimeSlot) => parisWeekday.format(new Date(slot.start)) === 'Tuesday';
+  const isThursday = (slot: TimeSlot) => parisWeekday.format(new Date(slot.start)) === 'Thursday';
 
   // The historical fixtures predate the second cabinet day. Move only the
-  // Tuesday video slots to cabinet; Tuesday slots already in cabinet stay put.
+  // Thursday video slots to cabinet; existing manual cabinet slots stay put.
   for (const duration of [60, 90]) {
     const videoKey = `video/${duration}`;
     const cabinetKey = `in-person/${duration}`;
     const video = fixture.expected[videoKey];
-    fixture.expected[videoKey] = video.filter(slot => !isTuesday(slot));
+    fixture.expected[videoKey] = video.filter(slot => !isThursday(slot));
     fixture.expected[cabinetKey] = fixture.expected[cabinetKey]
-      .concat(video.filter(isTuesday))
+      .concat(video.filter(isThursday))
       .sort((a, b) => a.start.localeCompare(b.start));
   }
   return fixture;
