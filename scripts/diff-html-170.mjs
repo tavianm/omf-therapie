@@ -722,7 +722,8 @@ const REOPENING_MARKUP = new Map([
   ]],
   ['/rendez-vous/', [
     'f15b882e6abd5eebddb5ed6a6e41ff15bf8db11b7b35be3675700b16f1c357c3',
-    'f028c17648bb139b4210c27eaae03aa5d5a4cce08dc115b52d9a8614198952d2',
+    // Astro update removes whitespace between </html> and the module script.
+    'a74c493aea52dbabfd3d432d2d3e9ed2ca72e7383401dd991967fa51ddbbdf66',
   ]],
   ['/services/', [
     'bc64ea84ffa686ecc7a61c2af2f2e43ac0319458f4e8fe6b94897c59908227cf',
