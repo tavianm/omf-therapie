@@ -4,7 +4,7 @@
 
 - `src/lib/supabase.ts` serves appointment and credit persistence through Supabase/PostgREST.
 - `src/lib/stripe.ts` creates payment links for video appointments; `api/stripe-webhook` records completed payment.
-- `src/lib/google-calendar.ts` reads availability and creates calendar events; a local mock provides fictional Wednesday slots.
+- `src/lib/google-calendar.ts` reads availability and creates calendar events; a local mock provides fictional in-person slots on Wednesdays and Thursdays.
 - `src/lib/resend.ts` sends production email; development routes mail through Mailpit using Nodemailer.
 - Sentry records production errors when its DSN is configured.
 

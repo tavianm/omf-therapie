@@ -1,6 +1,6 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Toaster } from "react-hot-toast";
-import { COMPANY_NAME, CONTACT_INFO } from "../../config/global.config";
+import { CABINET_MAP_URL, CONTACT_INFO } from "../../config/global.config";
 import { useClipboard } from "../../hooks/useClipboard";
 import { type ClassNames, ContactItem } from "../common/ContactItem";
 import { FooterHeading } from "../common/FooterHeading";
@@ -56,8 +56,8 @@ export const FooterContact = () => {
             icon={MapPin}
             text={CONTACT_INFO.address}
             classNames={classNames}
-            href={`https://www.google.com/maps/search/${COMPANY_NAME} ${CONTACT_INFO.address}`}
-            aria-label={`Ouvrir la carte à ${COMPANY_NAME} ${CONTACT_INFO.address}`}
+            href={CABINET_MAP_URL}
+            aria-label={`Ouvrir la carte du cabinet, ${CONTACT_INFO.address}`}
           />
         </li>
       </ul>

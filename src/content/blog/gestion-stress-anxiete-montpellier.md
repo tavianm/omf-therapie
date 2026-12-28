@@ -79,15 +79,15 @@ imageUrl: "https://images.pexels.com/photos/3759657/pexels-photo-3759657.jpeg"
 
 <p>Dans ces moments-là, être accompagné par un professionnel change souvent la donne. Un thérapeute formé aux TCCE peut vous aider à mettre des mots sur ce que vous vivez, à comprendre ce qui entretient l'anxiété et à avancer avec des outils ajustés à votre situation. Il ne s'agit pas de suivre un parcours impersonnel, mais de construire un accompagnement qui vous ressemble.</p>
 
-<h2>Consultation pour l'anxiété à Montpellier</h2>
+<h2>Consultation pour l'anxiété près de Montpellier</h2>
 
-<p>J'accompagne les personnes souffrant d'anxiété, de stress chronique et de troubles apparentés dans mon cabinet du <strong>1086 Avenue Albert Einstein, 34000 Montpellier</strong>. Je reçois également les patients de Castelnau-le-Lez, Lattes, Pérols et des communes voisines de l'Hérault.</p>
+<p>J'accompagne les personnes souffrant d'anxiété, de stress chronique et de troubles apparentés au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>. Je reçois également les patients de Castelnau-le-Lez, Lattes, Pérols et des communes voisines de l'Hérault.</p>
 
 <p>Mon approche TCCE s'adapte à ce que vous traversez, avec des séances qui peuvent mêler compréhension des mécanismes anxieux, travail sur les pensées, techniques de relaxation et exposition progressive lorsque c'est pertinent. Si vous souhaitez prendre rendez-vous ou poser une première question, vous pouvez utiliser le <a href="/contact">formulaire de contact</a>.</p>
 
-<p>Pour en savoir plus sur l'accompagnement que je propose à Montpellier, découvrez <a href="/services/anxiete-montpellier" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à l'anxiété et au stress</a>.</p>
+<p>Pour en savoir plus sur mon accompagnement, découvrez <a href="/services/anxiete-montpellier" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à l'anxiété et au stress</a>.</p>
 
 <div class="mt-8 p-6 bg-sage-50 rounded-xl border border-sage-200">
   <p class="text-sage-800 font-semibold mb-2">Envie d'aller plus loin ?</p>
-  <p class="text-sage-700 mb-4">Je vous accompagne à Montpellier ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
+  <p class="text-sage-700 mb-4">Je vous reçois à Castelnau-le-Lez, près de Montpellier, ou en téléconsultation. <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-800 underline font-medium">Prendre rendez-vous en ligne</a> ou <a href="/contact" class="text-mint-600 hover:text-mint-800 underline">me contacter</a>.</p>
 </div>

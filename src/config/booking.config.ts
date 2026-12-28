@@ -9,27 +9,19 @@
  * hiding the wizard is not enforcement. Flipping it back is the whole reopen
  * procedure.
  *
- * Reopen procedure (January 2027) — fully mechanical, in order:
- *  1. Flip BOOKING_OPEN to true below — nothing else. Every paused surface is
- *     behind this switch and the true branches emit the exact pre-pause
- *     markup, so the reopened page diffs clean against the baseline.
+ * Reopen procedure (18 January 2027):
+ *  1. Flip BOOKING_OPEN to true in the release branch. The public booking page
+ *     is static and main auto-deploys to Netlify, so merge on the reopening date.
  *  2. Run the gates: npm run test:low, then npm run lint, npm run typecheck,
  *     npm run build.
  *  3. npm run audit:a11y against a running dev server (npm run dev) — the
  *     flip returns the BookingWizard UI to a production page, so it is a UI
  *     PR and the WCAG audit is a hard requirement (AGENTS.md).
- *  4. node scripts/diff-html-170.mjs — expected, VERIFY: "OK: 0
- *     non-allowlisted diffs" with NO allowlist edit, because the
- *     /rendez-vous/ closure entries stop matching once their hunks vanish
- *     (only the universal WS </body> entry still applies, as on every page).
- *     If any residual hunk appears it is real drift — investigate, do not
- *     allowlist blindly. Optionally delete the now-dead /rendez-vous/
- *     entries in the same commit to keep the audit trail short.
- *  5. npx playwright test e2e/smoke.spec.ts — the branched test resumes
+ *  4. npx playwright test e2e/smoke.spec.ts — the branched test resumes
  *     asserting the wizard automatically (it imports this same const); the
  *     branched unit test tests/unit/appointments-pause.test.ts likewise
  *     resumes asserting the open path (422 on an empty body).
- *  6. French present-tense commit, merge to main → Netlify auto-deploys.
+ *  5. Check the Netlify deploy and the public booking flow after merging.
  *
  * Known open question, verified only by the first post-flip build:
  * conditional island rendering ({BOOKING_OPEN ? <BookingWizard client:load />
@@ -41,8 +33,8 @@
  * module through Playwright's transform, not just through Astro.
  */
 
-/** false while the practice is on maternity leave; flip to true to reopen. */
-export const BOOKING_OPEN = false;
+/** Enables the public booking form and appointment requests. */
+export const BOOKING_OPEN = true;
 
 /**
  * Resume wording (#184 update): the ONLINE-booking reopen date is

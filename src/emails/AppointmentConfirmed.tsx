@@ -5,6 +5,7 @@
  */
 
 import { Button, Hr, Link, Section, Text } from '@react-email/components';
+import { CABINET_ADDRESS } from '../config/cabinet';
 import { BaseLayout } from './BaseLayout';
 import { getModeLabel, getTypeLabel } from '../lib/pricing';
 import {
@@ -117,7 +118,7 @@ export default function AppointmentConfirmed({
             📍 <strong>Adresse du cabinet</strong>
           </Text>
           <Text style={S.infoText}>
-            {cabinetAddress ?? '1086 Av. Albert Einstein, 34000 Montpellier'}
+            {cabinetAddress ?? CABINET_ADDRESS}
           </Text>
         </Section>
       )}

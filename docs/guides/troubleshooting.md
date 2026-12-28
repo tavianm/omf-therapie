@@ -45,7 +45,7 @@ Open **Mailpit** at `http://localhost:8025`. Verify `SMTP_HOST=localhost` and `S
 
 ### RDV slots empty
 
-Verify `GOOGLE_CALENDAR_MOCK=true` in `.env`. In mock mode, only **Wednesdays** have available slots.
+Verify `GOOGLE_CALENDAR_MOCK=true` in `.env`. Mock mode generates in-person slots on **Wednesdays and Thursdays** and video slots on **Mondays, Tuesdays and Fridays**.
 
 ### Stripe payments not working
 
@@ -113,7 +113,7 @@ Likely OAuth token expired. The `CalendarAuthAlert` email notifies when auth fai
 - **ALWAYS** check for missing trailing `/` first when debugging `Unexpected token '<'` errors.
 - **ALWAYS** apply migrations 002–008 manually after `npm run db:reset` (only `001_init.sql` is replayed).
 - **NEVER** delete `package-lock.json` to fix install errors — run `npm install` to reconcile.
-- **ALWAYS** check `GOOGLE_CALENDAR_MOCK` value when slots behave unexpectedly (mock = Wednesdays only).
+- **ALWAYS** check `GOOGLE_CALENDAR_MOCK` value when slots behave unexpectedly (mock = in-person on Wednesdays and Thursdays, video on Mondays, Tuesdays and Fridays).
 - **ALWAYS** suspect local `main` drift when CI/nvmrc files are missing locally (run `git pull`).
 - **NEVER** reintroduce `react-router-dom` or `react-helmet-async` — they're legacy, aliased to `/dev/null`.
 - **PREFER** `client:idle` over `client:load` for below-fold framer-motion sections (avoids hydration race).

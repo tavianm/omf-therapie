@@ -257,21 +257,16 @@ function firstDateKeyWithWeekday(weekday: number): string {
 
 describe('generateSlotsForRange — eligibility model', () => {
   describe('default (no manual slots)', () => {
-    it('in-person: slots only on Wednesdays', () => {
+    it('in-person: slots only on Wednesdays and Thursdays', () => {
       const slots = generateSlotsForRange(buildInput({ mode: 'in-person' }));
-      expect(slots.length).toBeGreaterThan(0);
-      for (const slot of slots) {
-        expect(parisWeekday(new Date(slot.start))).toBe(3); // Wednesday
-      }
+      const weekdays = new Set(slots.map(slot => parisWeekday(new Date(slot.start))));
+      expect(weekdays).toEqual(new Set([3, 4]));
     });
 
-    it('video: slots only on Mon/Tue/Thu/Fri (inverse of cabinet, no Wednesday, no weekend)', () => {
+    it('video: slots only on Mon/Tue/Fri (inverse of cabinet, no Wed/Thu, no weekend)', () => {
       const slots = generateSlotsForRange(buildInput({ mode: 'video' }));
-      expect(slots.length).toBeGreaterThan(0);
-      for (const slot of slots) {
-        const wd = parisWeekday(new Date(slot.start));
-        expect([1, 2, 4, 5]).toContain(wd); // Mon, Tue, Thu, Fri — never Wed (3), never weekend (6,7)
-      }
+      const weekdays = new Set(slots.map(slot => parisWeekday(new Date(slot.start))));
+      expect(weekdays).toEqual(new Set([1, 2, 5]));
     });
 
     it('video and in-person are strictly disjoint (no shared slot start)', () => {

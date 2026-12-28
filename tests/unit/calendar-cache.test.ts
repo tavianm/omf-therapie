@@ -100,7 +100,7 @@ describe('setCachedAvailability — CacheWriteResult (SC6)', () => {
 
     expect(result).toBe('written');
     expect(blobsMock.getStore).toHaveBeenCalledTimes(1);
-    expect(blobsMock.getStore).toHaveBeenCalledWith('calendar-availability');
+    expect(blobsMock.getStore).toHaveBeenCalledWith('calendar-availability-v2');
     expect(store.setJSON).toHaveBeenCalledTimes(1);
 
     const [key, entry] = store.setJSON.mock.calls[0] as [

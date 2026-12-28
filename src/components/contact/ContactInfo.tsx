@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { Toaster } from "react-hot-toast";
 import {
   BUSINESS_HOURS,
+  CABINET_MAP_URL,
   COMPANY_NAME,
   CONTACT_INFO,
   SOCIAL_LINKS,
@@ -65,7 +66,7 @@ export const ContactInfo = () => {
           icon={MapPin}
           text={CONTACT_INFO.address}
           classNames={classNames}
-          href={`https://www.google.com/maps/search/${COMPANY_NAME} ${CONTACT_INFO.address}`}
+          href={CABINET_MAP_URL}
           aria-label={`Ouvrir la carte à ${COMPANY_NAME} ${CONTACT_INFO.address}`}
         />
         <ContactItem

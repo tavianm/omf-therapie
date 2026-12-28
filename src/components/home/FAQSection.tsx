@@ -21,7 +21,7 @@ export default function FAQSection({ faqs }: FAQSectionProps) {
                 <span className="font-medium text-sage-800 pr-4">{faq.question}</span>
                 <span
                   aria-hidden="true"
-                  className="shrink-0 text-sage-500 group-open:rotate-180 transition-transform"
+                  className="shrink-0 text-sage-600 group-open:rotate-180 transition-transform"
                 >
                   ▾
                 </span>

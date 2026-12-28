@@ -9,10 +9,10 @@ import AppointmentRequestReceived from '../../../emails/AppointmentRequestReceiv
 import AppointmentRequestNotification from '../../../emails/AppointmentRequestNotification';
 import type { AppointmentType, AppointmentDuration, AppointmentMode } from '../../../types/appointment';
 import { checkRateLimit, rateLimitResponse } from '../../../lib/rate-limit';
-import { isWithinBusinessHours } from '../../../utils/date';
+import { getParisISOWeekday, isWithinBusinessHours } from '../../../utils/date';
 import { hasAppointmentConflict } from '../../../lib/appointment-conflicts';
 import { isSchedulingConflictError } from '../../../lib/scheduling-settings';
-import { isCabinetEligibleSlot } from '../../../lib/appointment-eligibility';
+import { isCabinetEligibleSlot, isPublicModeEligible } from '../../../lib/appointment-eligibility';
 import {
   BOOKING_OPEN,
   BOOKING_PAUSED_MESSAGE,
@@ -126,18 +126,25 @@ export const POST: APIRoute = async ({ request }) => {
     return errorResponse(422, 'Le rendez-vous doit être pris au moins 1 heure à l\'avance', 'scheduled_at');
 
   // 3. Règles métier
-  // Éligibilité cabinet réutilisée avec le moteur de génération des créneaux :
-  // mercredi par défaut OU plages manuelles (manual_time_slots).
-  if (appointment_mode === 'in-person' && !(await isCabinetEligibleSlot(scheduled_at as string)))
-    return errorResponse(422, 'Les rendez-vous en présentiel ne sont pas disponibles sur ce créneau.');
-
-  if (!isWithinBusinessHours(scheduled_at as string, duration as number))
+  if (
+    getParisISOWeekday(scheduledDate) > 5 ||
+    !isWithinBusinessHours(scheduled_at, duration as number)
+  )
     return errorResponse(422, 'Le créneau est en dehors des horaires d\'ouverture (8h-12h et 14h-19h).');
 
   // 4. Anti-doublon : vérifier qu'aucun rdv (incluant reports proposés) ne chevauche ce créneau
   const slotEnd = new Date(scheduledDate.getTime() + (duration as number) * 60 * 1000);
 
   try {
+    const mode = appointment_mode as AppointmentMode;
+    const isCabinet = await isCabinetEligibleSlot(scheduled_at);
+    if (!isPublicModeEligible(mode, isCabinet)) {
+      const message = mode === 'in-person'
+        ? 'Les rendez-vous en présentiel ne sont pas disponibles sur ce créneau.'
+        : 'Les rendez-vous en téléconsultation ne sont pas disponibles sur ce créneau.';
+      return errorResponse(422, message, 'scheduled_at');
+    }
+
     const hasConflict = await hasAppointmentConflict({
       slotStartIso: scheduledDate.toISOString(),
       slotEndIso: slotEnd.toISOString(),
@@ -147,7 +154,7 @@ export const POST: APIRoute = async ({ request }) => {
       return errorResponse(409, 'Ce créneau n\'est plus disponible. Veuillez sélectionner un autre horaire.');
     }
   } catch (conflictError) {
-    console.error('[appointments] Erreur vérification doublon:', conflictError);
+    console.error('[appointments] Erreur vérification du créneau:', conflictError);
     return errorResponse(500, 'Erreur lors de la vérification du créneau');
   }
 

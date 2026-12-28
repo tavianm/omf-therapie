@@ -926,7 +926,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
     if (newDate.getTime() < Date.now())
       return errorResponse(422, 'Le nouveau créneau doit être dans le futur');
 
-    // Présentiel : contrainte cabinet (mercredi), cohérent avec la création admin.
+    // Présentiel : éligibilité cabinet, cohérent avec la création admin.
     // Pas de garde isWithinBusinessHours : action thérapeute, même flexibilité
     // que la création manuelle admin.
     if (appointment.appointment_mode === 'in-person') {
