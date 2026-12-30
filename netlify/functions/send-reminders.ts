@@ -35,6 +35,8 @@ import ws from 'ws';
 import AppointmentReminder from '../../src/emails/AppointmentReminder';
 import PaymentReminder from '../../src/emails/PaymentReminder';
 import type { Appointment } from '../../src/types/appointment';
+import { verifyCreditLink } from '../../src/lib/verify-credit-link';
+import { amountDueCents } from '../../src/utils/credits.js';
 import { initSentry, captureAndFlush } from './_lib/sentry';
 import { logger } from './_lib/logger';
 
@@ -268,12 +270,16 @@ async function sendReminders(): Promise<void> {
   let failedPayment = 0;
 
   for (const appt of paymentList) {
+    const amountDue = amountDueCents(appt);
+    if (amountDue <= 0) continue;
+
     if (!appt.stripe_payment_link_url) {
       logger.warn('send-reminders: stripe_payment_link_url missing, payment reminder skipped', { appointmentId: appt.id });
       continue;
     }
 
     try {
+      if (appt.credit_applied > 0) await verifyCreditLink(appt, amountDue);
       const { error } = await resendClient.emails.send({
         from: fromEmail,
         to: [appt.patient_email],
@@ -283,7 +289,7 @@ async function sendReminders(): Promise<void> {
           appointmentType: appt.appointment_type,
           scheduledAt: appt.scheduled_at,
           duration: appt.duration,
-          finalPrice: appt.final_price,
+          finalPrice: amountDue,
           stripePaymentUrl: appt.stripe_payment_link_url,
         }),
       });

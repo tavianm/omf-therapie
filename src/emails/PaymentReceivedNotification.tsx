@@ -45,7 +45,7 @@ export default function PaymentReceivedNotification({
         <RecapRow label="Mode" value={getModeLabel(appointmentMode)} />
         <RecapRow label="Date et heure" value={formatDateFR(scheduledAt)} />
         <RecapRow label="Durée" value={`${duration} minutes`} />
-        <RecapRow label="Montant payé" value={formatPrice(finalPrice)} />
+        <RecapRow label="Montant prévu sur Stripe" value={formatPrice(finalPrice)} />
         <RecapRow
           label="Événement calendrier"
           value={calendarEventCreated ? 'Créé' : 'Échec de création (vérifier Google Calendar)'}

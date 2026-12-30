@@ -234,3 +234,13 @@ describe('buildAndSendConfirmationEmails — result aggregation', () => {
     expect(result.patientEmailSent).toBe(false);
   });
 });
+
+it('distinguishes the session fare from the amount paid via Stripe', async () => {
+  const sendFn = createSendFn();
+  await buildAndSendConfirmationEmails(
+    makeAppointment({ final_price: 6500, credit_applied: 2000 }),
+    { sendFn, adminEmail: 'therapeute@example.com' },
+  );
+  expect(sendFn.mock.calls[0][0].react).toMatchObject({ props: { finalPrice: 6500 } });
+  expect(sendFn.mock.calls[1][0].react).toMatchObject({ props: { finalPrice: 4500 } });
+});

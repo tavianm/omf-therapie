@@ -460,6 +460,21 @@ describe('processAppointmentSideEffects (issue #126 / T6)', () => {
   // -------------------------------------------------------------------------
   // C4 — S2 idempotency: an existing stripe_payment_link_url is REUSED
   // -------------------------------------------------------------------------
+  it('does not resend an unverifiable existing link after a partial credit', async () => {
+    await processAppointmentSideEffects(
+      {
+        ...baseAppointment,
+        credit_applied: 2000,
+        stripe_payment_link_url: 'https://pay.example/legacy',
+        stripe_payment_link_id: null,
+      },
+      makeOpts(),
+    );
+    expect(h.createAppointmentPaymentLink).not.toHaveBeenCalled();
+    expect(h.sendEmail).not.toHaveBeenCalled();
+    expect(h.sb.updates.some(u => u.invitation_sent_at)).toBe(false);
+  });
+
   it('never creates a second payment link when stripe_payment_link_url already exists (C4)', async () => {
     // Act — video RDV with a balance due BUT an existing payment link.
     await processAppointmentSideEffects(
