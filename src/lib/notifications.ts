@@ -21,6 +21,7 @@
  * (avec DI du secret). Plus de duplication entre webhook et sweep.
  */
 
+import { amountDueCents } from '../utils/credits';
 import { createElement } from 'react';
 import {
   sendEmail,
@@ -206,7 +207,7 @@ export async function buildAndSendConfirmationEmails(
           appointmentMode: appointment.appointment_mode,
           scheduledAt: appointment.scheduled_at,
           duration: appointment.duration,
-          finalPrice: appointment.final_price,
+          finalPrice: amountDueCents(appointment),
           videoLink,
           dashboardUrl: `${baseUrl}/mes-rdvs/`,
           calendarEventCreated,

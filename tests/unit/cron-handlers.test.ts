@@ -74,7 +74,7 @@ const EMPTY_RESULT = {
 // chain shape works:
 //   - `await supabase.from('t').select().gte().lte().in().is().is()` (thenable)
 //   - `await supabase.from('t').select().eq().single()`               (.single)
-const supabaseQuery = vi.fn(async () => ({ ...EMPTY_RESULT }));
+const supabaseQuery = vi.fn(async () => ({ ...EMPTY_RESULT, data: null as unknown[] | null }));
 const supabaseFrom = vi.fn(() => {
   const chain = {
     select: vi.fn(() => chain),
@@ -217,6 +217,39 @@ describe('send-reminders cron handler', () => {
         }),
       );
     });
+  });
+
+  it('sends payment reminders for the net amount only when a balance remains', async () => {
+    const appointment = {
+      patient_email: 'patient@example.com',
+      patient_name: 'Patient',
+      appointment_type: 'individual',
+      scheduled_at: '2026-12-20T10:00:00Z',
+      duration: 60,
+      final_price: 8000,
+      stripe_payment_link_url: 'https://example.com/pay',
+    };
+    supabaseQuery
+      .mockResolvedValueOnce({ ...EMPTY_RESULT, data: [] })
+      .mockResolvedValueOnce({
+        ...EMPTY_RESULT,
+        data: [
+          { ...appointment, id: 'partial', credit_applied: 3000 },
+          { ...appointment, id: 'full', credit_applied: 8000 },
+          { ...appointment, id: 'excess', credit_applied: 9000 },
+        ],
+      });
+
+    await sendRemindersHandler();
+
+    expect(resendSend).toHaveBeenCalledTimes(1);
+    expect(resendSend).toHaveBeenCalledWith(
+      expect.objectContaining({
+        react: expect.objectContaining({
+          props: expect.objectContaining({ finalPrice: 5000 }),
+        }),
+      }),
+    );
   });
 
   describe('Sentry.withMonitor wiring', () => {
