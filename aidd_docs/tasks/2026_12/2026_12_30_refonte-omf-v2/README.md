@@ -15,13 +15,17 @@ La refonte avance dans le dépôt existant. **Le choix de l’accueil reste ouve
 | D05 | Règle conservée | Présentiel le mercredi et le jeudi à Castelnau-le-Lez, vidéo le lundi, le mardi et le vendredi, selon les disponibilités. Une demande attend la confirmation d’Oriane. | [Parcours patient](audit-parcours-patient.md) |
 | D06 | Retenu | Préserver le nom d’Oriane, la feuille, les verts sauge, Cormorant Garamond, Inter et la voix personnelle. Garder les contenus, URL, ancres, liens patients et redirections existants pour assurer la continuité. | [Identité](design-system.md) · [Contrat éditorial](conception-v2.md) |
 | D07 | En cours sur la branche | Vitrine Astro, navigation au clavier, tarifs près des actions de réservation, carte activée à la demande et favicon allégé. Réduire les chargements inutiles tout en conservant les informations pratiques. Les gains sont à mesurer. | [Critères du lot 4](roadmap.md) |
-| D08 | Prototypes réalisés | Comparer trois accueils complets sur une base commune. Les routes de comparaison sont exclues du build courant de production. A sert provisoirement à la racine de la branche. | [Comparatif et six captures](prototypes-accueil.md) |
+| D08 | Prototypes réalisés | Comparer quatre accueils complets sur une base commune. Les routes de comparaison sont exclues du build courant de production. A sert provisoirement à la racine de la branche. | [Comparatif et huit captures](prototypes-accueil.md) |
+
+### 30 décembre 2026 — Ajout de D à la demande du porteur du projet
+
+Le comparateur passe de trois à quatre versions. D permet de vérifier si le portrait crée un premier contact tout en facilitant ensuite la recherche d’un service. Les variantes A, B et C restent disponibles. La création de D est actée, le choix de l’accueil reste à valider. Voir les [captures et contrôles](prototypes-accueil.md).
 
 ## Arbitrages à venir
 
 | Sujet | Proposition | Validation attendue |
 |---|---|---|
-| Accueil | A conserve la photo de yoga, B présente Oriane, C propose cinq entrées par besoin. La préférence de conception va à B avec les raccourcis de C sous le portrait. Cette combinaison reste à essayer. | Choisir le parcours avec le porteur du projet et faire valider par Oriane le portrait, les formulations et les modalités affichées. |
+| Accueil | A conserve la photo de yoga, B présente Oriane, C propose cinq entrées par besoin. D conserve le portrait de B et place les raccourcis de C juste dessous. Cette quatrième proposition est disponible pour comparaison. | Choisir le parcours avec le porteur du projet et faire valider par Oriane le portrait, les formulations et les modalités affichées. |
 | Recette | Trouver le prix d’une première séance individuelle, contacter Oriane sans réserver et demander une séance en cabinet. | Relever hésitations et réussite sans aide. Compléter clavier, zoom, Pa11y, métadonnées et mesures Lighthouse comparables avant de conclure le lot 4. |
 | Offres | Vérifier si la famille est limitée au cabinet et si la mention solidaire « 5 × 50 minutes » est toujours valable. | Conserver les règles existantes jusqu’à clarification par Oriane. |
 | Suite | Étendre le travail au contenu et au SEO, puis aux opérations métier, à la réservation, au poste de travail et à la stabilisation. | Reprendre les critères et les retours arrière des [lots 5 à 9](roadmap.md). Les éventuels exports, dossiers cliniques et outils de facturation demandent un arbitrage distinct. |
