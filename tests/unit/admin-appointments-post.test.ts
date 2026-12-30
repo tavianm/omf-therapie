@@ -221,6 +221,37 @@ beforeEach(() => {
   h.consumeCredits.mockResolvedValue(undefined);
 });
 
+describe('POST /api/admin/appointments/ — credit rollback (#203)', () => {
+  it.each([
+    [6000, 'payment_received'],
+    [1000, 'payment_pending'],
+  ] as const)(
+    'guards the compensating delete for %i cents',
+    async (balance, status) => {
+      h.getAvailableCredit.mockResolvedValue(balance);
+      h.consumeCredits.mockRejectedValueOnce(
+        new Error('CREDIT_APPOINTMENT_CANCELLED'),
+      );
+      const remove = vi.spyOn(h.sb.chain, 'delete');
+      const filters = vi.spyOn(h.sb.chain, 'eq');
+      const { context, captured } = makeContext(
+        makeRequest({ appointment_mode: 'video', use_credit: true }),
+      );
+
+      const response = await POST(context as never);
+
+      expect(response.status).toBe(409);
+      expect(remove).toHaveBeenCalledOnce();
+      expect(filters.mock.calls.slice(-2)).toEqual([
+        ['id', h.sb.row.id],
+        ['status', status],
+      ]);
+      expect(captured).toHaveLength(0);
+      expect(h.sendEmail).not.toHaveBeenCalled();
+    },
+  );
+});
+
 // ---------------------------------------------------------------------------
 // (a) send_email: true → UPDATE sets invitation_sent_at after email success
 // ---------------------------------------------------------------------------
