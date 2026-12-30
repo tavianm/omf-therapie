@@ -224,6 +224,8 @@ export const POST: APIRoute = async ({ request }) => {
       case 'checkout.session.completed':
       case 'checkout.session.async_payment_succeeded': {
         const session = event.data.object as Stripe.Checkout.Session;
+        // A delayed payment can complete Checkout before funds are received.
+        if (session.payment_status !== 'paid') break;
         const appointmentId =
           await resolveAppointmentIdFromCheckoutSession(session);
         const paymentIntentId =
@@ -326,41 +328,92 @@ export async function handlePaymentSucceeded(
   paymentIntentId: string,
   eventId: string,
 ): Promise<void> {
+  if (!paymentIntentId) {
+    logger.error(
+      'stripe-webhook: payment reference missing; reconciliation required',
+      {
+        appointmentId,
+        eventId,
+      },
+    );
+    return;
+  }
   // N1 — Reçu de paiement (idempotence L1 sur stripe_event_id).
   // On ne transitionne que si le statut est encore `payment_pending` ET
   // `stripe_event_id` est NULL : premier livreur seulement effectue l'UPDATE.
-  // En cas de retry (0 lignes / erreur), on retombe sur un SELECT pour relire
-  // la ligne et vérifier le drapeau L2 `confirmation_sent_at` (N2 ci-dessous).
+  // En cas de collision (0 ligne), relire le statut et la référence avant
+  // de vérifier le drapeau L2 `confirmation_sent_at` (N2 ci-dessous).
   const { data: updated, error: updateErr } = await supabaseAdmin
     .from('appointments')
     .update({
       status: 'payment_received',
       stripe_event_id: eventId,
-      stripe_payment_intent_id: paymentIntentId || undefined,
+      stripe_payment_intent_id: paymentIntentId,
     })
     .eq('id', appointmentId)
     .eq('status', 'payment_pending')
     .is('stripe_event_id', null)
     .select()
-    .single();
+    .maybeSingle();
+
+  if (updateErr) {
+    logger.error(
+      'stripe-webhook: payment update failed; retry required',
+      { appointmentId, eventId },
+      updateErr,
+    );
+    throw new Error('Unable to update appointment payment');
+  }
 
   let updatedAppt: Appointment;
 
-  if (updateErr || !updated) {
-    // Retry ou statut inattendu : relire la ligne plutôt que de bailer.
-    // Le garde-fou L2 (confirmation_sent_at) ci-dessous décide si l'on rejoue
-    // les side-effects ou si l'on retourne tôt (déjà livré).
+  if (!updated) {
+    // A collision can be a retry, an incompatible payment or a late payment.
     const { data: fetched, error: fetchErr } = await supabaseAdmin
       .from('appointments')
       .select('*')
       .eq('id', appointmentId)
       .maybeSingle();
 
-    if (fetchErr || !fetched) {
-      // Ligne introuvable : on ne peut rien faire, sortir proprement (200).
-      logger.info('stripe-webhook: RDV introuvable après reçu de paiement', {
-        appointmentId,
-      });
+    if (fetchErr) {
+      logger.error(
+        'stripe-webhook: payment re-read failed; retry required',
+        { appointmentId, eventId },
+        fetchErr,
+      );
+      throw new Error('Unable to read appointment payment');
+    }
+    if (!fetched) {
+      logger.error(
+        'stripe-webhook: appointment missing; payment reconciliation required',
+        { appointmentId, paymentIntentId, eventId },
+      );
+      return;
+    }
+    if (fetched.status === 'payment_pending') {
+      logger.error(
+        'stripe-webhook: pending payment not updated; retry required',
+        { appointmentId, paymentIntentId, eventId },
+      );
+      throw new Error('Pending appointment payment was not updated');
+    }
+    if (fetched.status !== 'payment_received') {
+      logger.error(
+        'stripe-webhook: payment for incompatible status; reconciliation required',
+        { appointmentId, paymentIntentId, eventId, status: fetched.status },
+      );
+      return;
+    }
+    if (fetched.stripe_payment_intent_id !== paymentIntentId) {
+      logger.error(
+        'stripe-webhook: payment reference mismatch; reconciliation required',
+        {
+          appointmentId,
+          paymentIntentId,
+          eventId,
+          storedPaymentIntentId: fetched.stripe_payment_intent_id,
+        },
+      );
       return;
     }
 

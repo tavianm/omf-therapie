@@ -27,7 +27,6 @@ const mockSupabaseChain = {
   select: vi.fn().mockReturnThis(),
   eq: vi.fn().mockReturnThis(),
   is: vi.fn().mockReturnThis(),
-  single: vi.fn(),
   maybeSingle: vi.fn(),
 };
 vi.mock('@/lib/supabase', () => ({
@@ -59,12 +58,14 @@ vi.mock('@/lib/pricing', () => ({
   getModeLabel: vi.fn(() => 'Téléconsultation'),
 }));
 
-// Mock stripe (imported at module level but not used by handlePaymentSucceeded).
-vi.mock('@/lib/stripe', () => ({ getStripe: () => null }));
+const constructEvent = vi.fn();
+vi.mock('@/lib/stripe', () => ({
+  getStripe: () => ({ webhooks: { constructEvent } }),
+}));
 
 // --- Import after mocks -----------------------------------------------------
 
-import { GET, handlePaymentSucceeded } from '@/pages/api/stripe-webhook';
+import { GET, POST, handlePaymentSucceeded } from '@/pages/api/stripe-webhook';
 import { supabaseAdmin } from '@/lib/supabase';
 import { createCalendarEvent } from '@/lib/google-calendar';
 
@@ -86,11 +87,15 @@ function mockFirstDeliveryWins(
     video_link: null,
     google_calendar_event_id: null,
     stripe_payment_intent_id: 'pi_test_123',
+    status: 'payment_received',
     confirmation_sent_at: null,
     ...apptOverrides,
   };
-  // The N1 UPDATE .select().single() returns the updated row.
-  mockSupabaseChain.single.mockResolvedValueOnce({ data: appt, error: null });
+  // The conditional update returns the updated row.
+  mockSupabaseChain.maybeSingle.mockResolvedValueOnce({
+    data: appt,
+    error: null,
+  });
   return appt;
 }
 
@@ -108,13 +113,14 @@ function mockRetryReRead(apptOverrides: Partial<Record<string, unknown>> = {}) {
     video_link: 'https://meet.google.com/existing',
     google_calendar_event_id: 'gcal_existing',
     stripe_payment_intent_id: 'pi_test_123',
+    status: 'payment_received',
     confirmation_sent_at: null,
     ...apptOverrides,
   };
-  // N1 UPDATE fails (already processed) → re-read via .maybeSingle().
-  mockSupabaseChain.single.mockResolvedValueOnce({
+  // The conditional update matches no row, triggering a re-read.
+  mockSupabaseChain.maybeSingle.mockResolvedValueOnce({
     data: null,
-    error: { message: 'no rows' },
+    error: null,
   });
   mockSupabaseChain.maybeSingle.mockResolvedValueOnce({
     data: appt,
@@ -286,6 +292,128 @@ describe('handlePaymentSucceeded — L2 gate (confirmation_sent_at)', () => {
   });
 });
 
+describe('POST — delayed payment', () => {
+  async function deliver(type: string, paymentStatus: string) {
+    vi.stubEnv('STRIPE_WEBHOOK_SECRET', 'test-only');
+    constructEvent.mockReturnValueOnce({
+      id: 'evt_' + type,
+      type,
+      data: {
+        object: {
+          metadata: { appointment_id: 'appt_001' },
+          payment_intent: 'pi_test_123',
+          payment_status: paymentStatus,
+        },
+      },
+    });
+    const request = new Request('https://example.test/api/stripe-webhook/', {
+      method: 'POST',
+      headers: { 'stripe-signature': 'mocked' },
+      body: '{}',
+    });
+    return POST({ request } as Parameters<typeof POST>[0]);
+  }
+
+  it('waits for payment before confirming a completed Checkout', async () => {
+    expect((await deliver('checkout.session.completed', 'unpaid')).status).toBe(
+      200,
+    );
+    expect(supabaseAdmin.from).not.toHaveBeenCalled();
+    mockFirstDeliveryWins();
+    expect(
+      (await deliver('checkout.session.async_payment_succeeded', 'paid'))
+        .status,
+    ).toBe(200);
+    expect(mockBuildAndSend).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns 500 on a transient database failure so the event can be retried', async () => {
+    mockSupabaseChain.maybeSingle.mockResolvedValueOnce({
+      data: null,
+      error: { message: 'offline' },
+    });
+    expect((await deliver('checkout.session.completed', 'paid')).status).toBe(
+      500,
+    );
+    expect(mockBuildAndSend).not.toHaveBeenCalled();
+  });
+});
+
+describe('handlePaymentSucceeded — payment reconciliation', () => {
+  it('resumes confirmation for the same paid payment', async () => {
+    mockRetryReRead();
+    await handlePaymentSucceeded('appt_001', 'pi_test_123', 'evt_retry');
+    expect(mockBuildAndSend).toHaveBeenCalledTimes(1);
+    expect(createCalendarEvent).not.toHaveBeenCalled();
+  });
+
+  it.each(['cancelled', 'confirmed', 'declined'])(
+    'does not confirm a late payment for %s',
+    async status => {
+      mockRetryReRead({ status });
+      await handlePaymentSucceeded('appt_001', 'pi_test_123', 'evt_late');
+      expect(mockBuildAndSend).not.toHaveBeenCalled();
+      expect(createCalendarEvent).not.toHaveBeenCalled();
+      expect(mockSupabaseChain.update).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('retries when a pending appointment was not updated', async () => {
+    mockRetryReRead({ status: 'payment_pending' });
+    await expect(
+      handlePaymentSucceeded('appt_001', 'pi_test_123', 'evt_retry'),
+    ).rejects.toThrow('Pending appointment payment was not updated');
+    expect(mockBuildAndSend).not.toHaveBeenCalled();
+  });
+
+  it.each(['pi_other', null])(
+    'does not confirm with a different or missing stored reference',
+    async reference => {
+      mockRetryReRead({ stripe_payment_intent_id: reference });
+      await handlePaymentSucceeded('appt_001', 'pi_test_123', 'evt_retry');
+      expect(mockBuildAndSend).not.toHaveBeenCalled();
+      expect(createCalendarEvent).not.toHaveBeenCalled();
+    },
+  );
+
+  it('does not transition an appointment when the incoming reference is missing', async () => {
+    await handlePaymentSucceeded('appt_001', '', 'evt_missing');
+    expect(supabaseAdmin.from).not.toHaveBeenCalled();
+  });
+
+  it('acknowledges a missing appointment for manual reconciliation', async () => {
+    mockSupabaseChain.maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({ data: null, error: null });
+    await handlePaymentSucceeded('appt_missing', 'pi_test_123', 'evt_missing');
+    expect(mockBuildAndSend).not.toHaveBeenCalled();
+  });
+
+  it('retries a failed payment update', async () => {
+    mockSupabaseChain.maybeSingle.mockResolvedValueOnce({
+      data: null,
+      error: { message: 'database unavailable' },
+    });
+    await expect(
+      handlePaymentSucceeded('appt_001', 'pi_test_123', 'evt_retry'),
+    ).rejects.toThrow('Unable to update appointment payment');
+    expect(mockBuildAndSend).not.toHaveBeenCalled();
+  });
+
+  it('retries a failed appointment re-read', async () => {
+    mockSupabaseChain.maybeSingle
+      .mockResolvedValueOnce({ data: null, error: null })
+      .mockResolvedValueOnce({
+        data: null,
+        error: { message: 'database unavailable' },
+      });
+    await expect(
+      handlePaymentSucceeded('appt_001', 'pi_test_123', 'evt_retry'),
+    ).rejects.toThrow('Unable to read appointment payment');
+    expect(mockBuildAndSend).not.toHaveBeenCalled();
+  });
+});
+
 // ---------------------------------------------------------------------------
 // Throw-on-failure — patient email fails → throw, confirmation_sent_at NOT set
 // ---------------------------------------------------------------------------
@@ -368,7 +496,7 @@ describe('handlePaymentSucceeded — mark delivered on success', () => {
 
     // Assert — the mark-delivered UPDATE was issued. We verify by checking
     // that the chain's .update was called more than once (N1 + mark-delivered).
-    // The N1 UPDATE happens first (via .single()), then the mark-delivered
+    // The N1 UPDATE happens first, then the mark-delivered
     // UPDATE (via .is('confirmation_sent_at', null)).
     expect(mockBuildAndSend).toHaveBeenCalledTimes(1);
     // The last .is() call should be the confirmation_sent_at IS NULL guard.
