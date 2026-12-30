@@ -7,7 +7,7 @@
 
 import { useEffect, useRef } from 'react';
 import type { Appointment, AppointmentStatus } from '../../../types/appointment';
-import { getModeLabel, getTypeLabel } from '../../../lib/pricing';
+import { getModeLabel, getTypeLabel } from '../../../config/pricing';
 import { formatTimeParis } from '../../../utils/date';
 import { getTriageReasons } from '../../../utils/workbench';
 

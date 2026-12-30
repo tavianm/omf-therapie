@@ -9,6 +9,7 @@ import Footer from '../../components/layout/Footer.astro';
 import { ShareButtons } from '../../components/blog/ShareButtons';
 import { collectionEntryToBlogPost } from '../../utils/blogAdapter';
 import { buildArticleSchema, buildBreadcrumbSchema } from '../../utils/schema';
+import { expandCabinetFacts } from '../../utils/cabinetFacts';
 import { calculateReadingTime } from '../../utils/readingTime';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -21,7 +22,13 @@ export const getStaticPaths: GetStaticPaths = async () => {
 
 type Props = { entry: CollectionEntry<'blog'> };
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content } = await render({
+  ...entry,
+  rendered: entry.rendered && {
+    ...entry.rendered,
+    html: expandCabinetFacts(entry.rendered.html, 'html'),
+  },
+});
 const post = collectionEntryToBlogPost(entry);
 
 // Get related posts (same category, exclude current, not disabled)
@@ -53,7 +60,7 @@ const jsonLd = [
   ]),
 ];
 const canonicalUrl = `https://omf-therapie.fr/blog/${post.slug}`;
-const readingTime = calculateReadingTime(entry.body ?? '');
+const readingTime = calculateReadingTime(post.content);
 ---
 
 <Layout

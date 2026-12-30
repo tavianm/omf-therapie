@@ -1,3 +1,4 @@
+import { eurosToCents } from '../../../config/pricing';
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
@@ -179,9 +180,9 @@ export const POST: APIRoute = async ({ request }) => {
       appointment_mode: appointment_mode as AppointmentMode,
       duration: duration as AppointmentDuration,
       is_first_session: is_first_session as boolean,
-      base_price: pricing.basePrice * 100,
-      discount: pricing.discount * 100,
-      final_price: pricing.finalPrice * 100,
+      base_price: eurosToCents(pricing.basePrice),
+      discount: eurosToCents(pricing.discount),
+      final_price: eurosToCents(pricing.finalPrice),
       scheduled_at: scheduledDate.toISOString(),
       status: 'pending',
     })

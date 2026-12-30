@@ -3,6 +3,7 @@
  * Couleurs, formatage, styles communs et composants réutilisables.
  */
 
+import { centsToEuros } from '../config/pricing';
 import type { CSSProperties } from 'react';
 import { Hr, Text } from '@react-email/components';
 
@@ -81,7 +82,7 @@ export function formatTimeFR(isoString: string): string {
  * Ex: 5000 → "50€" | 5050 → "50.50€"
  */
 export function formatPrice(centimes: number): string {
-  const euros = centimes / 100;
+  const euros = centsToEuros(centimes);
   return Number.isInteger(euros) ? `${euros}€` : `${euros.toFixed(2)}€`;
 }
 

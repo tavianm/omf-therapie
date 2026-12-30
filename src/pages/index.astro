@@ -1,4 +1,5 @@
 ---
+import { CABINET } from '../config/cabinet';
 import AboutSection from '../components/home/AboutSection';
 import FAQSection from '../components/home/FAQSection';
 import { HeroSection } from '../components/home/HeroSection';
@@ -29,7 +30,7 @@ const jsonLd = [
 
 <Layout
   title="Oriane Montabonnet — Psychopraticienne à Castelnau-le-Lez | Thérapie individuelle, couple, famille"
-  description="Oriane Montabonnet, psychopraticienne au Cabinet EnCorps à Castelnau-le-Lez, près de Montpellier, vous accompagne en thérapie individuelle, de couple et familiale."
+  description={`Oriane Montabonnet, psychopraticienne au ${CABINET.name} à ${CABINET.city}, près de Montpellier, vous accompagne en thérapie individuelle, de couple et familiale.`}
   canonical="https://omf-therapie.fr/"
   jsonLd={jsonLd}
 >

@@ -52,10 +52,10 @@ imageUrl: "https://images.pexels.com/photos/5699456/pexels-photo-5699456.jpeg"
 <p>Je le dis souvent : au-delà de la méthode, la relation compte énormément. Si vous sentez que vous pouvez parler sans être jugé, que vous êtes accueilli avec respect et que quelque chose de la confiance peut se construire, c'est un bon signe. Et si, après 2 ou 3 séances, vous ne vous sentez pas à votre place, il est tout à fait légitime de chercher un autre professionnel.</p>
 
 <h3>3. Renseignez-vous sur les tarifs et le remboursement</h3>
-<p>Selon le type d'accompagnement, les séances se situent généralement entre 50 € et 100 € (thérapie individuelle, couple ou familiale, en 60 ou 90 minutes). Certaines mutuelles proposent un remboursement partiel : cela peut soulager un peu le coût du suivi, donc cela vaut la peine de vous renseigner en amont.</p>
+<p>Selon le type d'accompagnement, les séances se situent généralement entre {{price.min}} € et {{price.max}} € (thérapie individuelle, couple ou familiale, en 60 ou 90 minutes). Certaines mutuelles proposent un remboursement partiel : cela peut soulager un peu le coût du suivi, donc cela vaut la peine de vous renseigner en amont.</p>
 
 <h3>4. Vérifiez la localisation et les horaires</h3>
-<p>Quand on hésite déjà à consulter, chaque détail pratique compte. Je vous reçois les mercredis et jeudis sur rendez-vous au <strong>Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>. Les consultations ont lieu du lundi au vendredi, de 8 h à 12 h et de 14 h à 19 h, selon le mode de consultation.</p>
+<p>Quand on hésite déjà à consulter, chaque détail pratique compte. Je vous reçois les mercredis et jeudis sur rendez-vous au <strong>{{cabinet.address}}</strong>. Les consultations ont lieu du lundi au vendredi, de 8 h à 12 h et de 14 h à 19 h, selon le mode de consultation.</p>
 
 <h2>Quelles approches thérapeutiques existent ?</h2>
 

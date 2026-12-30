@@ -4,13 +4,6 @@ declare global {
   }
 }
 
-/** Estimated session value by appointment type (90-min base price, EUR) */
-export const APPOINTMENT_ESTIMATED_VALUE: Record<string, number> = {
-  individual: 65,
-  couple: 90,
-  family: 100,
-};
-
 /**
  * Fire a GA4 event via the main-thread gtag shim.
  * Works from React islands — gtag is forwarded to the Partytown worker via dataLayer.

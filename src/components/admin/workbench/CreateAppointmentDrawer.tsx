@@ -18,8 +18,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { Appointment } from '../../../types/appointment';
 import type { PrefillData } from '../../../types/patient';
-import type { AppointmentType, AppointmentMode } from '../../../lib/pricing';
-import { calculatePrice } from '../../../lib/pricing';
+import type { AppointmentType, AppointmentMode } from '../../../config/pricing';
+import { centsToEuros, calculatePrice } from '../../../config/pricing';
 import {
   MAX_APPOINTMENT_DURATION_MINUTES,
   MIN_APPOINTMENT_DURATION_MINUTES,
@@ -224,7 +224,7 @@ export function CreateAppointmentDrawer({ open, appointments, prefill, onClose, 
 
   const creditEuros = useMemo(() => {
     if (!form.use_credit || availableCredit == null || availableCredit <= 0 || livePrice == null) return 0;
-    return Math.min(availableCredit / 100, livePrice);
+    return Math.min(centsToEuros(availableCredit), livePrice);
   }, [form.use_credit, availableCredit, livePrice]);
   const amountDueEuros = livePrice == null ? null : Math.max(0, livePrice - creditEuros);
 
@@ -722,7 +722,7 @@ export function CreateAppointmentDrawer({ open, appointments, prefill, onClose, 
                         onChange={(e) => update('use_credit', e.target.checked)}
                         className="h-4 w-4 rounded-sm border-sage-300 text-mint-600 focus:ring-mint-400"
                       />
-                      Utiliser l'avoir disponible ({(availableCredit / 100).toFixed(2)} €)
+                      Utiliser l'avoir disponible ({centsToEuros(availableCredit).toFixed(2)} €)
                     </label>
                   )}
                 </div>

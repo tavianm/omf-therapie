@@ -5,9 +5,9 @@
  */
 
 import { useCallback, useMemo, useState } from 'react';
-import { calculatePrice } from '../lib/pricing';
-import type { PricingResult } from '../lib/pricing';
-import { APPOINTMENT_ESTIMATED_VALUE, trackEvent } from '../lib/analytics';
+import { BASE_PRICES, calculatePrice } from '../config/pricing';
+import type { PricingResult } from '../config/pricing';
+import { trackEvent } from '../lib/analytics';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -194,7 +194,7 @@ export function useBooking() {
       // `method: 'booking_form'`. step transitions to 'submitted' below.
       trackEvent('generate_lead', {
         currency: 'EUR',
-        value: APPOINTMENT_ESTIMATED_VALUE[state.appointment_type ?? 'individual'] ?? 65,
+        value: BASE_PRICES[state.appointment_type ?? 'individual'][90],
         method: 'booking_form',
         appointment_type: state.appointment_type ?? undefined,
         appointment_mode: state.appointment_mode ?? undefined,

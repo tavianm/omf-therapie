@@ -1,4 +1,6 @@
 ---
+import { BASE_PRICES, FIRST_SESSION_DISCOUNT } from '../../config/pricing';
+import { CABINET, CABINET_ADDRESS } from '../../config/cabinet';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/islands/Navbar';
 import Footer from '../../components/layout/Footer.astro';
@@ -40,7 +42,7 @@ const jsonLd = [
 
 <Layout
   title="Thérapie de couple à Castelnau-le-Lez | Oriane Montabonnet — Psychopraticienne"
-  description="Thérapie de couple à Castelnau-le-Lez avec Oriane Montabonnet, psychopraticienne. Accompagnement des conflits conjugaux, communication, reconstruction du lien. Cabinet EnCorps à Castelnau-le-Lez."
+  description={`Thérapie de couple à Castelnau-le-Lez avec Oriane Montabonnet, psychopraticienne. Accompagnement des conflits conjugaux, communication, reconstruction du lien. ${CABINET.name} à Castelnau-le-Lez.`}
   canonical="https://omf-therapie.fr/services/therapie-de-couple"
   jsonLd={jsonLd}
 >
@@ -89,7 +91,7 @@ const jsonLd = [
 
       <div>
         <h2 class="font-serif text-2xl text-sage-800 mb-3">Comment se déroule une thérapie de couple ?</h2>
-        <p class="text-sage-600 leading-relaxed mb-4">La thérapie de couple repose sur des séances de 60 ou 90 minutes au Cabinet EnCorps à Castelnau-le-Lez. Les deux partenaires sont accueillis ensemble dans un espace neutre et confidentiel. Je guide les échanges sans prendre parti pour l'un ou l'autre : mon rôle est de faciliter une communication constructive et d'aider chaque partenaire à exprimer ses besoins et à entendre ceux de l'autre.</p>
+        <p class="text-sage-600 leading-relaxed mb-4">La thérapie de couple repose sur des séances de 60 ou 90 minutes au {CABINET.name} à Castelnau-le-Lez. Les deux partenaires sont accueillis ensemble dans un espace neutre et confidentiel. Je guide les échanges sans prendre parti pour l'un ou l'autre : mon rôle est de faciliter une communication constructive et d'aider chaque partenaire à exprimer ses besoins et à entendre ceux de l'autre.</p>
         <p class="text-sage-600 leading-relaxed mb-4">Des séances individuelles alternées peuvent être proposées ponctuellement, selon la dynamique du suivi, pour permettre à chacun d'explorer sa propre part dans la relation. L'objectif n'est pas de « sauver le couple à tout prix », mais d'améliorer la communication et la compréhension mutuelle — que cela conduise à une reconstruction du lien ou à une séparation plus apaisée.</p>
         <p class="text-sage-600 leading-relaxed">La fréquence habituelle est d'une séance toutes les 2 à 3 semaines. Un bilan intermédiaire est établi après 2 à 3 séances pour réévaluer les objectifs ensemble.</p>
       </div>
@@ -103,13 +105,13 @@ const jsonLd = [
 
       <div>
         <h2 class="font-serif text-2xl text-sage-800 mb-3">Durée et tarifs</h2>
-        <p class="text-sage-600 leading-relaxed mb-4">Chaque séance dure <strong class="font-semibold text-sage-700">60 ou 90 minutes</strong>. Le tarif est de <strong class="font-semibold text-sage-700">75 € (60 min) ou 90 € (90 min)</strong> par séance, avec un tarif réduit de 15 € sur la première séance.</p>
+        <p class="text-sage-600 leading-relaxed mb-4">Chaque séance dure <strong class="font-semibold text-sage-700">60 ou 90 minutes</strong>. Le tarif est de <strong class="font-semibold text-sage-700">{BASE_PRICES.couple[60]} € (60 min) ou {BASE_PRICES.couple[90]} € (90 min)</strong> par séance, avec un tarif réduit de {FIRST_SESSION_DISCOUNT} € sur la première séance.</p>
         <p class="text-sage-600 leading-relaxed">Les honoraires ne sont pas remboursés par l'Assurance maladie. Certaines mutuelles proposent toutefois une prise en charge partielle des séances de psychothérapie — renseignez-vous auprès de votre complémentaire santé. Le règlement s'effectue en espèces ou par virement bancaire à l'issue de chaque séance.</p>
       </div>
 
       <div>
         <h2 class="font-serif text-2xl text-sage-800 mb-3">À Montpellier et dans l'Hérault</h2>
-        <p class="text-sage-600 leading-relaxed mb-4">Les séances ont lieu du lundi au vendredi, de 8 h à 12 h et de 14 h à 19 h, selon le mode de consultation. Je vous reçois les mercredis et jeudis sur rendez-vous au <strong class="font-semibold text-sage-700">Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong>. Le cabinet est accessible par le tramway ligne 2, arrêt Georges-Pompidou. Un parking gratuit se trouve à proximité.</p>
+        <p class="text-sage-600 leading-relaxed mb-4">Les séances ont lieu du lundi au vendredi, de 8 h à 12 h et de 14 h à 19 h, selon le mode de consultation. Je vous reçois les mercredis et jeudis sur rendez-vous au <strong class="font-semibold text-sage-700">{CABINET_ADDRESS}</strong>. Le cabinet est accessible par le tramway ligne 2, arrêt Georges-Pompidou. Un parking gratuit se trouve à proximité.</p>
         <p class="text-sage-600 leading-relaxed mb-4">De nombreux couples viennent depuis Castelnau-le-Lez, Lattes, Pérols, Villeneuve-lès-Maguelone ou d'autres communes de l'Hérault (34). Des séances en téléconsultation sécurisée sont disponibles pour les couples dont l'un des partenaires ne peut pas se déplacer.</p>
         <p class="text-sage-600 leading-relaxed">Vous souhaitez commencer ? <a href="/rendez-vous/" class="text-mint-600 hover:text-mint-700 underline underline-offset-2">Prenez rendez-vous avec moi</a> pour un premier échange et convenir d'une date — la démarche est confidentielle et sans engagement.</p>
       </div>
@@ -134,7 +136,7 @@ const jsonLd = [
         <p class="text-sage-600 leading-relaxed mb-4">Formée aux Thérapies Comportementales, Cognitives et Émotionnelles (TCCE), j'applique cette approche à la dynamique du couple pour travailler sur trois leviers essentiels : identifier les patterns de communication négatifs, aider chacun à exprimer ses besoins et reconstruire progressivement la confiance.</p>
         <p class="text-sage-600 leading-relaxed mb-4">Concrètement, les séances alternent entre exploration des schémas relationnels (ces réactions automatiques qui alimentent les conflits malgré la bonne volonté des deux partenaires) et apprentissage d'outils concrets : communication non-violente, écoute active, gestion des déclencheurs émotionnels. Des exercices pratiques sont proposés entre les séances pour ancrer les changements dans le quotidien.</p>
         <p class="text-sage-600 leading-relaxed mb-4">Le rythme habituel est d'une séance par semaine en début de suivi, puis d'un espacement progressif à mesure que les choses s'apaisent. La durée moyenne d'une thérapie de couple TCCE est de 10 à 20 séances, selon la nature et l'ancienneté des difficultés. Les deux partenaires participent ensemble à chaque séance ; des entretiens individuels complémentaires peuvent être proposés ponctuellement si la situation le justifie.</p>
-        <p class="text-sage-600 leading-relaxed">Je vous reçois au <strong class="font-semibold text-sage-700">Cabinet EnCorps à Castelnau-le-Lez</strong>, ou en téléconsultation sécurisée pour les couples dont l'un des partenaires ne peut pas se déplacer.</p>
+        <p class="text-sage-600 leading-relaxed">Je vous reçois au <strong class="font-semibold text-sage-700">{CABINET.name} à Castelnau-le-Lez</strong>, ou en téléconsultation sécurisée pour les couples dont l'un des partenaires ne peut pas se déplacer.</p>
       </section>
 
       <div>

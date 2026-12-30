@@ -17,7 +17,7 @@
 import { useDeferredValue, useMemo, useState } from 'react';
 import type { Appointment } from '../../../../types/appointment';
 import type { PrefillData } from '../../../../types/patient';
-import { getTypeLabel, getModeLabel } from '../../../../lib/pricing';
+import { centsToEuros, getTypeLabel, getModeLabel } from '../../../../config/pricing';
 import { formatTimeParis, isUpcoming } from '../../../../utils/date';
 import {
   aggregatePatients,
@@ -34,7 +34,7 @@ interface PatientsViewProps {
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 
 function euros(cents: number): string {
-  return `${(cents / 100).toFixed(2).replace(/\.00$/, '')} €`;
+  return `${centsToEuros(cents).toFixed(2).replace(/\.00$/, '')} €`;
 }
 
 function formatDateLong(iso: string): string {

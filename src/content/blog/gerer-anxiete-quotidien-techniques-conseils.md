@@ -67,7 +67,7 @@ En pratiquant régulièrement ces techniques, vous développerez progressivement
 
 ## Accompagnement de l'anxiété à Castelnau-le-Lez
 
-Si l'anxiété affecte significativement votre quotidien, un accompagnement thérapeutique peut faire une vraie différence. Thérapeute à **Castelnau-le-Lez**, je propose des séances individuelles adaptées à votre situation au **Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez**. Je reçois également les patients de Montpellier, de Lattes, de Pérols et des communes environnantes. Contactez-moi au **06 50 33 18 53**.
+Si l'anxiété affecte significativement votre quotidien, un accompagnement thérapeutique peut faire une vraie différence. Thérapeute à **Castelnau-le-Lez**, je propose des séances individuelles adaptées à votre situation au **{{cabinet.address}}**. Je reçois également les patients de Montpellier, de Lattes, de Pérols et des communes environnantes. Contactez-moi au **06 50 33 18 53**.
 
 <p>Pour en savoir plus sur mon accompagnement, découvrez <a href="/services/anxiete-montpellier" class="text-mint-600 hover:text-mint-800 underline">ma page dédiée à l'anxiété et au stress</a>.</p>
 

@@ -1,3 +1,4 @@
+import { eurosToCents } from '../../../../config/pricing';
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
@@ -238,7 +239,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   // 5. Avoir (avoir interne) — montant dû = final_price − crédit consommé
   const isVideo = appointment_mode === 'video';
-  const finalPriceCents = pricing.finalPrice * 100;
+  const finalPriceCents = eurosToCents(pricing.finalPrice);
   let creditApplied = 0;
 
   if (use_credit === true) {
@@ -276,8 +277,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
       patient_reason: patient_reason ?? '',
       is_first_session: isFirstSession,
       status: initialStatus,
-      base_price: pricing.basePrice * 100,
-      discount: pricing.discount * 100,
+      base_price: eurosToCents(pricing.basePrice),
+      discount: eurosToCents(pricing.discount),
       final_price: finalPriceCents,
       credit_applied: creditApplied,
       video_link: isVideo ? (video_link ?? null) : null,

@@ -14,7 +14,7 @@ export type {
   AppointmentType,
   AppointmentDuration,
   AppointmentMode,
-} from '../lib/pricing';
+} from '../config/pricing';
 
 // ---------------------------------------------------------------------------
 // Statut du rendez-vous

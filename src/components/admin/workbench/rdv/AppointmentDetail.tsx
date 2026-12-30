@@ -15,7 +15,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Appointment } from '../../../../types/appointment';
-import { getTypeLabel, getModeLabel } from '../../../../lib/pricing';
+import { centsToEuros, getTypeLabel, getModeLabel } from '../../../../config/pricing';
 import {
   formatDayHeader,
   formatTimeParis,
@@ -50,7 +50,7 @@ interface AppointmentDetailProps {
 }
 
 function euros(cents: number): string {
-  return `${(cents / 100).toFixed(2).replace(/\.00$/, '')} €`;
+  return `${centsToEuros(cents).toFixed(2).replace(/\.00$/, '')} €`;
 }
 
 function paymentLabel(appointment: Appointment): string {

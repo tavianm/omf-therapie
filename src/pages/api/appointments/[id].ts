@@ -1,3 +1,4 @@
+import { centsToEuros, confirmationPriceCents } from '../../../config/pricing';
 export const prerender = false;
 
 import type { APIRoute } from 'astro';
@@ -23,9 +24,6 @@ import {
 import {
   getTypeLabel,
   getModeLabel,
-  calculatePrice,
-  FIRST_SESSION_DISCOUNT,
-  SOLIDARITY_DISCOUNT,
 } from '../../../lib/pricing';
 import { createAppointmentPaymentLink, getStripe } from '../../../lib/stripe';
 import {
@@ -352,72 +350,10 @@ export const PATCH: APIRoute = async ({ request, params }) => {
       const resolvedSolidarity =
         typeof is_solidarity === 'boolean' ? is_solidarity : false;
 
-      // Manual-price detection: the stored row may carry a price set manually
-      // at creation (admin override_price, e.g. 60 min at 30€) or a custom
-      // duration (15–240 min) outside the 60/90 grid. Recomputing from the
-      // grid here would either throw (custom duration → uncaught HTML 500)
-      // or silently replace the manual price — and the recomputed value
-      // propagates to the Stripe Payment Link below. Compare the stored basis
-      // against the grid recomputation; on divergence, keep the stored
-      // base_price and only re-apply the relative discount change requested
-      // by this action.
-      let manualPrice = false;
-      try {
-        const storedGrid = calculatePrice(
-          appointment.appointment_type,
-          appointment.duration,
-          appointment.is_first_session,
-        );
-        manualPrice =
-          storedGrid.basePrice * 100 !== appointment.base_price ||
-          storedGrid.finalPrice * 100 !== appointment.final_price;
-      } catch {
-        // Duration outside the 60/90 grid → the price can only be a manual one.
-        manualPrice = true;
-      }
-
-      try {
-        if (manualPrice) {
-          // Stored basis wins: re-apply only the discount change on top of the
-          // stored base_price, via calculatePrice's overridePrice parameter.
-          // The discount is capped at the base so final_price stays >= 0.
-          const remiseEuros = resolvedSolidarity
-            ? SOLIDARITY_DISCOUNT
-            : resolvedFirstSession
-              ? FIRST_SESSION_DISCOUNT
-              : 0;
-          const appliedRemise = Math.min(
-            remiseEuros,
-            appointment.base_price / 100,
-          );
-          const pricing = calculatePrice(
-            appointment.appointment_type,
-            appointment.duration,
-            resolvedFirstSession,
-            resolvedSolidarity,
-            appointment.base_price / 100 - appliedRemise,
-          );
-          updateData.discount = appliedRemise * 100; // → centimes
-          updateData.final_price = pricing.finalPrice * 100; // → centimes
-        } else {
-          const pricing = calculatePrice(
-            appointment.appointment_type,
-            appointment.duration,
-            resolvedFirstSession,
-            resolvedSolidarity,
-          );
-          updateData.discount = pricing.discount * 100; // → centimes
-          updateData.final_price = pricing.finalPrice * 100; // → centimes
-        }
-        updateData.is_first_session = resolvedFirstSession;
-      } catch (pricingErr) {
-        logger.error(
-          'appointments/patch: price recalculation failed (confirm)',
-          { appointmentId: id },
-          pricingErr,
-        );
-        return errorResponse(500, 'Erreur lors du recalcul du tarif');
-      }
+      const price = confirmationPriceCents(appointment, resolvedFirstSession, resolvedSolidarity);
+      updateData.discount = price.discount;
+      updateData.final_price = price.finalPrice;
+      updateData.is_first_session = resolvedFirstSession;
     }
 
     // Validation URL vidéo
@@ -877,9 +813,9 @@ export const PATCH: APIRoute = async ({ request, params }) => {
 
     const messageParts = ['Rendez-vous annulé.'];
     if (issuedCredit)
-      messageParts.push(`Avoir de ${creditCashAmount / 100}€ émis.`);
+      messageParts.push(`Avoir de ${centsToEuros(creditCashAmount)}€ émis.`);
     if (restoredAmount > 0)
-      messageParts.push(`Avoir de ${restoredAmount / 100}€ restitué.`);
+      messageParts.push(`Avoir de ${centsToEuros(restoredAmount)}€ restitué.`);
 
     return jsonResponse({
       appointment: updatedAppt,

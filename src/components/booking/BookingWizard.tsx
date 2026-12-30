@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useBooking } from '../../hooks/useBooking';
 import type { BookingState, BookingStep } from '../../hooks/useBooking';
-import { getTypeLabel, getModeLabel } from '../../lib/pricing';
+import { getTypeLabel, getModeLabel, FIRST_SESSION_DISCOUNT } from '../../config/pricing';
 import { trackEvent } from '../../lib/analytics';
 
 // ---------------------------------------------------------------------------
@@ -340,7 +340,7 @@ function TypeModeStep({
         />
         <span className="text-sm text-sage-700">
           C'est ma <span className="font-semibold">première consultation</span>
-          <span className="ml-1 text-xs text-sage-600">(−15€ de réduction)</span>
+          <span className="ml-1 text-xs text-sage-600">(−{FIRST_SESSION_DISCOUNT}€ de réduction)</span>
         </span>
       </label>
 

@@ -5,11 +5,12 @@
 
 import { useState, useMemo, useRef, useEffect } from "react";
 import {
+  centsToEuros,
   calculatePrice,
   SOLIDARITY_DISCOUNT,
   FIRST_SESSION_DISCOUNT,
-} from "../../lib/pricing";
-import type { AppointmentType, AppointmentDuration, AppointmentMode } from "../../lib/pricing";
+} from "../../config/pricing";
+import type { AppointmentType, AppointmentDuration, AppointmentMode } from "../../config/pricing";
 import type { PrefillData } from "../../types/patient";
 
 // ---------------------------------------------------------------------------
@@ -272,7 +273,7 @@ function AdminCreateModal({ onClose, prefillData }: { onClose: () => void; prefi
   // Avoir déductible (centimes → euros). Plafonné au prix final si l'avoir est plus grand.
   const creditEuros = useMemo(() => {
     if (!form.use_credit || availableCredit == null || availableCredit <= 0) return 0;
-    return Math.min(availableCredit / 100, livePrice.finalPrice);
+    return Math.min(centsToEuros(availableCredit), livePrice.finalPrice);
   }, [form.use_credit, availableCredit, livePrice.finalPrice]);
 
   const amountDueEuros = Math.max(0, livePrice.finalPrice - creditEuros);
@@ -591,7 +592,7 @@ function AdminCreateModal({ onClose, prefillData }: { onClose: () => void; prefi
                 <span className="text-sm text-sage-700 font-sans group-hover:text-sage-900">
                   Utiliser l'avoir disponible{" "}
                   <span className="text-mint-700 font-medium">
-                    ({(availableCredit / 100).toFixed(2)}€)
+                    ({centsToEuros(availableCredit).toFixed(2)}€)
                   </span>
                   {form.use_credit && amountDueEuros === 0 && (
                     <span className="block text-xs text-mint-700 mt-0.5">

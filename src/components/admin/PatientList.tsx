@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { toast, Toaster } from "react-hot-toast";
-import { getModeLabel, getTypeLabel } from "../../lib/pricing";
+import { centsToEuros, getModeLabel, getTypeLabel } from "../../config/pricing";
 import { AdminCreateButton } from "./AdminCreateButton";
 import type { Patient, PrefillData, AppointmentStatus } from "../../types/patient";
 import { isReviewableAppointment } from "../../utils/workbench";
@@ -27,7 +27,7 @@ function formatDate(iso: string): string {
 }
 
 function formatPrice(cents: number): string {
-  return `${Math.round(cents / 100)}€`;
+  return `${centsToEuros(cents)}€`;
 }
 
 function getPanelId(email: string): string {

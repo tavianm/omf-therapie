@@ -18,7 +18,7 @@
 
 import { useMemo, useState } from 'react';
 import type { Appointment } from '../../../types/appointment';
-import { getTypeLabel } from '../../../lib/pricing';
+import { getTypeLabel } from '../../../config/pricing';
 import { formatTimeParis, isSameParisDay } from '../../../utils/date';
 import {
   getDemandItems,

@@ -1,3 +1,4 @@
+import { BASE_PRICES, FIRST_SESSION_DISCOUNT, SOLIDARITY_DISCOUNT } from "../../config/pricing";
 import { motion } from "framer-motion";
 import { CommitmentSection } from "../pricing/CommitmentSection";
 import { CTASection } from "../pricing/CTASection";
@@ -12,45 +13,45 @@ const PricingSection = () => {
     {
       title: "Thérapie Individuelle",
       priceDetails: [
-        { price: "50€", duration: "60 minutes" },
-        { price: "65€", duration: "90 minutes" },
+        { price: `${BASE_PRICES.individual[60]}€`, duration: "60 minutes" },
+        { price: `${BASE_PRICES.individual[90]}€`, duration: "90 minutes" },
       ],
       features: [
         "Suivi personnalisé",
         "Séance en cabinet",
         "Téléconsultation",
-        "1<sup>re</sup> séance => -15€",
+        `1<sup>re</sup> séance => -${FIRST_SESSION_DISCOUNT}€`,
       ],
     },
     {
       title: "Thérapie conjugale",
       priceDetails: [
-        { price: "75€", duration: "60 minutes" },
-        { price: "90€", duration: "90 minutes" },
+        { price: `${BASE_PRICES.couple[60]}€`, duration: "60 minutes" },
+        { price: `${BASE_PRICES.couple[90]}€`, duration: "90 minutes" },
       ],
       features: [
         "Médiation relationnelle",
         "Séance en cabinet",
         "Téléconsultation",
-        "1<sup>re</sup> séance => -15€",
+        `1<sup>re</sup> séance => -${FIRST_SESSION_DISCOUNT}€`,
       ],
     },
     {
       title: "Thérapie familiale",
       priceDetails: [
-        { price: "85€", duration: "60 minutes" },
-        { price: "100€", duration: "90 minutes" },
+        { price: `${BASE_PRICES.family[60]}€`, duration: "60 minutes" },
+        { price: `${BASE_PRICES.family[90]}€`, duration: "90 minutes" },
       ],
       features: [
         "Suivi personnalisé",
         "Médiation relationnelle",
         "Séance en cabinet",
-        "1<sup>re</sup> séance => -15€",
+        `1<sup>re</sup> séance => -${FIRST_SESSION_DISCOUNT}€`,
       ],
     },
     {
       title: "Tarifs solidaires",
-      priceDetails: [{ price: "-10€", duration: "séance" }],
+      priceDetails: [{ price: `-${SOLIDARITY_DISCOUNT}€`, duration: "séance" }],
       duration: "5 x 50 minutes",
       features: [
         "RSA / ASS / Etudiant",

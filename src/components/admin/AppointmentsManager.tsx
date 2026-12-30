@@ -27,7 +27,7 @@ import {
   isUpcoming,
   toParisDateString,
 } from '../../utils/date';
-import { getModeLabel } from '../../lib/pricing';
+import { getModeLabel } from '../../config/pricing';
 
 // ---------------------------------------------------------------------------
 // Types & constantes

@@ -2,9 +2,9 @@
 // Sous-composant ConfirmModal (isolé de AppointmentCard)
 // ---------------------------------------------------------------------------
 
-import { calculatePrice, SOLIDARITY_DISCOUNT } from '@/lib/pricing';
+import { centsToEuros, confirmationPriceCents, SOLIDARITY_DISCOUNT, FIRST_SESSION_DISCOUNT } from '@/config/pricing';
 import type { Appointment } from '@/types/appointment';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Modal } from './Modal';
 
 interface ConfirmModalProps {
@@ -32,17 +32,7 @@ export function ConfirmModal({
   );
   const [isSolidarity, setIsSolidarity] = useState(false);
 
-  // ✅ useMemo ne tourne que dans ce composant, pas pour chaque card
-  const livePrice = useMemo(
-    () =>
-      calculatePrice(
-        appointment.appointment_type,
-        appointment.duration,
-        overrideFirstSession,
-        isSolidarity,
-      ),
-    [appointment.appointment_type, appointment.duration, overrideFirstSession, isSolidarity],
-  );
+  const livePrice = confirmationPriceCents(appointment, overrideFirstSession, isSolidarity);
 
   return (
     <Modal title="Confirmer le rendez-vous" onClose={onClose}>
@@ -68,7 +58,7 @@ export function ConfirmModal({
             />
             <span className="text-sm text-sage-700 font-sans group-hover:text-sage-900">
               Remise nouveau client{" "}
-              <span className="text-sage-400">(−15€ première séance)</span>
+              <span className="text-sage-400">(−{FIRST_SESSION_DISCOUNT}€ première séance)</span>
             </span>
           </label>
           <label className="flex items-center gap-3 cursor-pointer group">
@@ -95,16 +85,16 @@ export function ConfirmModal({
         </div>
         <div className="mt-3 flex items-center justify-between border-t border-sage-200 pt-3">
           <span className="text-xs text-sage-500 font-sans">
-            Base {livePrice.basePrice}€
+            Base {centsToEuros(appointment.base_price)}€
             {livePrice.discount > 0 && (
               <span className="text-mint-700">
                 {" "}
-                · remise −{livePrice.discount}€
+                · remise −{centsToEuros(livePrice.discount)}€
               </span>
             )}
           </span>
           <span className="text-base font-semibold text-sage-900 font-sans">
-            À régler : {livePrice.finalPrice}€
+            À régler : {centsToEuros(livePrice.finalPrice)}€
           </span>
         </div>
       </div>

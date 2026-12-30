@@ -1,4 +1,5 @@
 ---
+import { CABINET, CABINET_ADDRESS } from '../../config/cabinet';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/islands/Navbar';
 import Footer from '../../components/layout/Footer.astro';
@@ -40,7 +41,7 @@ const jsonLd = [
 
 <Layout
   title="Anxiété à Castelnau-le-Lez — Aide & Accompagnement | Oriane Montabonnet"
-  description="Anxiété à Castelnau-le-Lez ? Oriane Montabonnet, psychopraticienne TCCE, vous accompagne pour réduire vos angoisses. Cabinet EnCorps à Castelnau-le-Lez."
+  description={`Anxiété à Castelnau-le-Lez ? Oriane Montabonnet, psychopraticienne TCCE, vous accompagne pour réduire vos angoisses. ${CABINET.name} à Castelnau-le-Lez.`}
   canonical="https://omf-therapie.fr/services/anxiete-montpellier"
   jsonLd={jsonLd}
 >
@@ -63,7 +64,7 @@ const jsonLd = [
           </ol>
         </nav>
         <h1 class="font-serif text-3xl md:text-4xl lg:text-5xl font-semibold text-sage-800 mb-6">Aide pour l'anxiété à Castelnau-le-Lez</h1>
-        <p class="text-xl text-sage-600 max-w-3xl leading-relaxed">L'anxiété touche de nombreuses personnes à Montpellier et peut considérablement altérer la qualité de vie au quotidien. Dans un cadre bienveillant et confidentiel, je vous accompagne avec des outils TCCE concrets pour comprendre votre anxiété, réduire vos angoisses et retrouver confiance en vous. Je vous reçois au Cabinet EnCorps à Castelnau-le-Lez.</p>
+        <p class="text-xl text-sage-600 max-w-3xl leading-relaxed">L'anxiété touche de nombreuses personnes à Montpellier et peut considérablement altérer la qualité de vie au quotidien. Dans un cadre bienveillant et confidentiel, je vous accompagne avec des outils TCCE concrets pour comprendre votre anxiété, réduire vos angoisses et retrouver confiance en vous. Je vous reçois au {CABINET.name} à Castelnau-le-Lez.</p>
         <div class="mt-6">
           <a href="/rendez-vous/" class="btn-primary">
             Prendre rendez-vous
@@ -116,7 +117,7 @@ const jsonLd = [
         <p class="text-sage-600 leading-relaxed mb-4">La <strong class="font-semibold text-sage-700">première séance</strong> est consacrée à un bilan complet : comprendre votre histoire, identifier les situations qui déclenchent votre anxiété, définir ensemble des objectifs thérapeutiques réalistes. Cette séance n'engage à rien : elle permet simplement de vérifier que le suivi proposé correspond à vos besoins.</p>
         <p class="text-sage-600 leading-relaxed mb-4">Les <strong class="font-semibold text-sage-700">séances suivantes</strong> alternent entre exploration des pensées et émotions anxieuses, transmission d'outils TCCE adaptés à votre profil, et mise en place d'exercices pratiques à réaliser entre les rendez-vous. Ces exercices sont essentiels : l'anxiété se travaille aussi en dehors du cabinet.</p>
         <p class="text-sage-600 leading-relaxed mb-4">Le <strong class="font-semibold text-sage-700">rythme habituel</strong> est d'une séance par semaine en début de suivi, puis bihebdomadaire une fois les outils bien intégrés. La durée moyenne d'un suivi pour l'anxiété est de 8 à 20 séances, selon l'intensité des symptômes et la nature des objectifs poursuivis.</p>
-        <p class="text-sage-600 leading-relaxed">Les séances se déroulent en présentiel au <strong class="font-semibold text-sage-700">Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez</strong> (tramway ligne 2, arrêt Georges-Pompidou, parking gratuit à proximité), ou en <strong class="font-semibold text-sage-700">téléconsultation sécurisée</strong> pour les personnes ne pouvant pas se déplacer.</p>
+        <p class="text-sage-600 leading-relaxed">Les séances se déroulent en présentiel au <strong class="font-semibold text-sage-700">{CABINET_ADDRESS}</strong> (tramway ligne 2, arrêt Georges-Pompidou, parking gratuit à proximité), ou en <strong class="font-semibold text-sage-700">téléconsultation sécurisée</strong> pour les personnes ne pouvant pas se déplacer.</p>
       </section>
 
       <section aria-labelledby="section-tarifs">

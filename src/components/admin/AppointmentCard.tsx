@@ -14,7 +14,7 @@
  */
 
 import { useState } from 'react';
-import { getModeLabel, getTypeLabel } from '../../lib/pricing';
+import { centsToEuros, getModeLabel, getTypeLabel } from '../../config/pricing';
 import type { Appointment, AppointmentStatus } from '../../types/appointment';
 import { isCancellableByTherapist } from '../../utils/date';
 import { isReviewableAppointment } from '../../utils/workbench';
@@ -71,7 +71,7 @@ function formatDate(iso: string): string {
 }
 
 function formatPrice(centimes: number): string {
-  return `${Math.round(centimes / 100)}€`;
+  return `${centsToEuros(centimes)}€`;
 }
 
 // ---------------------------------------------------------------------------
@@ -574,7 +574,7 @@ export function AppointmentCard({ appointment }: AppointmentCardProps) {
         appointment.final_price - appointment.credit_applied > 0 && (
           <p className="mb-4 text-xs text-amber-700 font-sans">
             L'annulation émettra un avoir de{' '}
-            {Math.round((appointment.final_price - appointment.credit_applied) / 100)}€
+            {centsToEuros(appointment.final_price - appointment.credit_applied)}€
             au profit du patient.
           </p>
         )}
@@ -792,7 +792,7 @@ export function AppointmentCard({ appointment }: AppointmentCardProps) {
               <>
                 {' '}
                 <span className="text-amber-700 font-medium">
-                  Un avoir de {Math.round((appointment.final_price - appointment.credit_applied) / 100)}€ (montant payé) sera émis au profit du patient.
+                  Un avoir de {centsToEuros(appointment.final_price - appointment.credit_applied)}€ (montant payé) sera émis au profit du patient.
                 </span>
               </>
             )}
