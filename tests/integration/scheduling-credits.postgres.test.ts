@@ -3,7 +3,7 @@
  * [vacuous-guard] on tests/unit/scheduling-migration.test.ts).
  *
  * The unit suite proves SQL shape (lock text before UPDATE text); these tests
- * prove BEHAVIOR: the migrations 000-local→021 are applied to a disposable
+ * prove BEHAVIOR: the migrations 000-local→022 are applied to a disposable
  * database and the financial invariants are exercised under real concurrency:
  *
  *   1. restore_credits under two concurrent calls restores exactly once
@@ -155,6 +155,55 @@ describe.skipIf(unreachableReason !== null)('credits ledger contre PostgreSQL r�
     );
     return rows[0].n;
   }
+
+  it('restricts credit RPCs even when client roles have direct grants', async () => {
+    const client = await db.connect();
+    const signatures = [
+      'public.consume_credits(text,integer,uuid)',
+      'public.restore_credits(uuid)',
+      'public.cancel_appointment_with_credits(uuid,text,text)',
+    ];
+    const permissions = async () => {
+      const { rows } = await client.query(
+        `SELECT has_function_privilege('anon', fn, 'EXECUTE') AS anonymous,
+                has_function_privilege('authenticated', fn, 'EXECUTE') AS signed_in,
+                has_function_privilege('service_role', fn, 'EXECUTE') AS server
+           FROM unnest($1::regprocedure[]) AS f(fn)`,
+        [signatures],
+      );
+      return rows;
+    };
+    const expected = signatures.map(() => ({
+      anonymous: false,
+      signed_in: false,
+      server: true,
+    }));
+    try {
+      await client.query('BEGIN');
+      expect(await permissions()).toEqual(expected);
+      // Reproduce Supabase grants that vanilla PostgreSQL does not provide.
+      await client.query(
+        `GRANT EXECUTE ON FUNCTION ${signatures.join(', ')} TO PUBLIC, anon, authenticated`,
+      );
+      await client.query(
+        `REVOKE EXECUTE ON FUNCTION ${signatures.join(', ')} FROM service_role`,
+      );
+      expect(await permissions()).toEqual(
+        signatures.map(() => ({ anonymous: true, signed_in: true, server: true })),
+      );
+      const migration = readFileSync(
+        join(REPO_ROOT, 'supabase/migrations/022_restrict_credit_rpc_permissions.sql'),
+        'utf8',
+      );
+      await client.query(migration);
+      expect(await permissions()).toEqual(expected);
+      await client.query(migration);
+      expect(await permissions()).toEqual(expected);
+    } finally {
+      await client.query('ROLLBACK');
+      client.release();
+    }
+  });
 
   it('restaure exactement une fois sous deux appels restore_credits concurrents', async () => {
     const apptId = await seedAppointment({ credit_applied: 3000, atOffsetDays: 7 });
