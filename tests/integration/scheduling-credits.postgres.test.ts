@@ -3,7 +3,7 @@
  * [vacuous-guard] on tests/unit/scheduling-migration.test.ts).
  *
  * The unit suite proves SQL shape (lock text before UPDATE text); these tests
- * prove BEHAVIOR: the migrations 000-local→020 are applied to a disposable
+ * prove BEHAVIOR: the migrations 000-local→021 are applied to a disposable
  * database and the financial invariants are exercised under real concurrency:
  *
  *   1. restore_credits under two concurrent calls restores exactly once
@@ -14,10 +14,9 @@
  *   4. two concurrent cancels → exactly one winner, the loser raises
  *      cancel_status_conflict (the API maps it to 409);
  *   5. a stale expected status raises cancel_status_conflict;
- *   6. consume_credits (008, body replaced by 020) consumes FIFO with
+ *   6. consume_credits (008, body replaced by 021) consumes FIFO with
  *      journaled tranches, fails closed on insufficient balance (no partial
- *      write), and serializes under concurrency: one winner under full
- *      contention, clean split under partial demand.
+ *      write), and serializes under concurrency and repeated requests.
  *
  * Requires a reachable PostgreSQL via TEST_DATABASE_URL (default: the docker
  * compose service — `npm run db:start`). Skips with an explicit reason when
@@ -323,7 +322,7 @@ async function seedAvailableCredit(
   return rows[0].id;
 }
 
-describe.skipIf(unreachableReason !== null)('consume_credits contre PostgreSQL réel (008→020)', () => {
+describe.skipIf(unreachableReason !== null)('consume_credits contre PostgreSQL réel (008→021)', () => {
   const TEST_DB = `omf_consume_test_${process.pid}_${Date.now()}`;
   let admin: Pool;
   let db: Pool;
@@ -348,19 +347,29 @@ describe.skipIf(unreachableReason !== null)('consume_credits contre PostgreSQL r
   // Miroir du helper du bloc ci-dessus. atOffsetDays DOIT être distinct par
   // test : le garde 015/018 lève scheduling_conflict si deux RDV actifs se
   // chevauchent (scheduled_at identique = chevauchement garanti).
-  async function seedAppointment(overrides: { atOffsetDays?: number } = {}): Promise<string> {
+  async function seedAppointment(
+    overrides: {
+      atOffsetDays?: number;
+      email?: string;
+      creditApplied?: number;
+    } = {},
+  ): Promise<string> {
     const { rows } = await db.query<{ id: string }>(
       `INSERT INTO appointments
         (patient_name, patient_email, patient_phone, patient_postal_code,
          patient_city, patient_reason, appointment_type, appointment_mode,
          duration, base_price, discount, final_price, scheduled_at, status,
          credit_applied)
-       VALUES ('Patient Test', 'integration@test.example', '0600000000',
+       VALUES ('Patient Test', $2, '0600000000',
          '63000', 'Clermont-Ferrand', 'Séance de test intégration',
          'individual', 'video', 60, 6000, 0, 6000,
-         now() + make_interval(days => $1::int), 'payment_received', 0)
+         now() + make_interval(days => $1::int), 'payment_received', $3)
        RETURNING id`,
-      [overrides.atOffsetDays ?? 7],
+      [
+        overrides.atOffsetDays ?? 7,
+        overrides.email ?? 'integration@test.example',
+        overrides.creditApplied ?? 0,
+      ],
     );
     return rows[0].id;
   }
@@ -433,39 +442,32 @@ describe.skipIf(unreachableReason !== null)('consume_credits contre PostgreSQL r
     await expect(usageCount(apptId)).resolves.toBe(0);
   });
 
-  it('plein contentieux : deux consommations concurrentes de tout le solde → un gagnant, un CREDIT_INSUFFICIENT', async () => {
+  it('deux RDV en concurrence pour tout le solde ont un seul gagnant', async () => {
     const email = 'consume.contention@test.example';
-    const apptId = await seedAppointment({ atOffsetDays: 28 });
-    const creditId = await seedAvailableCredit(db, email, 5000, 5000, '2026-04-01T10:00:00Z');
-
-    const clientA = await db.connect();
-    const clientB = await db.connect();
-    const settled: PromiseSettledResult<unknown>[] = [];
-    try {
-      settled.push(
-        ...(await Promise.allSettled([
-          clientA.query('SELECT * FROM public.consume_credits($1, $2, $3)', [email, 5000, apptId]),
-          clientB.query('SELECT * FROM public.consume_credits($1, $2, $3)', [email, 5000, apptId]),
-        ])),
-      );
-    } finally {
-      clientA.release();
-      clientB.release();
-    }
-
-    const fulfilled = settled.filter((r) => r.status === 'fulfilled');
-    const rejected = settled.filter(
-      (r): r is PromiseRejectedResult =>
-        r.status === 'rejected' &&
-        String((r as PromiseRejectedResult).reason).includes('CREDIT_INSUFFICIENT'),
+    const apptA = await seedAppointment({ atOffsetDays: 28, email });
+    const apptB = await seedAppointment({ atOffsetDays: 29, email });
+    const creditId = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-04-01T10:00:00Z',
     );
-    expect(fulfilled).toHaveLength(1);
-    expect(rejected).toHaveLength(1);
 
-    // Le perdant ne doit rien avoir écrit : solde à 0 (pas négatif) et
-    // exactement UNE tranche journalisée.
+    const settled = await Promise.allSettled(
+      [apptA, apptB].map(id =>
+        db.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+          email,
+          5000,
+          id,
+        ]),
+      ),
+    );
+    expect(settled.filter(r => r.status === 'fulfilled')).toHaveLength(1);
+    const failure = settled.find(r => r.status === 'rejected');
+    expect(String(failure?.reason)).toContain('CREDIT_INSUFFICIENT');
     await expect(creditRemaining(creditId)).resolves.toBe(0);
-    await expect(usageCount(apptId)).resolves.toBe(1);
+    expect((await usageCount(apptA)) + (await usageCount(apptB))).toBe(1);
   });
 
   it('partage partiel : deux consommations concurrentes de 3000 → les deux aboutissent, 6000 journalisés', async () => {
@@ -514,5 +516,209 @@ describe.skipIf(unreachableReason !== null)('consume_credits contre PostgreSQL r
       [apptA, apptB],
     );
     expect(rows[0]).toMatchObject({ n: 2, total: 6000 });
+  });
+
+  it('rejoue le débit même quand le solde est épuisé', async () => {
+    const email = 'consume.empty@test.example';
+    const id = await seedAppointment({ atOffsetDays: 48, email, creditApplied: 5000 });
+    const creditId = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-05-01T10:00:00Z',
+    );
+    const sql = 'SELECT * FROM public.consume_credits($1, $2, $3)';
+    await db.query(sql, [email, 5000, id]);
+    const replay = await db.query(sql, [email.toUpperCase(), 5000, id]);
+    expect(replay.rows).toEqual([{ credit_id: creditId, amount: 5000 }]);
+    await expect(creditRemaining(creditId)).resolves.toBe(0);
+    await expect(usageCount(id)).resolves.toBe(1);
+  });
+
+  it('un second appel sur le même RDV réutilise le journal sans débiter le deuxième avoir', async () => {
+    const email = 'consume.replay@test.example';
+    const apptId = await seedAppointment({
+      atOffsetDays: 49,
+      email,
+      creditApplied: 5000,
+    });
+    const first = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-06-01T10:00:00Z',
+    );
+    const second = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-06-01T11:00:00Z',
+    );
+    const consume = () =>
+      db.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+        email,
+        5000,
+        apptId,
+      ]);
+
+    expect((await consume()).rows).toEqual([
+      { credit_id: first, amount: 5000 },
+    ]);
+    expect((await consume()).rows).toEqual([
+      { credit_id: first, amount: 5000 },
+    ]);
+    await expect(creditRemaining(first)).resolves.toBe(0);
+    await expect(creditRemaining(second)).resolves.toBe(5000);
+    await expect(usageCount(apptId)).resolves.toBe(1);
+  });
+
+  it('deux appels concurrents sur le même RDV ne débitent qu’un des deux avoirs', async () => {
+    const email = 'consume.replay.concurrent@test.example';
+    const apptId = await seedAppointment({
+      atOffsetDays: 56,
+      email,
+      creditApplied: 5000,
+    });
+    const first = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-07-01T10:00:00Z',
+    );
+    const second = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-07-01T11:00:00Z',
+    );
+    const clientA = await db.connect();
+    const clientB = await db.connect();
+    try {
+      const results = await Promise.all([
+        clientA.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+          email,
+          5000,
+          apptId,
+        ]),
+        clientB.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+          email,
+          5000,
+          apptId,
+        ]),
+      ]);
+      for (const result of results) {
+        expect(result.rows).toEqual([{ credit_id: first, amount: 5000 }]);
+      }
+    } finally {
+      clientA.release();
+      clientB.release();
+    }
+    await expect(creditRemaining(first)).resolves.toBe(0);
+    await expect(creditRemaining(second)).resolves.toBe(5000);
+    await expect(usageCount(apptId)).resolves.toBe(1);
+  });
+
+  it('refuse une répétition de montant ou de patient différent sans modifier le journal', async () => {
+    const email = 'consume.conflict@test.example';
+    const apptId = await seedAppointment({
+      atOffsetDays: 63,
+      email,
+      creditApplied: 5000,
+    });
+    const first = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-08-01T10:00:00Z',
+    );
+    const second = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-08-01T11:00:00Z',
+    );
+    await db.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+      email,
+      5000,
+      apptId,
+    ]);
+    for (const [patient, amount] of [
+      [email, 4000],
+      ['other@test.example', 5000],
+    ]) {
+      await expect(
+        db.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+          patient,
+          amount,
+          apptId,
+        ]),
+      ).rejects.toThrow(/CREDIT_CONFLICT/);
+    }
+    await expect(creditRemaining(first)).resolves.toBe(0);
+    await expect(creditRemaining(second)).resolves.toBe(5000);
+    await expect(usageCount(apptId)).resolves.toBe(1);
+  });
+
+  it('rejoue les tranches FIFO puis restitue chacune une seule fois après annulation', async () => {
+    const email = 'consume.cancel.fifo@test.example';
+    const apptId = await seedAppointment({
+      atOffsetDays: 70,
+      email,
+      creditApplied: 5000,
+    });
+    const first = await seedAvailableCredit(
+      db,
+      email,
+      3000,
+      3000,
+      '2026-09-01T10:00:00Z',
+    );
+    const second = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-09-01T11:00:00Z',
+    );
+    const expected = [
+      { credit_id: first, amount: 3000 },
+      { credit_id: second, amount: 2000 },
+    ];
+    const consume = () =>
+      db.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+        email,
+        5000,
+        apptId,
+      ]);
+    expect((await consume()).rows).toEqual(expected);
+    expect((await consume()).rows).toEqual(expected);
+    await expect(creditRemaining(first)).resolves.toBe(0);
+    await expect(creditRemaining(second)).resolves.toBe(3000);
+    await expect(usageCount(apptId)).resolves.toBe(2);
+
+    const cancelled = await db.query(
+      'SELECT public.cancel_appointment_with_credits($1, $2, $3) AS result',
+      [apptId, 'payment_received', null],
+    );
+    expect(cancelled.rows[0].result._restored_amount).toBe(5000);
+    await expect(
+      db.query('SELECT public.cancel_appointment_with_credits($1, $2, $3)', [
+        apptId,
+        'payment_received',
+        null,
+      ]),
+    ).rejects.toThrow(/cancel_status_conflict/);
+    await expect(consume()).rejects.toThrow(/CREDIT_APPOINTMENT_CANCELLED/);
+    await db.query('SELECT public.restore_credits($1)', [apptId]);
+    await expect(creditRemaining(first)).resolves.toBe(3000);
+    await expect(creditRemaining(second)).resolves.toBe(5000);
+    await expect(usageCount(apptId)).resolves.toBe(0);
   });
 });
