@@ -279,8 +279,8 @@ export const PATCH: APIRoute = async ({ request, params }) => {
   // column; keep this list in sync when a new `appointment.*` read is added.
   // Intentionally omitted (never read from the fetched row in this handler):
   // patient_phone, patient_postal_code, patient_city, patient_reason,
-  // discount, video_link, stripe_payment_link_url, stripe_payment_intent_id
-  // (only written from the request body), scheduled_end, blocked_until,
+  // discount, video_link, stripe_payment_link_url,
+  // scheduled_end, blocked_until,
   // confirmation_sent_at, invitation_sent_at, created_at, updated_at,
   // deleted_at.
   const { data: appt, error: fetchError } = await supabaseAdmin
@@ -300,6 +300,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
         'scheduled_at',
         'status',
         'stripe_payment_link_id',
+        'stripe_payment_intent_id',
         'google_calendar_event_id',
         'therapist_notes',
         'rescheduled_to',
@@ -323,7 +324,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
   if (
     (action === 'confirm' || action === 'reschedule') &&
     appointment.appointment_mode === 'video' &&
-    appointment.status === 'payment_received'
+    (appointment.status === 'payment_received' || appointment.stripe_payment_intent_id)
   ) {
     return errorResponse(409, 'Séance déjà réglée. Utilisez le report direct.');
   }
@@ -1337,8 +1338,11 @@ export const PATCH: APIRoute = async ({ request, params }) => {
       );
 
     const amountDue = amountDueCents(appointment);
-    if (appointment.appointment_mode === 'video' && amountDue <= 0) {
-      return errorResponse(409, 'Aucun solde à régler. Contactez le cabinet pour le report.');
+    if (
+      appointment.appointment_mode === 'video' &&
+      (amountDue <= 0 || appointment.stripe_payment_intent_id)
+    ) {
+      return errorResponse(409, 'Règlement à vérifier. Contactez le cabinet pour le report.');
     }
 
     try {

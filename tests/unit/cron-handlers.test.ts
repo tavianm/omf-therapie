@@ -118,6 +118,12 @@ vi.mock('ws', () => ({
 // Resend: only `.emails.send()` is called, and only on the non-empty path
 // (empty queries short-circuit). Make it resolvable so any stray call is safe.
 // The cron code does `new Resend(apiKey)`, so the mock must be a constructor.
+const retrieveLink = vi.fn();
+vi.mock('../../src/lib/stripe', () => ({
+  isStripeMock: () => false,
+  getStripe: () => ({ paymentLinks: { retrieve: retrieveLink } }),
+}));
+
 const resendSend = vi.fn(async () => ({ data: { id: 're_123' }, error: null }));
 vi.mock('resend', () => {
   return {
@@ -227,13 +233,26 @@ describe('send-reminders cron handler', () => {
       scheduled_at: '2026-12-20T10:00:00Z',
       duration: 60,
       final_price: 8000,
+      stripe_payment_link_id: 'pl_test',
       stripe_payment_link_url: 'https://example.com/pay',
     };
+    const link = (id: string, amount: number) => ({
+      active: true,
+      url: appointment.stripe_payment_link_url,
+      metadata: { appointment_id: id },
+      line_items: { has_more: false, data: [{ currency: 'eur', amount_total: amount }] },
+    });
+    retrieveLink.mockReset()
+      .mockResolvedValueOnce(link('legacy', 8000))
+      .mockRejectedValueOnce(new Error('Stripe unavailable'))
+      .mockResolvedValueOnce(link('partial', 5000));
     supabaseQuery
       .mockResolvedValueOnce({ ...EMPTY_RESULT, data: [] })
       .mockResolvedValueOnce({
         ...EMPTY_RESULT,
         data: [
+          { ...appointment, id: 'legacy', credit_applied: 3000 },
+          { ...appointment, id: 'offline', credit_applied: 3000 },
           { ...appointment, id: 'partial', credit_applied: 3000 },
           { ...appointment, id: 'full', credit_applied: 8000 },
           { ...appointment, id: 'excess', credit_applied: 9000 },
@@ -242,6 +261,7 @@ describe('send-reminders cron handler', () => {
 
     await sendRemindersHandler();
 
+    expect(retrieveLink).toHaveBeenCalledTimes(3);
     expect(resendSend).toHaveBeenCalledTimes(1);
     expect(resendSend).toHaveBeenCalledWith(
       expect.objectContaining({

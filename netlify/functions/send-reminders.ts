@@ -35,6 +35,7 @@ import ws from 'ws';
 import AppointmentReminder from '../../src/emails/AppointmentReminder';
 import PaymentReminder from '../../src/emails/PaymentReminder';
 import type { Appointment } from '../../src/types/appointment';
+import { verifyCreditLink } from '../../src/lib/verify-credit-link';
 import { amountDueCents } from '../../src/utils/credits.js';
 import { initSentry, captureAndFlush } from './_lib/sentry';
 import { logger } from './_lib/logger';
@@ -278,6 +279,7 @@ async function sendReminders(): Promise<void> {
     }
 
     try {
+      if (appt.credit_applied > 0) await verifyCreditLink(appt, amountDue);
       const { error } = await resendClient.emails.send({
         from: fromEmail,
         to: [appt.patient_email],

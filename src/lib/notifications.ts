@@ -21,6 +21,7 @@
  * (avec DI du secret). Plus de duplication entre webhook et sweep.
  */
 
+import { verifyCreditLink } from './verify-credit-link';
 import { amountDueCents } from '../utils/credits';
 import { createElement } from 'react';
 import {
@@ -575,6 +576,9 @@ export async function processAppointmentSideEffects(
           throw new Error(
             'stripe payment link unavailable for PaymentRequest email',
           );
+        if (appt.stripe_payment_link_url && (appt.credit_applied ?? 0) > 0) {
+          await verifyCreditLink(appt, opts.amountDueCents);
+        }
         params = {
           to: appt.patient_email,
           threadKey,

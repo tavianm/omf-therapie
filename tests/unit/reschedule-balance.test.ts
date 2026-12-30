@@ -164,6 +164,14 @@ describe('PATCH accept_reschedule — solde après avoir', () => {
     ).toBe(6500);
   });
 
+  it('bloque une ancienne proposition portant déjà une référence de paiement', async () => {
+    h.row.stripe_payment_intent_id = 'pi_paid';
+    expect((await accept()).status).toBe(409);
+    expect(h.selects[0]).toContain('stripe_payment_intent_id');
+    expect(h.updates).toHaveLength(0);
+    expect(h.createPaymentLink).not.toHaveBeenCalled();
+  });
+
   it('refuse un solde nul avant toute mutation ou effet externe', async () => {
     h.row.credit_applied = 6500;
     expect((await accept()).status).toBe(409);
