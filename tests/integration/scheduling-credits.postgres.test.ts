@@ -518,6 +518,47 @@ describe.skipIf(unreachableReason !== null)('consume_credits contre PostgreSQL r
     expect(rows[0]).toMatchObject({ n: 2, total: 6000 });
   });
 
+  it('conserve le RDV annulé avant la première consommation et son avoir lié', async () => {
+    const email = 'consume.cancel.first@test.example';
+    const id = await seedAppointment({
+      atOffsetDays: 47,
+      email,
+      creditApplied: 5000,
+    });
+    const creditId = await seedAvailableCredit(
+      db,
+      email,
+      5000,
+      5000,
+      '2026-05-01T10:00:00Z',
+    );
+    await db.query(
+      "SELECT public.cancel_appointment_with_credits($1, 'payment_received', NULL)",
+      [id],
+    );
+    await expect(
+      db.query('SELECT * FROM public.consume_credits($1, $2, $3)', [
+        email,
+        5000,
+        id,
+      ]),
+    ).rejects.toThrow(/CREDIT_APPOINTMENT_CANCELLED/);
+    // Mirror the conditional compensation in the admin creation endpoint.
+    const deletion = await db.query(
+      'DELETE FROM appointments WHERE id = $1 AND status = $2',
+      [id, 'payment_received'],
+    );
+    expect(deletion.rowCount).toBe(0);
+    const { rows } = await db.query(
+      `SELECT a.status, c.amount FROM appointments a
+       JOIN credits c ON c.source_appointment_id = a.id WHERE a.id = $1`,
+      [id],
+    );
+    expect(rows).toEqual([{ status: 'cancelled', amount: 1000 }]);
+    await expect(creditRemaining(creditId)).resolves.toBe(5000);
+    await expect(usageCount(id)).resolves.toBe(0);
+  });
+
   it('rejoue le débit même quand le solde est épuisé', async () => {
     const email = 'consume.empty@test.example';
     const id = await seedAppointment({ atOffsetDays: 48, email, creditApplied: 5000 });

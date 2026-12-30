@@ -321,12 +321,13 @@ export const POST: APIRoute = async ({ request, locals }) => {
         '[admin/appointments] Erreur consommation avoir:',
         creditErr,
       );
-      // Delete compensatoire : l'erreur est capturée et journalisée — un
-      // échec silencieux laisserait un RDV orphelin déjà payé en avoir.
+      // A concurrent cancellation owns the appointment and its audit trail.
+      // Only compensate while the inserted status still matches.
       const { error: deleteError } = await supabaseAdmin
         .from('appointments')
         .delete()
-        .eq('id', appointment.id);
+        .eq('id', appointment.id)
+        .eq('status', initialStatus);
       if (deleteError) {
         console.error(
           '[admin/appointments] Échec du delete compensatoire (RDV orphelin à vérifier):',
