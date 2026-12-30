@@ -8,3 +8,11 @@ export function parseCreditBalance(body: unknown): number | null {
   const balance = (body as { balance?: unknown }).balance;
   return typeof balance === 'number' && Number.isFinite(balance) ? balance : null;
 }
+
+/** Cash portion of the stored fare, in cents. Never consume the credit again. */
+export function amountDueCents(appointment: {
+  final_price: number;
+  credit_applied?: number | null;
+}): number {
+  return Math.max(0, appointment.final_price - (appointment.credit_applied ?? 0));
+}

@@ -40,6 +40,7 @@ import AppointmentDeclined from '../../../emails/AppointmentDeclined';
 import AppointmentRescheduled from '../../../emails/AppointmentRescheduled';
 import AppointmentRescheduledPaid from '../../../emails/AppointmentRescheduledPaid';
 import AppointmentCancelled from '../../../emails/AppointmentCancelled';
+import { amountDueCents } from '../../../utils/credits';
 import PaymentRequest from '../../../emails/PaymentRequest';
 import type { Appointment } from '../../../types/appointment';
 import { isCancellableByTherapist } from '../../../lib/appointment-eligibility';
@@ -276,8 +277,8 @@ export const PATCH: APIRoute = async ({ request, params }) => {
   // column; keep this list in sync when a new `appointment.*` read is added.
   // Intentionally omitted (never read from the fetched row in this handler):
   // patient_phone, patient_postal_code, patient_city, patient_reason,
-  // discount, video_link, stripe_payment_link_url, stripe_payment_intent_id
-  // (only written from the request body), scheduled_end, blocked_until,
+  // discount, video_link, stripe_payment_link_url,
+  // scheduled_end, blocked_until,
   // confirmation_sent_at, invitation_sent_at, created_at, updated_at,
   // deleted_at.
   const { data: appt, error: fetchError } = await supabaseAdmin
@@ -297,6 +298,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
         'scheduled_at',
         'status',
         'stripe_payment_link_id',
+        'stripe_payment_intent_id',
         'google_calendar_event_id',
         'therapist_notes',
         'rescheduled_to',
@@ -316,6 +318,15 @@ export const PATCH: APIRoute = async ({ request, params }) => {
   // ---------------------------------------------------------------------------
   // Action: confirm
   // ---------------------------------------------------------------------------
+  // A paid video session can only be moved through reschedule_paid.
+  if (
+    (action === 'confirm' || action === 'reschedule') &&
+    appointment.appointment_mode === 'video' &&
+    (appointment.status === 'payment_received' || appointment.stripe_payment_intent_id)
+  ) {
+    return errorResponse(409, 'Séance déjà réglée. Utilisez le report direct.');
+  }
+
   if (action === 'confirm') {
     if (
       !['pending', 'payment_received', 'rescheduled'].includes(
@@ -387,11 +398,21 @@ export const PATCH: APIRoute = async ({ request, params }) => {
     if (stripe_payment_intent_id)
       updateData.stripe_payment_intent_id = stripe_payment_intent_id;
 
+    const amountDue = amountDueCents({
+      final_price: typeof updateData.final_price === 'number'
+        ? updateData.final_price
+        : appointment.final_price,
+      credit_applied: appointment.credit_applied,
+    });
+
     // Génération du Payment Link Stripe côté serveur pour les séances vidéo
     if (
       appointment.appointment_mode === 'video' &&
       newStatus === 'payment_pending'
     ) {
+      if (amountDue <= 0) {
+        return errorResponse(409, 'Aucun solde à régler. Vérifiez le règlement de cette séance.');
+      }
       try {
         const successUrl =
           import.meta.env.STRIPE_SUCCESS_URL ??
@@ -402,10 +423,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
           appointmentId: appointment.id,
           patientEmail: appointment.patient_email,
           patientName: appointment.patient_name,
-          amount:
-            typeof updateData.final_price === 'number'
-              ? updateData.final_price
-              : appointment.final_price,
+          amount: amountDue,
           description,
           successUrl,
         });
@@ -569,7 +587,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
           scheduledAt: updatedAppt.scheduled_at,
           appointmentType: updatedAppt.appointment_type,
           duration: updatedAppt.duration,
-          finalPrice: updatedAppt.final_price,
+          finalPrice: amountDue,
           stripePaymentUrl: updatedAppt.stripe_payment_link_url,
         }),
       });
@@ -1255,6 +1273,14 @@ export const PATCH: APIRoute = async ({ request, params }) => {
         'Ce créneau proposé a expiré. Contactez le thérapeute.',
       );
 
+    const amountDue = amountDueCents(appointment);
+    if (
+      appointment.appointment_mode === 'video' &&
+      (amountDue <= 0 || appointment.stripe_payment_intent_id)
+    ) {
+      return errorResponse(409, 'Règlement à vérifier. Contactez le cabinet pour le report.');
+    }
+
     try {
       const acceptedStart = new Date(appointment.rescheduled_to);
       const acceptedEnd = new Date(
@@ -1359,7 +1385,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
           appointmentId: appointment.id,
           patientEmail: appointment.patient_email,
           patientName: appointment.patient_name,
-          amount: appointment.final_price,
+          amount: amountDue,
           description,
           successUrl,
         });
@@ -1573,7 +1599,7 @@ export const PATCH: APIRoute = async ({ request, params }) => {
           scheduledAt: updatedAppt.scheduled_at,
           appointmentType: updatedAppt.appointment_type,
           duration: updatedAppt.duration,
-          finalPrice: updatedAppt.final_price,
+          finalPrice: amountDue,
           stripePaymentUrl: updatedAppt.stripe_payment_link_url,
         }),
       });

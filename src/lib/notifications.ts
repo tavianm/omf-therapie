@@ -21,6 +21,8 @@
  * (avec DI du secret). Plus de duplication entre webhook et sweep.
  */
 
+import { verifyCreditLink } from './verify-credit-link';
+import { amountDueCents } from '../utils/credits';
 import { createElement } from 'react';
 import {
   sendEmail,
@@ -206,7 +208,7 @@ export async function buildAndSendConfirmationEmails(
           appointmentMode: appointment.appointment_mode,
           scheduledAt: appointment.scheduled_at,
           duration: appointment.duration,
-          finalPrice: appointment.final_price,
+          finalPrice: amountDueCents(appointment),
           videoLink,
           dashboardUrl: `${baseUrl}/mes-rdvs/`,
           calendarEventCreated,
@@ -574,6 +576,9 @@ export async function processAppointmentSideEffects(
           throw new Error(
             'stripe payment link unavailable for PaymentRequest email',
           );
+        if (appt.stripe_payment_link_url && (appt.credit_applied ?? 0) > 0) {
+          await verifyCreditLink(appt, opts.amountDueCents);
+        }
         params = {
           to: appt.patient_email,
           threadKey,
