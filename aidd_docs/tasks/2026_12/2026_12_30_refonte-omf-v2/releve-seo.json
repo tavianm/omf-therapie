@@ -1,0 +1,274 @@
+[
+  {
+    "path": "/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/",
+    "title": "Oriane Montabonnet — Psychopraticienne à Castelnau-le-Lez | Thérapie individuelle, couple, famille",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/a-propos/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/a-propos",
+    "title": "À propos — Oriane Montabonnet, Psychopraticienne à Castelnau-le-Lez",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/accessibilite/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/accessibilite",
+    "title": "Déclaration d&#39;accessibilité — OMF Thérapie",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog",
+    "title": "Blog thérapie et bien-être près de Montpellier | Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/accompagner-transitions-vie-serenite/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/accompagner-transitions-vie-serenite",
+    "title": "Accompagner les transitions de vie avec sérénité | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/comprendre-langages-amour/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/comprendre-langages-amour",
+    "title": "Comprendre les langages de l&#39;amour : une clé pour mieux aimer et être aimé | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/cultiver-estime-de-soi-quotidien/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/cultiver-estime-de-soi-quotidien",
+    "title": "Cultiver l&#39;estime de soi au quotidien | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/deconstruire-tabous-therapie/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/deconstruire-tabous-therapie",
+    "title": "Déconstruire les tabous sur la thérapie : ce n&#39;est pas seulement pour &#39;les autres&#39; | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/gerer-anxiete-quotidien-techniques-conseils/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/gerer-anxiete-quotidien-techniques-conseils",
+    "title": "Gérer l&#39;anxiété au quotidien : techniques et conseils pratiques | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/gestion-stress-anxiete-montpellier/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/gestion-stress-anxiete-montpellier",
+    "title": "Anxiété et stress à Montpellier : comment s&#39;en libérer avec la thérapie | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/impact-mots-langage-mal-etre/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/impact-mots-langage-mal-etre",
+    "title": "L&#39;impact des mots : quand le langage alimente le mal-être | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/relation-alimentation-sante-mentale/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/relation-alimentation-sante-mentale",
+    "title": "La relation entre alimentation et santé mentale | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/renforcer-communication-couple/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/renforcer-communication-couple",
+    "title": "Renforcer la communication dans le couple | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/therapie-couple-montpellier-guide/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/therapie-couple-montpellier-guide",
+    "title": "Thérapie de couple à Montpellier : quand consulter et comment ça se passe | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/troubles-comportement-alimentaire-comprendre-accompagner/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/troubles-comportement-alimentaire-comprendre-accompagner",
+    "title": "Les troubles du comportement alimentaire : comprendre et accompagner | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/blog/trouver-psychopraticien-montpellier/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/blog/trouver-psychopraticien-montpellier",
+    "title": "Comment trouver un psychopraticien à Montpellier : guide pratique 2026 | Blog — Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/cgv/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/cgv",
+    "title": "Conditions Générales de Vente — OMF Thérapie",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/confidentialite/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/confidentialite",
+    "title": "Politique de confidentialité — OMF Thérapie",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/contact/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/contact",
+    "title": "Contact | Oriane Montabonnet — Psychopraticienne à Castelnau-le-Lez",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/mentions-legales/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/mentions-legales",
+    "title": "Mentions légales — OMF Thérapie",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/rendez-vous/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/rendez-vous/",
+    "title": "Prendre rendez-vous — OMF Thérapie",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/services/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/services",
+    "title": "Mes Services — Thérapie à Castelnau-le-Lez | Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/services/anxiete-montpellier/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/services/anxiete-montpellier",
+    "title": "Anxiété à Castelnau-le-Lez — Aide &amp; Accompagnement | Oriane Montabonnet",
+    "description": true,
+    "otherLinks": [
+      "/tarifs/"
+    ],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/services/therapie-de-couple/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/services/therapie-de-couple",
+    "title": "Thérapie de couple à Castelnau-le-Lez | Oriane Montabonnet — Psychopraticienne",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/services/therapie-familiale/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/services/therapie-familiale",
+    "title": "Thérapie familiale à Castelnau-le-Lez | Oriane Montabonnet — Psychopraticienne",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/services/therapie-individuelle",
+    "title": "Thérapie individuelle à Castelnau-le-Lez | Oriane Montabonnet — Psychopraticienne",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  },
+  {
+    "path": "/services/troubles-alimentaires/",
+    "status": 200,
+    "h1": 1,
+    "canonical": "https://omf-therapie.fr/services/troubles-alimentaires",
+    "title": "Troubles alimentaires à Castelnau-le-Lez | Oriane Montabonnet — Psychopraticienne",
+    "description": true,
+    "otherLinks": [],
+    "dpl": "dpl=6b3272cc66243aa477a6efa3"
+  }
+]

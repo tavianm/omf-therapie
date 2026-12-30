@@ -1,0 +1,39 @@
+# OMF Thérapie V2 — Registre des décisions
+
+**30 décembre 2026 · Lot 4 en cours · Branche `codex/v2-vitrine-statique`**
+
+La refonte avance dans le dépôt existant. **Le choix de l’accueil reste ouvert.** Les audits décrivent la version examinée à leur rédaction. Ce registre permet de savoir ce qui a changé depuis.
+
+## Décisions et motifs
+
+| Réf. | État | Choix et raison | Référence |
+|---|---|---|---|
+| D01 | Retenu | Livrer par lots sur des branches dédiées du dépôt existant. Garder l’historique, les tests et les correctifs V1 accessibles pendant la refonte. | [Feuille de route](roadmap.md) |
+| D02 | Retenu pour la vitrine | Générer les pages publiques avec Astro et réserver React aux interactions qui le justifient. Garder la réservation actuelle en service pendant les travaux. La réorganisation des services métier reste une cible. | [Architecture](architecture-cible.md) |
+| D03 | Maintenu pour cette étape | Conserver Netlify et PostgreSQL managé. Avant tout changement, comparer facture annuelle, temps d’exploitation, migration, sauvegardes et restauration. Les économies restent à chiffrer. | [Coûts et hypothèses](audit-infrastructure-couts.md) |
+| D04 | Mis en œuvre sur la branche | Centraliser cabinet, coordonnées et grille publique pour éviter les divergences entre articles, pages, devis et courriels. Conserver les montants historiques et les calculs en centimes. | [Lot 3, révision 3189c1b](implementation-01.md) |
+| D05 | Règle conservée | Présentiel le mercredi et le jeudi à Castelnau-le-Lez, vidéo le lundi, le mardi et le vendredi, selon les disponibilités. Une demande attend la confirmation d’Oriane. | [Parcours patient](audit-parcours-patient.md) |
+| D06 | Retenu | Préserver le nom d’Oriane, la feuille, les verts sauge, Cormorant Garamond, Inter et la voix personnelle. Garder les contenus, URL, ancres, liens patients et redirections existants pour assurer la continuité. | [Identité](design-system.md) · [Contrat éditorial](conception-v2.md) |
+| D07 | En cours sur la branche | Vitrine Astro, navigation au clavier, tarifs près des actions de réservation, carte activée à la demande et favicon allégé. Réduire les chargements inutiles tout en conservant les informations pratiques. Les gains sont à mesurer. | [Critères du lot 4](roadmap.md) |
+| D08 | Prototypes réalisés | Comparer trois accueils complets sur une base commune. Les routes de comparaison sont exclues du build courant de production. A sert provisoirement à la racine de la branche. | [Comparatif et six captures](prototypes-accueil.md) |
+
+## Arbitrages à venir
+
+| Sujet | Proposition | Validation attendue |
+|---|---|---|
+| Accueil | A conserve la photo de yoga, B présente Oriane, C propose cinq entrées par besoin. La préférence de conception va à B avec les raccourcis de C sous le portrait. Cette combinaison reste à essayer. | Choisir le parcours avec le porteur du projet et faire valider par Oriane le portrait, les formulations et les modalités affichées. |
+| Recette | Trouver le prix d’une première séance individuelle, contacter Oriane sans réserver et demander une séance en cabinet. | Relever hésitations et réussite sans aide. Compléter clavier, zoom, Pa11y, métadonnées et mesures Lighthouse comparables avant de conclure le lot 4. |
+| Offres | Vérifier si la famille est limitée au cabinet et si la mention solidaire « 5 × 50 minutes » est toujours valable. | Conserver les règles existantes jusqu’à clarification par Oriane. |
+| Suite | Étendre le travail au contenu et au SEO, puis aux opérations métier, à la réservation, au poste de travail et à la stabilisation. | Reprendre les critères et les retours arrière des [lots 5 à 9](roadmap.md). Les éventuels exports, dossiers cliniques et outils de facturation demandent un arbitrage distinct. |
+
+## Correctifs et reports hors refonte graphique
+
+- **[Issue #203](https://github.com/tavianm/omf-therapie/issues/203)** — les correctifs de paiement tardif et de double débit des avoirs ont précédé le lot 3. Voir les [PR #204](https://github.com/tavianm/omf-therapie/pull/204), [#205](https://github.com/tavianm/omf-therapie/pull/205) et [#206](https://github.com/tavianm/omf-therapie/pull/206). Le porteur du projet a signalé l’application de la migration 021 en préproduction puis en production.
+- **[PR #208](https://github.com/tavianm/omf-therapie/pull/208)** — le report d’une vidéo avec avoir partiel doit facturer le solde. Pour 65 € dont 20 € couverts, il reste 45 €. Correctif intégré au socle V2 par `f085885`.
+- **[Issue #209](https://github.com/tavianm/omf-therapie/issues/209)** — désactivation automatique des anciens liens Stripe explicitement reportée. La correction du solde ne prouve pas l’invalidation d’un lien émis antérieurement.
+
+## Tenue du dossier
+
+À chaque arbitrage, ajouter une entrée datée avec le choix, son motif, les alternatives considérées, le responsable de la validation, les conséquences et la preuve disponible (capture, test, PR ou révision). Mettre à jour le document du lot en même temps. Si une décision change, citer celle qu’elle remplace et conserver le motif initial. Distinguer proposition, validation, réalisation sur branche et déploiement.
+
+Les [analyses initiales](analyse-et-recommandation.md), le [dossier de conception](conception-v2.md) et les comptes rendus de lot conservent le détail. Les résultats d’un lot ne valent que pour la révision testée.

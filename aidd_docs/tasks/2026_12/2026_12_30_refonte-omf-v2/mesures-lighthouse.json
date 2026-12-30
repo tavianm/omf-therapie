@@ -1,0 +1,2429 @@
+[
+  {
+    "path": "/",
+    "mode": "mobile",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:44:06.876Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 59,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 4461.5109999999995,
+      "largest-contentful-paint": 8767.7945,
+      "total-blocking-time": 196,
+      "cumulative-layout-shift": 0,
+      "speed-index": 5839.491830018484,
+      "total-byte-weight": 1246771,
+      "unused-javascript": 700,
+      "server-response-time": 239.32500000000002
+    },
+    "weights": [
+      [
+        "total",
+        33,
+        1246771
+      ],
+      [
+        "other",
+        5,
+        700195
+      ],
+      [
+        "script",
+        21,
+        344610
+      ],
+      [
+        "image",
+        2,
+        86646
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        16489
+      ],
+      [
+        "stylesheet",
+        2,
+        12731
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        300891
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        697515
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203351
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/home/bien-etre-800w.avif",
+        47926
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41286
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/about/oriane-montabonnet-1.webp",
+        38720
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/useMotionVariants.BDl-biCz.js",
+        34869
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23122
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/",
+        16489
+      ]
+    ],
+    "savings": 135421,
+    "lcp": "main#main-content > section#home > div.absolute > img.w-full",
+    "costs": [
+      [
+        "unused-javascript",
+        700
+      ]
+    ]
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "mode": "mobile",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:44:18.724Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 97,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 1572.3125999999997,
+      "largest-contentful-paint": 1722.3191999999997,
+      "total-blocking-time": 171,
+      "cumulative-layout-shift": 0.014006,
+      "speed-index": 1572.3125999999997,
+      "total-byte-weight": 1094677,
+      "unused-javascript": 0,
+      "server-response-time": 269.13800000000003
+    },
+    "weights": [
+      [
+        "total",
+        21,
+        1094677
+      ],
+      [
+        "other",
+        5,
+        697552
+      ],
+      [
+        "script",
+        11,
+        287278
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12354
+      ],
+      [
+        "document",
+        1,
+        11393
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299182
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [
+        [
+          "color-contrast",
+          2,
+          [
+            "nav.mb-6 > ol.flex > li > a.hover:text-mint-600",
+            "nav.mb-6 > ol.flex > li > a.hover:text-mint-600"
+          ]
+        ]
+      ],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696665
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41288
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23118
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/services/therapie-individuelle/",
+        11393
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/global.B6bEIU4V.css",
+        11161
+      ],
+      [
+        "https://cdn-cookieyes.com/client_data/eca55ddc4625974185ff383e357080fb/script.js",
+        8655
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/react.D68lkHe3.js",
+        3010
+      ]
+    ],
+    "savings": 109815,
+    "lcp": "main#main-content > section.bg-sage-50 > div.max-w-4xl > p.text-xl",
+    "costs": []
+  },
+  {
+    "path": "/rendez-vous/",
+    "mode": "mobile",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:44:27.144Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 66
+    },
+    "metrics": {
+      "first-contentful-paint": 1551.4155999999998,
+      "largest-contentful-paint": 1551.4155999999998,
+      "total-blocking-time": 196.99999999999955,
+      "cumulative-layout-shift": 0.001546,
+      "speed-index": 1988.7401896166623,
+      "total-byte-weight": 1095995,
+      "unused-javascript": 0,
+      "server-response-time": 148.994
+    },
+    "weights": [
+      [
+        "total",
+        22,
+        1095995
+      ],
+      [
+        "other",
+        6,
+        697634
+      ],
+      [
+        "script",
+        11,
+        292253
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12370
+      ],
+      [
+        "document",
+        1,
+        7638
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        299467
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696642
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41282
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23118
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/global.B6bEIU4V.css",
+        11177
+      ],
+      [
+        "https://cdn-cookieyes.com/client_data/eca55ddc4625974185ff383e357080fb/script.js",
+        8655
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/rendez-vous/",
+        7638
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/BookingWizard.D7GBaFll.js",
+        6663
+      ]
+    ],
+    "savings": 103999,
+    "lcp": "main.min-h-screen > div.max-w-2xl > header.mb-10 > p.mx-auto",
+    "costs": []
+  },
+  {
+    "path": "/blog/",
+    "mode": "mobile",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:44:35.055Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 86,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 2769.8437999999996,
+      "largest-contentful-paint": 2769.8438,
+      "total-blocking-time": 274,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2769.8437999999996,
+      "total-byte-weight": 1156123,
+      "unused-javascript": 0,
+      "server-response-time": 142.227
+    },
+    "weights": [
+      [
+        "total",
+        26,
+        1156123
+      ],
+      [
+        "other",
+        5,
+        697534
+      ],
+      [
+        "script",
+        16,
+        327634
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        32469
+      ],
+      [
+        "stylesheet",
+        2,
+        12386
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299182
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [
+        [
+          "color-contrast",
+          10,
+          [
+            "article.bg-white > div.p-6 > div.flex > span.flex",
+            "article.bg-white > div.p-6 > div.flex > span.flex",
+            "article.bg-white > div.p-6 > div.flex > span.flex"
+          ]
+        ]
+      ],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696641
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41283
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/useMotionVariants.BDl-biCz.js",
+        34833
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/blog/",
+        32469
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23119
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/global.B6bEIU4V.css",
+        11193
+      ],
+      [
+        "https://cdn-cookieyes.com/client_data/eca55ddc4625974185ff383e357080fb/script.js",
+        8655
+      ]
+    ],
+    "savings": 131359,
+    "lcp": "main#main-content > div.bg-sage-50 > div.max-w-7xl > p.text-sage-600",
+    "costs": []
+  },
+  {
+    "path": "/contact/",
+    "mode": "mobile",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:44:43.468Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 75,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 2624.6472999999996,
+      "largest-contentful-paint": 2624.6472999999996,
+      "total-blocking-time": 76,
+      "cumulative-layout-shift": 0,
+      "speed-index": 2624.6472999999996,
+      "total-byte-weight": 1606352,
+      "unused-javascript": 0,
+      "server-response-time": 150.45
+    },
+    "weights": [
+      [
+        "total",
+        47,
+        1606352
+      ],
+      [
+        "script",
+        31,
+        751252
+      ],
+      [
+        "other",
+        8,
+        697910
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "image",
+        2,
+        48978
+      ],
+      [
+        "stylesheet",
+        2,
+        12331
+      ],
+      [
+        "document",
+        2,
+        9781
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        26,
+        803084
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "third-party-cookies",
+          1,
+          [
+            "https://www.psychologue.net/stamp.xpng"
+          ]
+        ],
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          2,
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696644
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/places.js",
+        103422
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/main.js",
+        87472
+      ],
+      [
+        "https://maps.gstatic.com/maps-api-v3/embed/js/67/5c/init_embed.js",
+        76533
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/util.js",
+        72621
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41312
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/common.js",
+        38580
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ]
+    ],
+    "savings": 109928,
+    "lcp": "div.space-y-12 > div.mb-6 > div.bg-white > p.text-sage-600",
+    "costs": []
+  },
+  {
+    "path": "/",
+    "mode": "desktop",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:44:52.709Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 91,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 794.9776999999999,
+      "largest-contentful-paint": 1866.6109999999996,
+      "total-blocking-time": 13,
+      "cumulative-layout-shift": 0.000921,
+      "speed-index": 794.9776999999999,
+      "total-byte-weight": 1523264,
+      "unused-javascript": 80,
+      "server-response-time": 24.432
+    },
+    "weights": [
+      [
+        "total",
+        33,
+        1523264
+      ],
+      [
+        "other",
+        5,
+        697504
+      ],
+      [
+        "image",
+        2,
+        367563
+      ],
+      [
+        "script",
+        21,
+        344092
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        15649
+      ],
+      [
+        "stylesheet",
+        2,
+        12356
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299184
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696617
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/home/bien-etre-1920w.avif",
+        328796
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41283
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/about/oriane-montabonnet-1.webp",
+        38767
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/useMotionVariants.BDl-biCz.js",
+        34860
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23148
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/",
+        15649
+      ]
+    ],
+    "savings": 109896,
+    "lcp": "main#main-content > section#home > div.absolute > img.w-full",
+    "costs": [
+      [
+        "unused-javascript",
+        80
+      ],
+      [
+        "uses-responsive-images",
+        240
+      ]
+    ]
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "mode": "desktop",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:03.660Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 752.5973000000001,
+      "largest-contentful-paint": 752.5973000000001,
+      "total-blocking-time": 25,
+      "cumulative-layout-shift": 0.001004,
+      "speed-index": 752.5973000000001,
+      "total-byte-weight": 1095768,
+      "unused-javascript": 0,
+      "server-response-time": 25.365
+    },
+    "weights": [
+      [
+        "total",
+        21,
+        1095768
+      ],
+      [
+        "other",
+        5,
+        698415
+      ],
+      [
+        "script",
+        11,
+        287433
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12387
+      ],
+      [
+        "document",
+        1,
+        11433
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299346
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [
+        [
+          "color-contrast",
+          2,
+          [
+            "nav.mb-6 > ol.flex > li > a.hover:text-mint-600",
+            "nav.mb-6 > ol.flex > li > a.hover:text-mint-600"
+          ]
+        ]
+      ],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696678
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203253
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41282
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23150
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/services/therapie-individuelle/",
+        11433
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/global.B6bEIU4V.css",
+        11192
+      ],
+      [
+        "https://cdn-cookieyes.com/client_data/eca55ddc4625974185ff383e357080fb/script.js",
+        8655
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/react.D68lkHe3.js",
+        2994
+      ]
+    ],
+    "savings": 110074,
+    "lcp": "main#main-content > section.bg-sage-50 > div.max-w-4xl > p.text-xl",
+    "costs": []
+  },
+  {
+    "path": "/rendez-vous/",
+    "mode": "desktop",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:13.018Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 66
+    },
+    "metrics": {
+      "first-contentful-paint": 754.1267,
+      "largest-contentful-paint": 754.1267,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.000999,
+      "speed-index": 754.1267,
+      "total-byte-weight": 1095141,
+      "unused-javascript": 0,
+      "server-response-time": 24.886
+    },
+    "weights": [
+      [
+        "total",
+        22,
+        1095141
+      ],
+      [
+        "other",
+        6,
+        697485
+      ],
+      [
+        "script",
+        11,
+        290753
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        13152
+      ],
+      [
+        "document",
+        1,
+        7651
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        299455
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          1,
+          [
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696665
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203248
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41283
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23119
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/global.B6bEIU4V.css",
+        11957
+      ],
+      [
+        "https://cdn-cookieyes.com/client_data/eca55ddc4625974185ff383e357080fb/script.js",
+        8655
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/rendez-vous/",
+        7651
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/BookingWizard.D7GBaFll.js",
+        6657
+      ]
+    ],
+    "savings": 104064,
+    "lcp": "main.min-h-screen > div.max-w-2xl > header.mb-10 > p.mx-auto",
+    "costs": []
+  },
+  {
+    "path": "/blog/",
+    "mode": "desktop",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:20.662Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 98,
+      "accessibility": 97,
+      "best-practices": 74,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 786.943,
+      "largest-contentful-paint": 1027.5811,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.000986,
+      "speed-index": 786.943,
+      "total-byte-weight": 1182686,
+      "unused-javascript": 80,
+      "server-response-time": 25.354
+    },
+    "weights": [
+      [
+        "total",
+        28,
+        1182686
+      ],
+      [
+        "other",
+        6,
+        697839
+      ],
+      [
+        "script",
+        16,
+        326773
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        32481
+      ],
+      [
+        "image",
+        1,
+        27081
+      ],
+      [
+        "stylesheet",
+        2,
+        12412
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        326558
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [
+        [
+          "color-contrast",
+          4,
+          [
+            "article.bg-white > div.p-6 > div.flex > span.flex",
+            "article.bg-white > div.p-6 > div.flex > span.flex",
+            "article.bg-white > div.p-6 > div.flex > span.flex"
+          ]
+        ]
+      ],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "third-party-cookies",
+          1,
+          [
+            "https://www.psychologue.net/stamp.xpng"
+          ]
+        ],
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          2,
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        696649
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41290
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/useMotionVariants.BDl-biCz.js",
+        34828
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/blog/",
+        32481
+      ],
+      [
+        "https://static.psychologue.net/iempresas/files/psicologos_fr/own/stamp_v5.png",
+        27081
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/sentry.q4_oVV78.js",
+        23118
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/global.B6bEIU4V.css",
+        11217
+      ]
+    ],
+    "savings": 109928,
+    "lcp": "div.space-y-8 > article.bg-white > div.p-6 > p.text-sage-600",
+    "costs": [
+      [
+        "unused-javascript",
+        80
+      ]
+    ]
+  },
+  {
+    "path": "/contact/",
+    "mode": "desktop",
+    "i": 1,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:29.610Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 74,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 751.8088,
+      "largest-contentful-paint": 751.8088,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.003134,
+      "speed-index": 751.8088,
+      "total-byte-weight": 1587601,
+      "unused-javascript": 0,
+      "server-response-time": 24.822
+    },
+    "weights": [
+      [
+        "total",
+        48,
+        1587601
+      ],
+      [
+        "script",
+        31,
+        749039
+      ],
+      [
+        "other",
+        8,
+        698696
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "image",
+        1,
+        27080
+      ],
+      [
+        "stylesheet",
+        4,
+        16892
+      ],
+      [
+        "document",
+        2,
+        9794
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        27,
+        784350
+      ]
+    ],
+    "warnings": [],
+    "failures": {
+      "accessibility": [],
+      "seo": [
+        [
+          "is-crawlable",
+          1,
+          [
+            null
+          ]
+        ]
+      ],
+      "best-practices": [
+        [
+          "third-party-cookies",
+          1,
+          [
+            "https://www.psychologue.net/stamp.xpng"
+          ]
+        ],
+        [
+          "errors-in-console",
+          2,
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "inspector-issues",
+          2,
+          [
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    "largest": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/assets/favicon.svg",
+        697439
+      ],
+      [
+        "https://www.googletagmanager.com/gtag/js",
+        203091
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/places.js",
+        103422
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/main.js",
+        87372
+      ],
+      [
+        "https://maps.gstatic.com/maps-api-v3/embed/js/67/5c/init_embed.js",
+        76044
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/util.js",
+        72621
+      ],
+      [
+        "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2",
+        48292
+      ],
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/_astro/client.Dtp3pzGJ.js",
+        41282
+      ],
+      [
+        "https://maps.googleapis.com/maps-api-v3/api/js/67/5c/common.js",
+        38580
+      ],
+      [
+        "https://fonts.gstatic.com/s/cormorantgaramond/v21/co3bmX5slCNuHLi8bLeY9MK7whWMhyjYqXtKky2F7g.woff2",
+        37808
+      ]
+    ],
+    "savings": 109896,
+    "lcp": "div > div.space-y-4 > a.flex > span.text-sage-600",
+    "costs": []
+  },
+  {
+    "path": "/",
+    "mode": "mobile",
+    "i": 2,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:37.942Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 91,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 1924.9573,
+      "largest-contentful-paint": 3072.3766000000005,
+      "total-blocking-time": 157,
+      "cumulative-layout-shift": 0.000677,
+      "speed-index": 1924.9573,
+      "total-byte-weight": 1243224,
+      "unused-javascript": 0,
+      "server-response-time": 24.444
+    },
+    "weights": [
+      [
+        "total",
+        33,
+        1243224
+      ],
+      [
+        "other",
+        5,
+        697503
+      ],
+      [
+        "script",
+        21,
+        344903
+      ],
+      [
+        "image",
+        2,
+        86705
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        15633
+      ],
+      [
+        "stylesheet",
+        2,
+        12380
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299182
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "mode": "mobile",
+    "i": 2,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:46.337Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 91,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 2617.4718,
+      "largest-contentful-paint": 2617.4718,
+      "total-blocking-time": 167,
+      "cumulative-layout-shift": 0.014006,
+      "speed-index": 2617.4718,
+      "total-byte-weight": 1095546,
+      "unused-javascript": 0,
+      "server-response-time": 25.253
+    },
+    "weights": [
+      [
+        "total",
+        21,
+        1095546
+      ],
+      [
+        "other",
+        5,
+        697764
+      ],
+      [
+        "script",
+        11,
+        287052
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12384
+      ],
+      [
+        "document",
+        1,
+        12246
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299181
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/rendez-vous/",
+    "mode": "mobile",
+    "i": 2,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:45:54.386Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 66
+    },
+    "metrics": {
+      "first-contentful-paint": 1715.6156999999998,
+      "largest-contentful-paint": 2014.5011,
+      "total-blocking-time": 199,
+      "cumulative-layout-shift": 0.001635,
+      "speed-index": 1715.6156999999998,
+      "total-byte-weight": 1095786,
+      "unused-javascript": 0,
+      "server-response-time": 24.503
+    },
+    "weights": [
+      [
+        "total",
+        22,
+        1095786
+      ],
+      [
+        "other",
+        6,
+        698277
+      ],
+      [
+        "script",
+        11,
+        291359
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12415
+      ],
+      [
+        "document",
+        1,
+        7635
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        299277
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/",
+    "mode": "desktop",
+    "i": 2,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:01.868Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 97,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 804.5612,
+      "largest-contentful-paint": 1228.1954,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.000921,
+      "speed-index": 804.5612,
+      "total-byte-weight": 1524092,
+      "unused-javascript": 0,
+      "server-response-time": 25.171
+    },
+    "weights": [
+      [
+        "total",
+        33,
+        1524092
+      ],
+      [
+        "other",
+        5,
+        697516
+      ],
+      [
+        "image",
+        2,
+        366749
+      ],
+      [
+        "script",
+        21,
+        344902
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        16253
+      ],
+      [
+        "stylesheet",
+        2,
+        12572
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299184
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "mode": "desktop",
+    "i": 2,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:10.982Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 755.9386,
+      "largest-contentful-paint": 755.9386000000001,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.001004,
+      "speed-index": 755.9386,
+      "total-byte-weight": 1094749,
+      "unused-javascript": 0,
+      "server-response-time": 25.226000000000003
+    },
+    "weights": [
+      [
+        "total",
+        21,
+        1094749
+      ],
+      [
+        "other",
+        5,
+        697529
+      ],
+      [
+        "script",
+        11,
+        287298
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12359
+      ],
+      [
+        "document",
+        1,
+        11463
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299188
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/rendez-vous/",
+    "mode": "desktop",
+    "i": 2,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:18.887Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 66
+    },
+    "metrics": {
+      "first-contentful-paint": 733.9298499999999,
+      "largest-contentful-paint": 733.9298499999999,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.000823,
+      "speed-index": 733.9298499999999,
+      "total-byte-weight": 1094953,
+      "unused-javascript": 0,
+      "server-response-time": 24.337
+    },
+    "weights": [
+      [
+        "total",
+        22,
+        1094953
+      ],
+      [
+        "other",
+        6,
+        697438
+      ],
+      [
+        "script",
+        11,
+        291404
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12361
+      ],
+      [
+        "document",
+        1,
+        7650
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        299280
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/",
+    "mode": "mobile",
+    "i": 3,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:26.270Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 92,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 1737.9152999999997,
+      "largest-contentful-paint": 3085.9539999999997,
+      "total-blocking-time": 146,
+      "cumulative-layout-shift": 0.000677,
+      "speed-index": 1737.9152999999997,
+      "total-byte-weight": 1243221,
+      "unused-javascript": 0,
+      "server-response-time": 24.874000000000002
+    },
+    "weights": [
+      [
+        "total",
+        33,
+        1243221
+      ],
+      [
+        "other",
+        5,
+        697587
+      ],
+      [
+        "script",
+        21,
+        344002
+      ],
+      [
+        "image",
+        2,
+        87519
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        15634
+      ],
+      [
+        "stylesheet",
+        2,
+        12379
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299182
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "mode": "mobile",
+    "i": 3,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:34.724Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 98,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 1573.3795,
+      "largest-contentful-paint": 1573.3795,
+      "total-blocking-time": 130.99999999999955,
+      "cumulative-layout-shift": 0.014006,
+      "speed-index": 1573.3795,
+      "total-byte-weight": 1094804,
+      "unused-javascript": 0,
+      "server-response-time": 24.628999999999998
+    },
+    "weights": [
+      [
+        "total",
+        21,
+        1094804
+      ],
+      [
+        "other",
+        5,
+        697573
+      ],
+      [
+        "script",
+        11,
+        287287
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12391
+      ],
+      [
+        "document",
+        1,
+        11453
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299182
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/rendez-vous/",
+    "mode": "mobile",
+    "i": 3,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:42.901Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 66
+    },
+    "metrics": {
+      "first-contentful-paint": 1567.3616000000002,
+      "largest-contentful-paint": 1567.3616000000002,
+      "total-blocking-time": 231,
+      "cumulative-layout-shift": 0.001635,
+      "speed-index": 1567.3616000000002,
+      "total-byte-weight": 1096565,
+      "unused-javascript": 0,
+      "server-response-time": 24.916999999999998
+    },
+    "weights": [
+      [
+        "total",
+        22,
+        1096565
+      ],
+      [
+        "other",
+        6,
+        699094
+      ],
+      [
+        "script",
+        11,
+        290550
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        13184
+      ],
+      [
+        "document",
+        1,
+        7637
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        299255
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/",
+    "mode": "desktop",
+    "i": 3,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:50.383Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 96,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 798.0906999999999,
+      "largest-contentful-paint": 1350.4726999999998,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.000921,
+      "speed-index": 798.0906999999999,
+      "total-byte-weight": 1523335,
+      "unused-javascript": 40,
+      "server-response-time": 24.643
+    },
+    "weights": [
+      [
+        "total",
+        33,
+        1523335
+      ],
+      [
+        "other",
+        5,
+        697505
+      ],
+      [
+        "image",
+        2,
+        366726
+      ],
+      [
+        "script",
+        21,
+        344998
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "document",
+        1,
+        15650
+      ],
+      [
+        "stylesheet",
+        2,
+        12356
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299187
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "mode": "desktop",
+    "i": 3,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:46:59.554Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 97,
+      "best-practices": 93,
+      "seo": 69
+    },
+    "metrics": {
+      "first-contentful-paint": 749.4198999999999,
+      "largest-contentful-paint": 749.4198999999999,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.001004,
+      "speed-index": 749.4198999999999,
+      "total-byte-weight": 1095524,
+      "unused-javascript": 0,
+      "server-response-time": 24.453
+    },
+    "weights": [
+      [
+        "total",
+        21,
+        1095524
+      ],
+      [
+        "other",
+        5,
+        697758
+      ],
+      [
+        "script",
+        11,
+        287086
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12349
+      ],
+      [
+        "document",
+        1,
+        12231
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        7,
+        299167
+      ]
+    ],
+    "warnings": []
+  },
+  {
+    "path": "/rendez-vous/",
+    "mode": "desktop",
+    "i": 3,
+    "version": "12.8.2",
+    "at": "2026-12-30T08:47:07.552Z",
+    "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.0.0 Safari/537.36",
+    "dpl": "6b3272cc66243aa477a6efa3",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "best-practices": 93,
+      "seo": 66
+    },
+    "metrics": {
+      "first-contentful-paint": 759.2751000000001,
+      "largest-contentful-paint": 759.2751000000001,
+      "total-blocking-time": 0,
+      "cumulative-layout-shift": 0.000999,
+      "speed-index": 759.2751000000001,
+      "total-byte-weight": 1095220,
+      "unused-javascript": 0,
+      "server-response-time": 24.762999999999998
+    },
+    "weights": [
+      [
+        "total",
+        22,
+        1095220
+      ],
+      [
+        "other",
+        6,
+        697475
+      ],
+      [
+        "script",
+        11,
+        291654
+      ],
+      [
+        "font",
+        2,
+        86100
+      ],
+      [
+        "stylesheet",
+        2,
+        12356
+      ],
+      [
+        "document",
+        1,
+        7635
+      ],
+      [
+        "image",
+        0,
+        0
+      ],
+      [
+        "media",
+        0,
+        0
+      ],
+      [
+        "third-party",
+        9,
+        299506
+      ]
+    ],
+    "warnings": []
+  }
+]

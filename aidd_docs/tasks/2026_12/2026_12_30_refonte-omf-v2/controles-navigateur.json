@@ -1,0 +1,274 @@
+[
+  {
+    "path": "/",
+    "errors": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/.netlify/scripts/cdp",
+        "Framing 'URL violates the following Content Security Policy directive: \"frame-src 'self' URL URL URL The "
+      ]
+    ],
+    "initial": [
+      "BODY",
+      "Aller au contenu principal\nOriane M",
+      0,
+      0
+    ],
+    "tabs": [
+      [
+        "A",
+        "Aller au contenu principal",
+        16,
+        0
+      ],
+      [
+        "A",
+        "Accueil Oriane Montabonnet",
+        24,
+        0
+      ],
+      [
+        "BUTTON",
+        "Ouvrir le menu",
+        18,
+        0
+      ],
+      [
+        "A",
+        "Prendre rendez-vous",
+        431,
+        0
+      ]
+    ],
+    "menuOpened": [
+      "BUTTON",
+      "Fermer le menu",
+      18,
+      0
+    ],
+    "menuTab": [
+      "BUTTON",
+      "menuitem",
+      84,
+      0
+    ],
+    "escape": [
+      [
+        "BUTTON",
+        "menuitem",
+        84,
+        0
+      ],
+      false
+    ],
+    "scripts": {
+      "cdn-cookieyes.com": 8870,
+      "deploy-preview-201--omf-therapy.netlify.app": 133890,
+      "www.googletagmanager.com": 203351
+    },
+    "width320": 320
+  },
+  {
+    "path": "/services/therapie-individuelle/",
+    "errors": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/.netlify/scripts/cdp",
+        "Framing 'URL violates the following Content Security Policy directive: \"frame-src 'self' URL URL URL The "
+      ]
+    ],
+    "initial": [
+      "BODY",
+      "Aller au contenu principal\nOriane M",
+      0,
+      0
+    ],
+    "tabs": [
+      [
+        "A",
+        "Aller au contenu principal",
+        16,
+        0
+      ],
+      [
+        "A",
+        "Accueil Oriane Montabonnet",
+        24,
+        0
+      ],
+      [
+        "BUTTON",
+        "Ouvrir le menu",
+        18,
+        0
+      ],
+      [
+        "A",
+        "Accueil",
+        129,
+        0
+      ]
+    ],
+    "colors": [
+      [
+        "Accueil",
+        "rgb(101, 132, 101)",
+        "rgb(244, 247, 244)",
+        "14px"
+      ],
+      [
+        "Services",
+        "rgb(101, 132, 101)",
+        "rgb(244, 247, 244)",
+        "14px"
+      ]
+    ],
+    "scripts": {
+      "cdn-cookieyes.com": 8870,
+      "deploy-preview-201--omf-therapy.netlify.app": 74800,
+      "www.googletagmanager.com": 203351
+    },
+    "width320": 320
+  },
+  {
+    "path": "/rendez-vous/",
+    "errors": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/.netlify/scripts/cdp",
+        "Framing 'URL violates the following Content Security Policy directive: \"frame-src 'self' URL URL URL The "
+      ]
+    ],
+    "initial": [
+      "DIV",
+      "1\nsur 4, en cours\nType & Mode\n2\n3\n4",
+      80,
+      196
+    ],
+    "tabs": [
+      [
+        "BUTTON",
+        "radio",
+        249,
+        196
+      ],
+      [
+        "BUTTON",
+        "radio",
+        249,
+        196
+      ],
+      [
+        "BUTTON",
+        "radio",
+        249,
+        196
+      ],
+      [
+        "BUTTON",
+        "radio",
+        465,
+        196
+      ]
+    ],
+    "scripts": {
+      "deploy-preview-201--omf-therapy.netlify.app": 79960,
+      "cdn-cookieyes.com": 8870,
+      "www.googletagmanager.com": 203351
+    },
+    "width320": 320
+  },
+  {
+    "path": "/blog/",
+    "errors": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/.netlify/scripts/cdp",
+        "Framing 'URL violates the following Content Security Policy directive: \"frame-src 'self' URL URL URL The "
+      ]
+    ],
+    "initial": [
+      "BODY",
+      "Aller au contenu principal\nOriane M",
+      0,
+      0
+    ],
+    "tabs": [
+      [
+        "A",
+        "Aller au contenu principal",
+        16,
+        0
+      ],
+      [
+        "A",
+        "Accueil Oriane Montabonnet",
+        24,
+        0
+      ],
+      [
+        "BUTTON",
+        "Ouvrir le menu",
+        18,
+        0
+      ],
+      [
+        "BUTTON",
+        "Toutes les catégories",
+        392,
+        0
+      ]
+    ],
+    "scripts": {
+      "cdn-cookieyes.com": 8870,
+      "deploy-preview-201--omf-therapy.netlify.app": 115080,
+      "www.googletagmanager.com": 203351
+    },
+    "width320": 320
+  },
+  {
+    "path": "/contact/",
+    "errors": [
+      [
+        "https://deploy-preview-201--omf-therapy.netlify.app/.netlify/scripts/cdp",
+        "Framing 'URL violates the following Content Security Policy directive: \"frame-src 'self' URL URL URL The "
+      ]
+    ],
+    "initial": [
+      "BODY",
+      "Aller au contenu principal\nOriane M",
+      0,
+      0
+    ],
+    "tabs": [
+      [
+        "A",
+        "Aller au contenu principal",
+        16,
+        0
+      ],
+      [
+        "A",
+        "Accueil Oriane Montabonnet",
+        24,
+        0
+      ],
+      [
+        "BUTTON",
+        "Ouvrir le menu",
+        18,
+        0
+      ],
+      [
+        "A",
+        "Réserver une consultation en ligne",
+        468,
+        0
+      ]
+    ],
+    "scripts": {
+      "cdn-cookieyes.com": 8870,
+      "deploy-preview-201--omf-therapy.netlify.app": 85159,
+      "www.googletagmanager.com": 203507,
+      "maps.googleapis.com": 376998,
+      "maps.gstatic.com": 76533
+    },
+    "width320": 320
+  }
+]

@@ -1,5 +1,7 @@
 # OMF V2 — Phase 1, données publiques et référence éditoriale
 
+[Registre des décisions et des arbitrages V2](README.md)
+
 Le lot 3 commence sur [38e3af1](https://github.com/tavianm/omf-therapie/commit/38e3af1e73f8fdd6430c64299d13bae1441f9811), après les correctifs V1 des PR #204 à #206. La branche de travail est `codex/v2-reference-cabinet`. La conversion visuelle de l’accueil relève du lot 4.
 
 ## Informations à maintenir
@@ -29,7 +31,7 @@ Construire séparément la référence et la branche avec Node 24.15.0 et le mê
 
 ## Points de vigilance avant déploiement
 
-1. **Avoir partiel et report vidéo.** Dans `src/pages/api/appointments/[id].ts`, l’acceptation d’un report transmet le tarif brut à Stripe. Le rappel dans `netlify/functions/send-reminders.ts` utilise aussi le brut. Sur une séance de 65 € avec 20 € d’avoir, le solde attendu est 45 €. Ce risque préexistant a été repéré en lecture du code. Prévoir un correctif transactionnel isolé avec Stripe simulé, vérification des rappels, des liens et du montant payé, puis un test de rejeu. Aucun incident réel n’est établi.
+1. **Avoir partiel et report vidéo.** Le risque identifié au lot 3 concernait la facturation du montant brut après report. La [PR #208](https://github.com/tavianm/omf-therapie/pull/208) corrige le solde et a été intégrée à la branche V2. La désactivation automatique des liens antérieurs reste suivie dans [#209](https://github.com/tavianm/omf-therapie/issues/209).
 2. **Changement futur de grille.** Un formulaire chargé avant la mise en ligne peut conserver une ancienne estimation. Le serveur recalcule le tarif à la soumission. Prévoir une vérification du devis avant toute hausse. Les montants actuels restent identiques.
 3. **Tarif manuel nul.** Vérifier séparément la saisie de zéro dans le tiroir du poste de travail, où la valeur peut être remplacée par la grille.
 
