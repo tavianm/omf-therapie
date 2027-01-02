@@ -8,6 +8,8 @@ axial: true
 
 Accepted
 
+> Historical context at acceptance. For current versions and integrations, see [the architecture guide](../index.md).
+
 ## Context
 
 OMF Therapie is a single-app Astro 5 + TypeScript therapy-practice website (not a monorepo). The system varies along several dimensions, and without an explicit primary axis the codebase risks drifting along the wrong one — duplicating cross-cutting concerns (auth, persistence, email, rate-limiting) once per layer instead of composing them once per domain.
@@ -25,7 +27,7 @@ This system varies along **3** axes:
 - `src/lib/` modules are **named by domain**, not by layer: `google-calendar.ts`, `stripe.ts`, `resend.ts`, `auth.server.ts`, `manual-slots.ts`, `pricing.ts`, `secure-links.ts`, `appointment-conflicts.ts`, `calendar-cache.ts`, `ics.ts`. None are named `controller`, `service`, or `repository`.
 - `src/pages/api/` endpoints cluster by domain: `api/appointments/`, `api/admin/appointments/`, `api/admin/time-slots/`, `api/admin/google-oauth/`, `api/admin/patients.ts`, `api/calendar/invite/`, `api/contact.ts`, `api/stripe-webhook.ts`, `api/availability.ts`, `api/auth/[...all].ts`.
 - `src/types/` is domain-partitioned: `appointment.ts`, `blog.ts`, `contact.ts`, `footer-links.ts`, `manual-slots.ts`, `navigation.ts`, `patient.ts`.
-- Migrations are sequenced by domain event: `004_google_calendar.sql`, `005_flexible_duration.sql`, `007_manual_time_slots.sql`, `008_cache_keys.sql`.
+- Migrations are sequenced by domain event: `004_google_calendar.sql`, `005_flexible_duration.sql`, `007_manual_time_slots.sql`, `008_credits.sql`.
 - Git history confirms: every feature branch (#42 patients, #47 local SEO, #52 calendar re-auth, #54 regenerate calendar, #58 manual time slots) **lands as one domain-shaped slice** — a lib + types + api endpoints + components — and never adds a new architectural layer.
 - Layers do **not** multiply: Astro provides `pages/`, `components/`, `layouts/`, and we extend with `lib/`, `hooks/`, `emails/`, `utils/`, `types/`, `config/`. Adding a capability does not require a new top-level directory.
 
@@ -99,7 +101,7 @@ This ADR was produced by an autonomous axial-decomposition pass (no live intervi
 
 Three axes identified by inspecting `src/`, `supabase/migrations/`, and `git log`:
 
-1. **Domain** (business capability). Instances now (~16): appointment/booking, payment (stripe), calendar (google), email (resend), auth, admin/patient, blog, contact, services, navigation, pricing, manual-slots, rate-limit, analytics, secure-links, ics. Growth 12m: +3 to +5 (telehealth, intake forms, patient portal, newsletter are listed as future considerations in `CLAUDE.md`).
+1. **Domain** (business capability). Instances now (~16): appointment/booking, payment (stripe), calendar (google), email (resend), auth, admin/patient, blog, contact, services, navigation, pricing, manual-slots, rate-limit, analytics, secure-links, ics. Growth 12m: +3 to +5 (telehealth, intake forms, patient portal, newsletter are listed as future considerations in the [historical notes](../../archive/claude-historical.md)).
 2. **Layer** (Astro stratum). Instances now (fixed): `pages/`, `pages/api/`, `components/`, `lib/`, `hooks/`, `emails/`, `utils/`, `types/`, `config/`, `layouts/`. Growth: ~0 — these are framework conventions, not capabilities.
 3. **Transport/adapter** (external integration). Instances now (~8): Supabase, Stripe, Google Calendar, Resend, EmailJS, GA4, Netlify, CookieYes. Growth: slow — each is already a leaf `src/lib/*` module.
 

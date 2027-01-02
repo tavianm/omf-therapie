@@ -1,6 +1,6 @@
 # Patterns
 
-> Recurring code patterns in omf-therapie. Concrete rules agents must follow, derived from CLAUDE.md, ADR-001, and codebase inspection.
+> Recurring code patterns in omf-therapie. Concrete rules agents must follow, derived from the domain ADR and codebase inspection.
 
 ## Domain slice composition
 
@@ -33,7 +33,7 @@ Pick the directive by interactivity timing:
 
 | Directive | When | Example |
 |-----------|------|---------|
-| `client:load` | Above-fold, hydrate immediately | Navbar, contact form |
+| `client:load` | Above-fold, hydrate immediately | BookingWizard, ContactForm |
 | `client:idle` | Below-fold, hydrate when idle (**preferred**) | Most islands |
 | `client:visible` | Hydrate on viewport entry | Avoid with `useMotionVariants` (visible snap on mobile) |
 
@@ -51,7 +51,7 @@ window.location.href = "/mes-rdvs/"               // ✅
 
 Without it, Astro returns an HTML redirect page instead of JSON → `Unexpected token '<'`.
 
-> **Note:** `astro.config.mjs` currently has `trailingSlash: 'ignore'`, but ADR-013, `memory-bank/decisions.md`, and every existing `fetch()` enforce `'always'`. Follow the convention.
+> **Note:** `astro.config.mjs` currently has `trailingSlash: 'ignore'`, but the project requires a trailing slash for browser requests. Follow the convention.
 
 ## Server/client boundary
 
@@ -100,8 +100,8 @@ pending ──→ confirmed (présentiel)
 
 - Stripe Payment Links **only** for `appointment_mode = 'video'` (ADR-014). In-person is paid on-site.
 - **No real Stripe refunds** (ADR-015). Cancellation of a paid RDV → internal avoir (FIFO via `consume_credits` RPC).
-- Mock mode: `STRIPE_SECRET_KEY=sk_test_placeholder` → fictional payment link, no real API call.
-- Manual creation with avoir (admin): if balance due = 0 → `payment_received`/`confirmed` with no Stripe link; else Stripe link for the remainder only.
+- Use the [local simulation prerequisites](../LOCAL_DEV.md) before generating a fictional payment link.
+- Manual creation with avoir (admin): if balance due = 0 → `payment_received` for fully covered video with no Stripe link; else Stripe link for the remainder only.
 
 ## Email rules
 

@@ -10,6 +10,9 @@
 
 ## Calling conventions
 
+- Rescheduled video appointments must deduct applied credits from the Stripe balance.
+- Verify existing payment links before sending reminders when partial credits apply.
+- Never charge an already paid appointment again.
 - Keep service credentials in environment variables, never in client code.
-- Placeholder Stripe credentials activate a local mock rather than making real API calls.
+- Stripe simulation requires the local mock configuration and a valid mock webhook token.
 - Paid appointment changes must preserve credit and payment invariants; use the established appointment actions rather than direct status changes.

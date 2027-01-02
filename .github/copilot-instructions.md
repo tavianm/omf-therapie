@@ -4,7 +4,7 @@
 
 ## 🎯 Aperçu du Projet
 
-OMF Therapie est un site web professionnel pour une praticienne en thérapie, construit avec **Astro 5** et TypeScript. Le site met l'accent sur :
+OMF Therapie est un site web professionnel pour une praticienne en thérapie, construit avec **Astro** et TypeScript. Le site met l'accent sur :
 
 - L'accessibilité (conformité WCAG)
 - Les performances (Islands Architecture — zéro JS par défaut)
@@ -26,7 +26,7 @@ vault search "project overview"        # Vue d'ensemble du projet
 
 Entrées disponibles : Project Overview · Architecture · Coding Conventions · Architectural Decision Records · Technical Stack · Active Context · Astro
 
-> **Standards Astro :** Consulter `memory-bank/astro.md` pour les patterns Islands Architecture, Content Collections et directives client.
+> **Standards Astro :** Consulter `docs/standards/frontend-patterns.md` pour les patterns Islands Architecture, Content Collections et directives client.
 
 ## 🏗 Architecture du Projet
 
@@ -35,7 +35,7 @@ omf-therapie/
 ├── src/
 │   ├── components/     # Composants React (islands/) et Astro
 │   │   ├── admin/      # Dashboard admin (AppointmentCard, AdminCreateButton, AppointmentsManager)
-│   │   ├── islands/    # React islands hydratés côté client (Navbar, BlogClientWrapper)
+│   │   ├── islands/    # React islands hydratés côté client (BookingWizard, BlogClientWrapper)
 │   │   └── ...         # home/, blog/, contact/, footer/, navigation/, pricing/
 │   ├── config/         # Configuration globale
 │   ├── content/        # Contenu blog (Markdown, Content Collections)
@@ -55,7 +55,7 @@ omf-therapie/
 ├── supabase/
 │   └── migrations/     # Schéma PostgreSQL (001_init.sql → 008_credits.sql)
 ├── scripts/            # Scripts utilitaires (seed-admin.ts)
-├── memory-bank/        # Standards de développement (astro.md, conventions.md, etc.)
+├── docs/               # Guides et standards de développement
 └── public/             # Assets statiques et rapports
 ```
 
@@ -183,7 +183,7 @@ Actuellement :
 - Pas de données sensibles côté client
 - HTTPS obligatoire
 - Validation des formulaires côté client
-- EmailJS pour les contacts
+- Formulaire de contact via `/api/contact/` et transport serveur
 
 ## 📈 Future Évolution
 

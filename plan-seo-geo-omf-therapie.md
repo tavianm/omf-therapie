@@ -2,7 +2,7 @@
 
 > ⚠️ **Document de planification historique (pré-migration).** La description technique ci-dessous (« React SPA + React Router + Helmet ») reflète l'ancienne stack. Le site est désormais un **Astro 5 SSG + Islands** (juillet 2026) — les recommandations techniques de la section 6 (React Helmet, `_redirects`, `React.lazy`, sitemap manuel) sont **obsolètes** : la meta/JSON-LD est gérée via `src/utils/schema.ts` + `src/layouts/`, le sitemap est auto-généré par `@astrojs/sitemap` (filtré dans `astro.config.mjs`), et les redirects legacy sont dans `netlify.toml`. La **stratégie de contenu** (sections 1–5) reste pertinente.
 >
-> Pour la stack actuelle voir `memory-bank/technical-stack.md`, `docs/architecture/index.md`, `AGENTS.md`.
+> Pour la stack actuelle voir `package.json`, `docs/architecture/index.md`, `AGENTS.md`.
 >
 > Site vitrine ~~React SPA + React Router + Helmet~~ **Astro 5 SSG + Islands**, déployé sur Netlify.
 > Praticienne : Oriane Montabonnet, psychopraticienne à Montpellier.

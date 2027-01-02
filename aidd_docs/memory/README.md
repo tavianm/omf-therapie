@@ -10,30 +10,30 @@ flowchart LR
     notes["internal/ · external/"] -.->|on demand| ai
 ```
 
-The root files load every session through the project memory block in each AI context file. `internal/` and `external/` load only when relevant.
+The root files load every session through the project memory block in `AGENTS.md`. `internal/` and `external/` load only when relevant.
 
 ## Files
 
 Refreshed automatically by the memory hook. Do not edit by hand.
 
 <!-- files:start -->
-- [aidd_docs/memory/api.md](aidd_docs/memory/api.md)
-- [aidd_docs/memory/architecture.md](aidd_docs/memory/architecture.md)
-- [aidd_docs/memory/auth.md](aidd_docs/memory/auth.md)
-- [aidd_docs/memory/backlog.md](aidd_docs/memory/backlog.md)
-- [aidd_docs/memory/browser-automation.md](aidd_docs/memory/browser-automation.md)
-- [aidd_docs/memory/codebase-map.md](aidd_docs/memory/codebase-map.md)
-- [aidd_docs/memory/coding-assertions.md](aidd_docs/memory/coding-assertions.md)
-- [aidd_docs/memory/database.md](aidd_docs/memory/database.md)
-- [aidd_docs/memory/deployment.md](aidd_docs/memory/deployment.md)
-- [aidd_docs/memory/design.md](aidd_docs/memory/design.md)
-- [aidd_docs/memory/ecosystem.md](aidd_docs/memory/ecosystem.md)
-- [aidd_docs/memory/forms.md](aidd_docs/memory/forms.md)
-- [aidd_docs/memory/integration.md](aidd_docs/memory/integration.md)
-- [aidd_docs/memory/navigation.md](aidd_docs/memory/navigation.md)
-- [aidd_docs/memory/project-brief.md](aidd_docs/memory/project-brief.md)
-- [aidd_docs/memory/testing.md](aidd_docs/memory/testing.md)
-- [aidd_docs/memory/vcs.md](aidd_docs/memory/vcs.md)
+- [api](api.md)
+- [architecture](architecture.md)
+- [auth](auth.md)
+- [backlog](backlog.md)
+- [browser-automation](browser-automation.md)
+- [codebase-map](codebase-map.md)
+- [coding-assertions](coding-assertions.md)
+- [database](database.md)
+- [deployment](deployment.md)
+- [design](design.md)
+- [ecosystem](ecosystem.md)
+- [forms](forms.md)
+- [integration](integration.md)
+- [navigation](navigation.md)
+- [project-brief](project-brief.md)
+- [testing](testing.md)
+- [vcs](vcs.md)
 <!-- files:end -->
 
 ## Maintaining it

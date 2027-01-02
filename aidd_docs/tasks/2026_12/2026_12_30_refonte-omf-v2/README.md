@@ -21,6 +21,22 @@ La refonte avance dans le dépôt existant. **Le choix de l’accueil reste ouve
 
 Le comparateur passe de trois à quatre versions. D permet de vérifier si le portrait crée un premier contact tout en facilitant ensuite la recherche d’un service. Les variantes A, B et C restent disponibles. La création de D est actée, le choix de l’accueil reste à valider. Voir les [captures et contrôles](prototypes-accueil.md).
 
+### 2 janvier 2027 — Base de travail de la V2
+
+Le porteur du projet a retenu `codex/v2-vitrine-statique`, modifications locales comprises, comme seule source pour la [mémoire AIDD](../../../memory/backlog.md). Cette règle évite de réintroduire les conventions d’anciennes branches de correctifs. Si une comparaison est nécessaire, utiliser uniquement `main`.
+
+Les onze propositions de synchronisation ont été validées dans la conversation. Cette validation porte sur la documentation. Le choix de l’accueil reste ouvert entre A, B, C et D.
+
+### 2 janvier 2027 — Codex uniquement
+
+Le porteur du projet a précisé que seul Codex est utilisé. Cette décision remplace le raccordement de Claude Code proposé lors de la synchronisation. Seul `AGENTS.md` charge la mémoire AIDD. La présence de fichiers historiques ne justifie pas de configurer un autre assistant.
+
+### 2 janvier 2027 — Consolidation documentaire validée par le porteur du projet
+
+Le porteur du projet a demandé l’application des cinq étapes de l’audit. Les [décisions et preuves par constat](../../2027_01/2027_01_02_consolidation-documentaire/README.md) précisent les changements locaux. Les [guides](../../../../docs/README.md) portent les procédures, la mémoire AIDD résume les contraintes, les dossiers de tâches conservent les arbitrages. Les anciens guides sont archivés avec leur contexte pour éviter de perdre les motifs des choix historiques.
+
+Cette décision concerne la documentation de la V2. Elle ne modifie ni la sélection de l’accueil, ni les règles de paiement, ni les environnements distants.
+
 ## Arbitrages à venir
 
 | Sujet | Proposition | Validation attendue |

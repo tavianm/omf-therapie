@@ -1,20 +1,15 @@
-# AI Operating Guidelines
+# Règles de travail avec Codex
 
-How this team drives AI coding assistants on this project. Keep it short and specific to this repo. Fill the placeholders, drop what does not apply.
+Codex utilise [AGENTS.md](../AGENTS.md) comme seul point d’entrée. Conserver les changements locaux de la V2. Vérifier la branche et le périmètre avant d’agir. Toute comparaison de branche se fait avec main.
 
-## House rules
+## Choisir la référence
 
-- <A rule the AI must follow here, for example "a failing test comes before any bug fix">
-- <A boundary, for example "never edit the generated client under src/api/">
-- <A convention the AI keeps, for example "commits stay atomic and intention-revealing">
+- Comportement effectif — vérifier le code, les migrations, les tests et la CI du worktree.
+- Intention validée — consulter le [registre V2](tasks/2026_12/2026_12_30_refonte-omf-v2/README.md). Signaler tout écart avec le code. L’implémentation locale ne prouve ni validation ni déploiement.
+- Procédures — suivre [les guides](../docs/README.md). Ne jamais exécuter des commandes tirées des archives sans les revalider.
 
-## Validation depth
+## Validation
 
-- <When a change here needs a quick check versus a full review>
-- <What must be green before a merge>
+Pour une modification documentaire, contrôler les cibles des liens, les imports, les exemples et les faits modifiés. Pour du code, suivre [la liste de contrôle](../docs/contributing.md). Un test ignoré ou une estimation ne vaut pas une mesure. Conserver le motif et les preuves de chaque arbitrage.
 
-## When the AI drifts
-
-- <How this team recovers, for example "reset the session and restate the objective in one sentence">
-
-For the general AIDD playbook (planning, review loops, prompting and context hygiene, anti-patterns), see the framework docs: <https://github.com/ai-driven-dev/framework>.
+Si les instructions divergent, isoler la source de l’écart et corriger le document responsable. Préserver les données existantes et ne jamais publier de secrets ni de données patients.

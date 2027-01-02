@@ -7,18 +7,21 @@ flowchart TD
     Pages --> Emails[src/emails]
     Lib --> Database[supabase/migrations]
     Quality[tests, e2e, scripts] --> Pages
-    Operations[netlify, docs, memory-bank, artifacts] --> Pages
+    Operations[netlify, docs, aidd_docs] --> Pages
 ```
 
 ## Areas
 
+- `aidd_docs/memory/` holds shared project knowledge.
+- `aidd_docs/tasks/` holds task-specific documentation and decisions.
+- `tests/integration/` exercises database behavior against PostgreSQL.
 - `src/pages`: Astro routes, including public pages and server-rendered APIs.
 - `src/components`: Astro and React UI; `islands/` holds client-hydrated components and `admin/` holds protected UI.
 - `src/lib`: server-side integrations and domain logic.
 - `src/emails`: React Email templates and mail helpers.
 - `supabase/migrations`: ordered PostgreSQL schema changes.
 - `tests/unit` and `e2e`: Vitest and Playwright coverage.
-- `docs`, `memory-bank`, and `artifacts`: operating documentation and Roxabi workflow history.
+- [Operational guides](../../docs/README.md) and [historical references](../../docs/archive/README.md) serve different purposes.
 
 ## Entry points
 

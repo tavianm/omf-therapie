@@ -35,10 +35,7 @@ omf-therapie uses GitHub labels for triage. Conventional categories:
 
 ## Linking issues to PRs
 
-- **Branch name:** `feat/<issue#>-<slug>` or `fix/<issue#>-<slug>`.
-- **PR body:** `Fixes #N` (auto-closes on merge) or `Closes #N`.
-- **Commit subject:** reference the issue (`fix(#63): …`).
-- **One issue per PR** when feasible. If a PR closes multiple issues, list all (`Fixes #63, closes #64`).
+- Follow the [branch policy](dev-process.md). Link the issue in the PR. Use `Refs #N` when closure depends on deployment or migration checks. Reserve automatic closure for work complete at merge.
 
 ## Naming convention (observed)
 
@@ -50,37 +47,16 @@ Recent issues follow a structured title format:
 PR titles echo the issue but with a conventional prefix and the issue number in parentheses:
 - `feat(#63): annulation/report RDV + système d'avoir interne (#66)`
 
-## Dev-core artifacts
+## Work records
 
-Larger issues produce artifacts in `artifacts/` (committed to the feature branch):
-
-| Artifact | Path | When |
-|----------|------|------|
-| Analysis | `artifacts/analyses/<N>-*.mdx` | Expert review / risk assessment (optional) |
-| Frame | `artifacts/frames/<N>-*.mdx` | Scope + options + decision |
-| Spec | `artifacts/specs/<N>-*.mdx` | Approved requirements |
-| Plan | `artifacts/plans/<N>-*.mdx` | Sliced implementation plan |
-
-The PR body's **Lifecycle table** links these artifacts so reviewers can trace the decision trail.
+Link the [AIDD task](../../aidd_docs/tasks/README.md) in the PR. Keep older artifacts as evidence.
 
 ## Closing issues
 
-- **Auto-close** via `Fixes #N` in the PR body (preferred).
+- Use automatic closure only if merging completes all acceptance criteria.
 - **Manual close** with a comment explaining why (if closed without a PR, e.g. `wontfix`).
 - **Don't close** until the work is merged AND (if applicable) the migration/env vars are deployed.
 
 ## Stale issues
 
-- Review open issues periodically.
-- Comment on issues with no activity for >1 cycle: "Still relevant?" → close if no response.
-- `needs-info` issues with no response after a reasonable period → close.
-
-## AI Quick Reference
-
-- **ALWAYS** create or reference an issue before starting non-trivial work.
-- **ALWAYS** use `Fixes #N` in the PR body to auto-close the issue on merge.
-- **ALWAYS** name branches `<type>/<issue#>-<slug>`.
-- **NEVER** close an issue before its PR is merged (and deployed, if it touches prod state).
-- **ALWAYS** assign type + priority + size labels during triage.
-- **ALWAYS** link dev-core artifacts (frame/spec/plan) in the PR body's Lifecycle table when they exist.
-- **PREFER** one issue per PR; list multiple `Fixes #N` only when genuinely coupled.
+Review inactive issues with the maintainer. Record the decision before closing. Link relevant historical evidence when available.

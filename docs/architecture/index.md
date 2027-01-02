@@ -1,10 +1,10 @@
 # Architecture
 
-> High-level system design for omf-therapie. For ADRs see `docs/architecture/adr/`. For deeper context, `memory-bank/architecture.md` is the canonical narrative.
+> See [ADR-001](adr/001-domain-as-primary-axis-of-decomposition.mdx) and the [historical decision map](../archive/README.md).
 
 ## Overview
 
-OMF Therapie is a **single-app Astro 5 website** (not a monorepo) for a one-person therapy practice. It is statically generated (SSG) by default, with **SSR API routes** (`src/pages/api/**`) hosted on Netlify for booking, auth, payments, and email. React is hydrated client-side only where interactivity is required (Astro Islands Architecture).
+OMF Therapie is a **single-app Astro website** (not a monorepo) for a one-person therapy practice. It is statically generated (SSG) by default, with **SSR API routes** (`src/pages/api/**`) hosted on Netlify for booking, auth, payments, and email. React is hydrated client-side only where interactivity is required (Astro Islands Architecture).
 
 The system is **decomposed by domain, not by layer** (ADR-001): every business capability — appointment, payment, calendar, email, auth, patient/admin, blog, contact — lands as one slice composed of a `lib/*` module + `types/*` + `pages/api/*` endpoint + `components/*`. Cross-cutting concerns (auth, rate-limit, secure-links, analytics) live as infrastructure-shaped libs that domains import rather than re-implement.
 
@@ -37,7 +37,7 @@ The system is **decomposed by domain, not by layer** (ADR-001): every business c
 | email | `resend.ts`, `emails/*` | (composed into other endpoints) | Resend (prod) / Mailpit (dev) |
 | patient / admin | `authz.ts` | `api/admin/patients.ts` | Admin-only operations |
 | blog | (Content Collections) | `blog/[slug].astro`, `blog/index.astro` | Static pre-rendered |
-| contact | (EmailJS, client-side) | `api/contact.ts` | No backend persistence |
+| contact | `useContactForm.ts` → server validation → `resend.ts` | `api/contact.ts` | No backend persistence |
 | services | (static) | `services/*.astro` | Marketing pages |
 
 **Infrastructure domains** (must stay concern-shaped, free of business logic):
@@ -58,26 +58,33 @@ Patient → /rendez-vous/ (Astro SSG wizard)
        → PostgreSQL + email (admin notif)
        → Admin acts at /mes-rdvs/        (BetterAuth session)
        → PATCH /api/appointments/[id]/   (confirm | decline | reschedule | cancel | reschedule_paid)
-       → If video: Stripe Payment Link → patient pays → /api/stripe-webhook → status=payment_received
-       → If avoir applied: consume_credits RPC (FIFO) → status=payment_received (no Stripe)
+       → Cabinet → règlement sur place
+       → Vidéo déjà réglée → reschedule_paid sans refacturation
+       → Vidéo à régler → déduire les avoirs consommés en FIFO
+          → solde nul → payment_received sans lien Stripe
+          → solde positif → payment_pending → webhook Stripe → payment_received
 ```
+
+Exemple de report en vidéo sur 65 € dont 20 € couverts par un avoir. Seuls 45 € restent dus. Vérifier tout ancien lien avant relance. La correction du solde ne désactive pas automatiquement les liens existants (issue #209).
+
+## Continuité du service
+
+- `src/config/booking.config.ts` pilote la pause des nouvelles demandes côté page et API. Vérifier ensemble les deux surfaces et préserver les liens patients existants.
+- Pour les courriels, préserver les fils et les en-têtes In-Reply-To et References de `src/lib/resend.ts`. Vérifier la réconciliation des confirmations avant de renvoyer un message.
+- Le blog s’appuie sur les collections Astro. Conserver les URL, ancres et redirections existantes. La navigation V2 est rendue par `src/components/layout/Navbar.astro`.
 
 ## Deployment
 
 - **Platform:** Netlify (auto-deploy from `main`)
 - **Build:** `npm run build` → `dist/`
-- **CI gate** (`.github/workflows/ci.yml`): `lint → test → build → diff HTML` and `typecheck` blocking
-- **Node:** 22.23.2 (root `.nvmrc`, resolved natively by Netlify)
-- **Branch protection:** require `CI / build` after first run on `main`
-
-See `docs/guides/deployment.md` for prod setup and `docs/INFRA.md` for infra env vars.
+Follow [PR checks](../contributing.md) and the [deployment guide](../guides/deployment.md). Node follows [.nvmrc](../../.nvmrc).
 
 ## Key decisions
 
-See `docs/architecture/adr/` and `memory-bank/decisions.md`. Highlights:
+See `docs/architecture/adr/` and [historical ADRs](../archive/README.md). Highlights:
 
 - **ADR-001:** Domain is the primary axis of decomposition (not layer, not adapter).
-- **ADR-013:** `trailingSlash: 'always'` — every client-side URL ends with `/`.
+- **ADR-013:** client URLs end with `/` even when Astro accepts both forms.
 - **ADR-014:** Stripe only for `appointment_mode = 'video'`.
 - **ADR-015:** Internal avoirs (credits) instead of Stripe refunds.
 - **ADR-016:** historical CI decision; current workflow also blocks on typecheck and the HTML regression gate.

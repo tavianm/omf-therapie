@@ -2,7 +2,8 @@
 
 ## Strategy
 
-- Vitest covers unit and integration-level server and domain behavior in `tests/unit/`.
+- Vitest covers unit tests in `tests/unit/` and PostgreSQL integration in `tests/integration/`.
+- `npm run test:integration` skips suites when PostgreSQL is unreachable.
 - Playwright covers key browser flows in `e2e/`.
 - Pa11y audits accessibility; UI changes require the audit.
 
@@ -26,7 +27,7 @@
 
 - Use the Linux Node runtime declared by `.nvmrc` for every Node/npm command. The reliable one-shot form is `~/.local/share/fnm/fnm exec --using="$(cat .nvmrc)" <command>`.
 - Never use a Windows `node` or `npm` resolved through `/mnt/<drive>/...` from WSL. On a UNC worktree it can fall back to `C:\Windows`, break relative scripts, and leave a partial `node_modules` installation.
-- In a new worktree, run `tools/worktree-setup.sh` once through `fnm`. Do not overlap `npm install` or `npm ci` processes; if an install is interrupted, repair the dependency tree before validation.
+- Follow [local setup](../../docs/LOCAL_DEV.md) before starting a new worktree. Avoid overlapping dependency installs. Repair interrupted installs before validation.
 - Run quality gates sequentially, never concurrently. Check `free -h` before increasing a Node heap limit.
 - Run Vitest with one worker and no file/test parallelism:
 
@@ -55,14 +56,8 @@
 ## Browser QA
 
 - Entry: `http://localhost:4321` after `npm run dev`.
-- For scripted browser automation from WSL (browser-use plugin workaround), see `aidd_docs/memory/browser-automation.md`.
+- For local browser checks under WSL, see `aidd_docs/memory/browser-automation.md`.
 - State: local Docker services and the documented Google Calendar and Stripe mocks support deterministic development.
 
-- Subagents and other parallel contexts (implement/fix/review agents) must run only
-  targeted test files with `--maxWorkers=1` — never the full suite, `npm run build`,
-  or `npm run audit:*` while another process may be running. On 2026-08-28 four
-  parallel agents each ran `npm run test` (default worker pool) and crashed the WSL
-  VM mid-task.
-- For local full-suite runs prefer `npm run test:low` (added in PR #127): same suite
-  as `npm run test`, chained with `pretest`, capped to one worker with no file
-  parallelism.
+- Parallel agents run targeted Vitest files with `--maxWorkers=1`. The lead runs full suites, builds and audits sequentially to avoid WSL memory exhaustion.
+- Prefer `npm run test:low` locally. It generates build environment metadata before the unit suite, limits workers to one and disables file parallelism.

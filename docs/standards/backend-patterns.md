@@ -20,9 +20,7 @@ export const PATCH: APIRoute = async ({ request, params }) => { /* ... */ };
 
 - **No ORM** (stack.yml: `orm: none`). Raw SQL via `@supabase/supabase-js` (PostgREST) or `pg`.
 - Client: `src/lib/supabase.ts` — exports the singleton; import it, don't instantiate per-request.
-- Migrations: `supabase/migrations/*.sql`, sequenced (`001_init.sql` → `008_credits.sql`).
-- **`db:reset` only replays `001_init.sql`** — migrations 002–008 must be applied manually after.
-- Money: stored ×100 (centimes) as integers. Convert on read/write.
+- Apply [versioned migrations](../guides/deployment.md) in order. Follow [local recovery](../LOCAL_DEV.md) for Docker.
 
 ## Auth & authorization
 
@@ -67,13 +65,13 @@ Re-implementing any of these inside a business domain is the **layer-pollution a
 
 - All env access via `import.meta.env.*` (Astro convention), typed in `src/types/env.d.ts` if present.
 - Server-only vars (Supabase service role, Stripe secret, Resend key) must **never** be prefixed `PUBLIC_` — they'd ship to the client.
-- Mocks: `STRIPE_SECRET_KEY=sk_test_placeholder` → Stripe mock; `GOOGLE_CALENDAR_MOCK=true` → fictional in-person slots on Wednesdays and Thursdays.
+- Follow the [local simulation prerequisites](../LOCAL_DEV.md) for Stripe and Google Calendar.
 
 ## AI Quick Reference
 
 - **ALWAYS** verify the session in `src/pages/api/admin/**` via `auth.api.getSession()` + `isAdminSession()`.
 - **ALWAYS** use the singleton `supabase` client from `src/lib/supabase.ts` — never instantiate per-request.
-- **ALWAYS** apply migrations manually after `npm run db:reset` (only `001_init.sql` is replayed).
+- Check the target and migration history before any database operation.
 - **NEVER** re-implement `isAdminSession`, `checkRateLimit`, `createSecureLinkToken` — import from canonical libs.
 - **NEVER** ship secrets: server-only env vars must not be prefixed `PUBLIC_`.
 - **NEVER** issue a real Stripe refund — emit an internal avoir instead.

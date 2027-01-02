@@ -20,6 +20,9 @@
 
 ## Key features
 
+- In-person consultations take place on Wednesdays and Thursdays in Castelnau-le-Lez.
+- Video consultations take place on Mondays, Tuesdays and Fridays, subject to availability.
+- Appointment requests require practitioner confirmation.
 - Static, French-language service and blog pages.
 - Appointment booking, availability, notifications, payment, and patient action links.
 - Protected, single-practitioner administration of appointments, manual slots, and credits.

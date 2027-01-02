@@ -8,7 +8,7 @@
 |------|----------|--------|---------|
 | Astro page | `src/pages/` | kebab-case `.astro` | `rendez-vous.astro` |
 | Astro component | `src/components/{domain}/` | PascalCase `.astro` | `home/HeroSection.astro` |
-| React island | `src/components/islands/` | PascalCase `.tsx` | `Navbar.tsx` |
+| React island | `src/components/islands/` | PascalCase `.tsx` | `BlogClientWrapper.tsx` |
 | React component | `src/components/{domain}/` | PascalCase `.tsx` | `admin/AppointmentCard.tsx` |
 | Hook | `src/hooks/` | camelCase, `use` prefix | `useContactForm.ts` |
 | Layout | `src/layouts/` | PascalCase `.astro` | `ServiceLayout.astro` |
@@ -52,7 +52,7 @@ export default function Component({ title, onSubmit }: ComponentProps) {
 
 | Directive | Use when |
 |-----------|----------|
-| `client:load` | Above-fold, hydrate immediately (Navbar, contact form) |
+| `client:load` | Above-fold, hydrate immediately (BookingWizard, ContactForm) |
 | `client:idle` | Below-fold — **preferred default** |
 | `client:visible` | Lazy on viewport entry — **avoid with `useMotionVariants`** (visible snap on mobile) |
 

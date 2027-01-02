@@ -4,6 +4,10 @@
 
 Le lot 3 commence sur [38e3af1](https://github.com/tavianm/omf-therapie/commit/38e3af1e73f8fdd6430c64299d13bae1441f9811), après les correctifs V1 des PR #204 à #206. La branche de travail est `codex/v2-reference-cabinet`. La conversion visuelle de l’accueil relève du lot 4.
 
+Pour actualiser les informations du cabinet, suivre la [décision du 2 janvier 2027](README.md#2-janvier-2027--base-de-travail-de-la-v2) sur la branche de référence.
+
+Pour reproduire le développement du lot, suivre [le guide local](../../../../docs/LOCAL_DEV.md). Voir [les vérifications de consolidation](../../2027_01/2027_01_02_consolidation-documentaire/README.md) pour le test sur base vierge et les limites de validation.
+
 ## Informations à maintenir
 
 - `src/config/cabinet.ts` définit le Cabinet EnCorps, Castel Med Park, 1 allée des Meulières, 34170 Castelnau-le-Lez. Présentiel les mercredis et jeudis sur rendez-vous. Les textes locaux et les noms de villes cités dans les articles restent éditoriaux.

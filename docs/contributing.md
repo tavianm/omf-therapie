@@ -2,32 +2,29 @@
 
 > How to work on omf-therapie: local setup, branch flow, commit conventions, and the gates a PR must pass before merge.
 
-## Local setup
+## Working on V2
 
-1. Install Node 22.23.2 (see `.nvmrc`) and run `npm install`.
-2. Copy `.env.example` / `.env.local.example` and fill in values — see `docs/LOCAL_DEV.md` and `docs/standards/configuration.md`.
-3. Start local services: `npm run db:start` (Postgres + Mailpit).
-4. Run the dev server: `npm run dev` (http://localhost:4321).
+Follow the [development workflow](processes/dev-process.md) and [local setup](LOCAL_DEV.md). Protect local changes before changing worktrees. Never copy production credentials into a development environment.
 
-## Branch & PR flow
+## Checks before a PR
 
-1. Branch from `main`: `feat/<issue>-<slug>` (e.g. `feat/63-admin-annulation-avoir-credit-rdv`).
-2. Open a PR against `main` linking the issue.
-3. CI (`.github/workflows/ci.yml`) runs **lint → test → build → diff HTML** and `typecheck`; all are blocking.
-4. Merge to `main` deploys to Netlify automatically.
+The [workflow](../.github/workflows/ci.yml) defines blocking CI. Check the dependency audit and google-auth-library deduplication, lint, unit tests, real PostgreSQL integration, build, HTML comparison, HTML gate failure cases and the separate typecheck job.
 
-Worktrees for parallel work live under `.claude/worktrees/` (gitignored, never committed); bootstrap one with `tools/worktree-setup.sh`, clean up with `tools/worktree-teardown.sh`.
-
-## Gates before opening a PR
+Under WSL, use the Node runtime in [.nvmrc](../.nvmrc). With local PostgreSQL running, run one command at a time and stop on failure.
 
 ```bash
-npm run lint         # eslint
-npm run test         # vitest run — add/adjust unit tests for behaviour changes
-npm run build        # production build must pass
-npm run typecheck    # blocking CI gate
+npm run test:low
+npm run test:integration
+npm run lint
+npm run typecheck
+npm run build
+npm run diff:html-170
+npm run test:html-diff-170
 ```
 
-**UI/visual changes additionally require `npm run audit:a11y`** (Pa11y, WCAG 2.1 AA) with the dev server running — accessibility is a hard requirement, not a nice-to-have. Manual keyboard/screen-reader spot-checks for new interactive components: see `docs/standards/frontend-patterns.md`.
+An unavailable database can skip the integration suite. Record actual results, including skips. CI uses `npm run test` for the unit step. Never run multiple full suites or builds concurrently in WSL.
+
+For UI changes start the dev server and run `npm run audit:a11y` before the PR. Verify keyboard interaction, focus and WCAG 2.1 AA. Run affected Playwright scenarios. Report the results in the PR and link the decision record. See [review standards](standards/code-review.md).
 
 ## Commit conventions
 
@@ -39,13 +36,13 @@ npm run typecheck    # blocking CI gate
 
 | What | Language |
 |------|----------|
-| Code, types, comments, docs | English |
+| Code, types, comments | English |
 | User-facing text (UI labels, error messages, emails) | **French** |
 | Commit messages | French, present tense |
 
 ## Code standards
 
-Read before touching an area — the map lives in `AGENTS.md` ("Before editing sensitive areas"):
+Read the relevant standards before editing:
 
 - `docs/standards/backend-patterns.md` — API routes and server modules
 - `docs/standards/frontend-patterns.md` — Astro/React components, islands hydration

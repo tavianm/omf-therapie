@@ -24,44 +24,9 @@ fetch(`/api/appointments/${id}/`, { ... })        // ✅
 
 **Fix:** both origins are in `trustedOrigins` (`src/lib/auth.server.ts`). Set `BETTER_AUTH_URL=http://localhost:4321` in `.env`.
 
-### Database won't start
+### Local services
 
-```bash
-docker compose logs postgres
-# If SQL error on startup: drop volume and recreate
-docker compose down -v && docker compose up -d
-```
-
-### `auth.handler()` returns 500
-
-Verify `DATABASE_URL` in `.env` points to `localhost:5432` and Docker is running:
-```bash
-docker compose ps   # postgres must be "healthy"
-```
-
-### Emails not arriving
-
-Open **Mailpit** at `http://localhost:8025`. Verify `SMTP_HOST=localhost` and `SMTP_PORT=1025` in `.env`.
-
-### RDV slots empty
-
-Verify `GOOGLE_CALENDAR_MOCK=true` in `.env`. Mock mode generates in-person slots on **Wednesdays and Thursdays** and video slots on **Mondays, Tuesdays and Fridays**.
-
-### Stripe payments not working
-
-With `STRIPE_SECRET_KEY=sk_test_placeholder`, **Stripe mock mode** is active — payment links are fictional, no real API calls. To test the real flow, get test keys at [dashboard.stripe.com/test/apikeys](https://dashboard.stripe.com/test/apikeys).
-
-### `db:reset` didn't apply later migrations
-
-`npm run db:reset` only replays `001_init.sql`. Migrations `002`–`008` (including `008_credits.sql` for the avoir system) must be applied manually:
-```bash
-docker compose exec postgres psql -U postgres -d omf_therapie -f /path/to/migrations/008_credits.sql
-```
-Or apply each in order after reset.
-
-### Avoirs / credits flow broken locally
-
-The credits system (`008_credits.sql`) must be applied. After `db:reset`, manually apply `002` through `008`. Symptoms: `consume_credits` RPC not found, `credits` table missing, `credit_applied` column absent.
+Use the [local runbook](../LOCAL_DEV.md) for a failed startup, missing migrations, SMTP, availability or simulated Stripe. Inspect logs before attempting recovery. Never erase a volume to diagnose an error. For an auth 500, verify PostgreSQL health, the local origin and the Better Auth tables. A mock payment returning 403 requires checking loopback, development mode, calendar simulation and the private callback token.
 
 ## CI
 
@@ -71,11 +36,7 @@ The credits system (`008_credits.sql`) must be applied. After `db:reset`, manual
 
 ### `.nvmrc` or `.github/workflows/ci.yml` missing locally
 
-Your local `main` is behind `origin/main`. Run `git pull` / rebase. These files exist on `origin/main` (merged in PR #85).
-
-### CI build job fails on `npm install`
-
-Likely `package-lock.json` desync. Reconcile with `npm install` (don't delete the lockfile). PR #66 reconciled a prior desync.
+Check `git status -sb` and `git worktree list` before assuming drift. Preserve local V2 work. Compare with main only when needed. For install failures, verify the pinned Node runtime and reproduce with `npm ci` in a clean worktree.
 
 ## Build
 
@@ -106,14 +67,4 @@ to Stripe when it cannot persist this identifier, so Stripe can retry safely.
 
 ### Google Calendar sync broken (prod)
 
-Likely OAuth token expired. The `CalendarAuthAlert` email notifies when auth fails. Re-authorize via `/mes-rdvs/` → Google Calendar reconnect flow (`api/admin/google-oauth/`).
-
-## AI Quick Reference
-
-- **ALWAYS** check for missing trailing `/` first when debugging `Unexpected token '<'` errors.
-- **ALWAYS** apply migrations 002–008 manually after `npm run db:reset` (only `001_init.sql` is replayed).
-- **NEVER** delete `package-lock.json` to fix install errors — run `npm install` to reconcile.
-- **ALWAYS** check `GOOGLE_CALENDAR_MOCK` value when slots behave unexpectedly (mock = in-person on Wednesdays and Thursdays, video on Mondays, Tuesdays and Fridays).
-- **ALWAYS** suspect local `main` drift when CI/nvmrc files are missing locally (run `git pull`).
-- **NEVER** reintroduce `react-router-dom` or `react-helmet-async` — they're legacy, aliased to `/dev/null`.
-- **PREFER** `client:idle` over `client:load` for below-fold framer-motion sections (avoids hydration race).
+Check [the persisted OAuth connection](../INFRA.md) and reconnect through the authenticated administration flow if revoked.

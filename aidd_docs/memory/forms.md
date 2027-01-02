@@ -3,7 +3,7 @@
 ## Approach
 
 - React islands manage interactive form state with hooks; the booking wizard delegates server validation to the appointment API.
-- The contact form uses EmailJS; booking uses server-side integrations.
+- The contact form submits to `/api/contact/` and sends email through the server-side Resend integration.
 
 ## Conventions
 

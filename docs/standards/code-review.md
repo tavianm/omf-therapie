@@ -4,12 +4,8 @@
 
 ## Self-check before requesting review
 
-- [ ] `npm run lint` passes
-- [ ] `npm run test` passes (Vitest)
-- [ ] `npm run build` passes
-- [ ] `npm run typecheck` passes (blocking CI gate)
-- [ ] **UI/visual change:** `npm run audit:a11y` passes (WCAG 2.1 AA)
-- [ ] **E2E-relevant change:** relevant Playwright specs pass locally
+- [ ] All applicable [PR checks](../contributing.md) completed, including PostgreSQL, HTML regression and typecheck. Explain any skip.
+- [ ] Evidence attached for browser flows and WCAG checks on UI changes.
 
 ## Review checklist
 
@@ -75,13 +71,10 @@
 | framer-motion for continuous animation | Use `animate-spin`; framer-motion continuous anims are heavy |
 | Stale `confirmed` for paid video RDV | Should be `payment_received` |
 
-## Artifact lifecycle (dev-core workflow)
+## Delivery evidence
 
-If the PR follows the dev-core `/frame → /spec → /plan → /implement` flow:
-
-- [ ] Frame, spec, plan artifacts exist in `artifacts/{frames,specs,plans}/` and are marked approved.
-- [ ] PR description links the issue and lists verification results (lint/typecheck/test/build status).
-- [ ] Issue closed via "Fixes #N" in the PR body.
+- [ ] Link the issue, relevant AIDD decisions and all applicable checks.
+- [ ] Follow the [closure policy](../processes/issue-management.md) if verification depends on deployment.
 
 ## AI Quick Reference
 

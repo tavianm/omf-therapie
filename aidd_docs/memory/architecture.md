@@ -19,6 +19,9 @@ flowchart LR
 
 ## Key decisions
 
+- Centralize practice information and pricing in `src/config/cabinet.ts` and `src/config/pricing.ts`.
+- Preserve historical appointment amounts and perform monetary calculations in cents.
+- Keep public content, existing URLs, patient links and redirects compatible throughout the redesign.
 - Use Astro islands to keep marketing pages fast and ship JavaScript only for interaction.
 - Stripe is limited to video appointments; in-person sessions are paid on site.
 - Paid video cancellations create internal credits instead of Stripe refunds; a credit and a Stripe payment share the `payment_received` state.

@@ -4,7 +4,6 @@
 flowchart LR
   Human([Human])
   Codex[Codex desktop]
-  Zai[Z.ai desktop app]
   App[OMF Therapie]
   GitHub[GitHub · vcs.md]
   Netlify[Netlify · deployment.md]
@@ -16,7 +15,6 @@ flowchart LR
   Mailpit[Mailpit]
 
   Human -- desktop --> Codex
-  Human -- desktop --> Zai
   Codex -- cli --> GitHub
   App -- http --> Supabase
   App -- http --> Stripe

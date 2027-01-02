@@ -16,14 +16,7 @@ const key  = process.env.STRIPE_SECRET_KEY;     // ❌ in src/** — undefined i
 
 ### Required variables
 
-Full list lives in `.env.example` (shared) and `.env.local.example` (machine-local overrides): `DATABASE_URL`, `SUPABASE_*`, `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `STRIPE_*` (secret/publishable/webhook-secret/success-url), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `SMTP_HOST`/`SMTP_PORT` (dev: Mailpit), `GOOGLE_CALENDAR_*` / `GOOGLE_OAUTH_*`, `SITE_URL`. See `docs/LOCAL_DEV.md` for local setup and `docs/INFRA.md` for production.
-
-### Mocks when placeholders are set
-
-The codebase degrades gracefully when secrets are placeholders — do not remove these guards:
-
-- `STRIPE_SECRET_KEY=sk_test_placeholder` → Stripe mock (no real API calls).
-- `GOOGLE_CALENDAR_MOCK=true` → fictional in-person slots on Wednesdays and Thursdays and video slots on Mondays, Tuesdays and Fridays.
+Use [INFRA](../INFRA.md) for remote contexts and [LOCAL_DEV](../LOCAL_DEV.md) for isolated development. A Stripe placeholder alone does not enable simulated payments. Never put the mock token on Netlify.
 
 ## Environment variables — Netlify functions side
 
@@ -35,18 +28,7 @@ The codebase degrades gracefully when secrets are placeholders — do not remove
 
 - `.env` and `.env.local` are gitignored — never commit them, never paste real values into docs or issues.
 - Templates (`.env.example`, `.env.local.example`) are committed and must stay in sync when a variable is added.
-- Production secrets are set with `netlify env:set` (see `docs/INFRA.md`), never through the UI alone (auditability).
-
-## Local services (Docker)
-
-```bash
-npm run db:start   # Postgres + Mailpit
-npm run db:reset   # ⚠️ destructive — drops schema, replays ONLY 001_init.sql
-npm run db:stop
-```
-
-- `db:reset` is destructive **and incomplete**: after a reset, apply migrations `002`→`014` manually, in order, from `supabase/migrations/`.
-- Mailpit UI (dev email capture) runs on port 8025; SMTP on 1025 via `SMTP_HOST`/`SMTP_PORT`.
+- Scope remote secrets per environment in Netlify. Never expose them to the client.
 
 ## Database migrations
 
@@ -56,6 +38,6 @@ npm run db:stop
 
 ## Build & deploy configuration
 
-- Deploy target is Netlify (`netlify.toml`); Node v22.23.2 is pinned solely in the root `.nvmrc`, which Netlify resolves natively.
+- Deploy target is Netlify (`netlify.toml`); Node is pinned solely in the root `.nvmrc`, which Netlify resolves natively.
 - `npm run build` is the only supported production build; CI gates on it (`.github/workflows/ci.yml`).
 - SPA legacy aliases (`/Tarifs`, `/Services`, …) are redirected in `netlify.toml` — don't recreate those routes.

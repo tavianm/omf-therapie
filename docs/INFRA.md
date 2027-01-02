@@ -20,10 +20,10 @@ Les variables qui diffèrent entre les deux contextes (`SUPABASE_DATABASE_URL`, 
 ## Ordre de mise en place recommandé
 
 ```
-1. Supabase prod    → créer projet + exécuter migration SQL
-2. Supabase staging → créer projet + exécuter migration SQL
+1. Préproduction → appliquer et vérifier les migrations
+2. Production → appliquer les migrations compatibles validées
 3. Resend           → vérifier domaine DNS (peut prendre 24-48h)
-4. Google           → compte de service + partage calendrier
+4. Google           → client OAuth et agenda dédié par environnement
 5. Stripe           → activer compte prod + configurer webhook prod
                       activer compte test + configurer webhook staging
 6. Netlify          → ajouter toutes les env vars par contexte + déployer
@@ -34,17 +34,7 @@ Les variables qui diffèrent entre les deux contextes (`SUPABASE_DATABASE_URL`, 
 
 ## 1. Supabase (base de données)
 
-Créer un projet Supabase (région **EU West** pour conformité RGPD) puis exécuter la migration dans l'éditeur SQL :
-
-```sql
--- Exécuter dans Supabase → SQL Editor
-supabase/migrations/001_init.sql
-```
-
-Cela crée :
-- Table `appointments` avec trigger `updated_at` et contrainte `scheduled_end` calculée
-- Tables BetterAuth : `user`, `session`, `account`, `verification`
-- Politiques RLS
+Pour chaque environnement, utiliser son propre projet et suivre la [procédure de migration](guides/deployment.md). Le schéma initial seul ne suffit pas. Ne jamais charger les stubs locaux sur un projet distant.
 
 **Variables à récupérer** dans *Settings → API* (ou *Settings → API Keys*) — à faire **pour chaque projet** (prod + staging) :
 
@@ -94,29 +84,7 @@ Générer un secret robuste :
 openssl rand -base64 32   # → BETTER_AUTH_SECRET
 ```
 
-**Créer le compte admin** (une seule fois par environnement, après le déploiement) :
-
-```bash
-# Production
-BETTER_AUTH_URL=https://omf-therapie.fr \
-DATABASE_URL=<DATABASE_URL_PROD> \
-ADMIN_EMAIL=contact@omf-therapie.fr \
-ADMIN_PASSWORD=<MotDePasse16chars!> \
-ADMIN_NAME="Oriane Montabonnet" \
-npx tsx scripts/seed-admin.ts
-
-# Staging
-BETTER_AUTH_URL=https://staging--omf-therapie.netlify.app \
-DATABASE_URL=<DATABASE_URL_STAGING> \
-ADMIN_EMAIL=contact@omf-therapie.fr \
-ADMIN_PASSWORD=<MotDePasse16chars!> \
-ADMIN_NAME="Oriane Montabonnet" \
-npx tsx scripts/seed-admin.ts
-```
-
-> ⚠️ Un hook anti-inscription bloque toute création de compte supplémentaire après le premier.  
-> Le mot de passe doit faire **16 caractères minimum** (majuscules + minuscules + chiffres + symboles).  
-> Remplacer `staging--omf-therapie.netlify.app` par l'URL réelle du branch deploy Netlify.
+Créer le compte une seule fois après déploiement. Vérifier la cible, la table des comptes vide et les autorisations. Dans un environnement isolé sans fichier local chargé, fournir le BETTER_AUTH_URL du site et les variables ADMIN_EMAIL, ADMIN_NAME et ADMIN_PASSWORD par un gestionnaire de secrets. Exécuter `node scripts/seed-admin.ts`. Le script appelle le serveur HTTP. Vérifier la connexion et retirer les variables de création.
 
 ---
 
@@ -127,7 +95,7 @@ npx tsx scripts/seed-admin.ts
 3. Dans *Developers → Webhooks*, ajouter un endpoint :
 
    ```
-   URL      : https://omf-therapie.fr/api/stripe-webhook
+   URL      : https://omf-therapie.fr/api/stripe-webhook/
    Événements : checkout.session.completed
                 payment_intent.succeeded
    ```
@@ -159,32 +127,12 @@ npx tsx scripts/seed-admin.ts
 
 ## 5. Google Calendar (disponibilités)
 
-### Créer le compte de service
+En local, utiliser [les créneaux simulés](LOCAL_DEV.md). Sur Netlify, activer les API nécessaires au calendrier et créer un client OAuth Web par environnement. Déclarer exactement l’URI de retour de l’application auprès de Google. Isoler l’agenda de test et les données de production.
 
-1. Ouvrir [Google Cloud Console](https://console.cloud.google.com) → créer un projet
-2. Activer l'API **Google Calendar**
-3. *IAM & Admin → Service Accounts → Create Service Account*
-4. Télécharger la clé JSON du compte de service
-
-Extraire depuis le JSON :
-
-| Variable | Champ JSON |
-|----------|-----------|
-| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | `client_email` |
-| `GOOGLE_PRIVATE_KEY` | `private_key` (clé PEM complète, conserver les `\n` littéraux) |
-
-### Partager le calendrier
-
-1. Ouvrir Google Calendar → *Paramètres du calendrier* de la thérapeute
-2. *Partager avec des personnes* → saisir l'email du compte de service
-3. Attribuer le droit **"Apporter des modifications aux événements"**
-4. Copier l'**ID du calendrier** (format `xxx@group.calendar.google.com` ou `primary`)
-
-| Variable | Description |
-|----------|-------------|
-| `GOOGLE_CALENDAR_ID` | ID du calendrier partagé |
-
----
+1. Définir les paramètres OAuth ci-dessous avant déploiement. Désactiver la simulation.
+2. En session administrateur, ouvrir `/api/admin/google-oauth/` et consentir avec le compte qui gère l’agenda visé. Le retour passe par `/api/admin/google-oauth/callback/` avec vérification de l’état CSRF.
+3. Vérifier `/api/admin/google-oauth/status/` et les disponibilités. Le client de [Google Calendar](../src/lib/google-calendar.ts) relit les jetons persistés en base. En cas de révocation, reconnecter le compte via l’administration. Une clé de compte de service ou GOOGLE_OAUTH_REFRESH_TOKEN ne remplace pas ce flux.
+4. Si l’autorisation échoue, contrôler l’origine, l’URI enregistrée, le compte et ses droits sur l’agenda. Ne jamais consigner les jetons dans un ticket.
 
 ## 6. Netlify (hébergement + cron)
 
@@ -207,9 +155,10 @@ Ajouter dans *Site settings → Environment variables*. Pour les variables qui d
 | `STRIPE_SUCCESS_URL` | `https://omf-therapie.fr/rdv/merci` | URL staging `/rdv/merci` | Par contexte |
 | `RESEND_API_KEY` | `re_…` | `re_…` (même clé possible) | Tous contextes |
 | `RESEND_FROM_EMAIL` | `OMF Thérapie <contact@omf-therapie.fr>` | idem | Tous contextes |
-| `GOOGLE_SERVICE_ACCOUNT_EMAIL` | Email compte de service | idem | Tous contextes |
-| `GOOGLE_PRIVATE_KEY` | Clé privée PEM | idem | Tous contextes |
-| `GOOGLE_CALENDAR_ID` | ID calendrier prod | ID calendrier staging (optionnel) | Par contexte |
+| `GOOGLE_OAUTH_CLIENT_ID` | Client Web prod | Client Web de test | Par contexte |
+| `GOOGLE_OAUTH_CLIENT_SECRET` | Secret serveur | Secret distinct | Par contexte |
+| `GOOGLE_OAUTH_REDIRECT_URI` | Retour HTTPS prod | Retour HTTPS de test | Par contexte |
+| `GOOGLE_CALENDAR_ID` | ID calendrier prod | ID calendrier de test | Par contexte |
 
 ### Variables optionnelles (invitations à noter)
 
@@ -228,7 +177,7 @@ La fonction `netlify/functions/send-reminders.ts` se déclenche **automatiquemen
 ```
 Build command  : npm run build
 Publish dir    : dist
-Node version   : 22.23.2 (root .nvmrc; no NODE_VERSION override)
+Node version   : définie dans .nvmrc
 ```
 
 ---
@@ -362,7 +311,7 @@ l'instrumentation est cassée (DSN mauvais, CSP bloquante, SDK non chargé) —
 
 | Fichier | Rôle |
 |---------|------|
-| `supabase/migrations/001_init.sql` | Schéma complet de la base de données |
+| `supabase/migrations/` | Historique ordonné du schéma |
 | `scripts/seed-admin.ts` | Création du compte thérapeute |
 | `.env.example` | Toutes les variables avec documentation inline |
 | `netlify.toml` | Configuration build + headers sécurité + redirects |

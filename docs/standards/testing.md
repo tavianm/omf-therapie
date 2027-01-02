@@ -1,28 +1,8 @@
 # Testing
 
-> Test conventions for omf-therapie. Three layers: unit (Vitest), e2e (Playwright), accessibility audits (pa11y/Lighthouse).
+Unit and PostgreSQL integration tests use separate Vitest configurations. [Integration tests](../../tests/integration/) create disposable databases on the server selected by TEST_DATABASE_URL. Use local PostgreSQL with database creation rights. If unreachable, the suite can skip. Confirm tests executed and never share raw connection logs.
 
-## Current state
-
-| Layer | Tool | Location | Status |
-|-------|------|----------|--------|
-| Unit / integration | Vitest | `tests/unit/**/*.test.ts` | Active (node env) |
-| E2E | Playwright | `e2e/*.spec.ts` | Active |
-| Accessibility | pa11y + Lighthouse | `npm run audit:a11y` | **Required before UI PRs** |
-
-> **Note:** `memory-bank/conventions.md` says "no automated tests" — that's **stale** (Jan 2025). Unit + e2e tests now exist.
-
-## Commands
-
-```bash
-npm run test              # Vitest run (tests/unit/**, node env)
-npm run test:watch        # Vitest watch
-npm run audit:a11y        # pa11y WCAG audit (needs dev server running)
-
-# Playwright (manual, not in package.json scripts)
-npx playwright test --project=chromium
-npx playwright test --headed -g "charge la page du wizard"
-```
+See [PR checks](../contributing.md) for commands, WSL limits, HTML comparisons and accessibility. Run `npm run test:watch` only for focused iteration.
 
 ## Unit tests (Vitest)
 
@@ -75,7 +55,7 @@ describe("isCancellableByTherapist", () => {
 
 ## CI integration
 
-`.github/workflows/ci.yml` runs `npm run test` (Vitest) in the blocking `build` job. Playwright and pa11y are **not** in CI yet — run them locally before merging UI changes.
+The workflow runs both Vitest suites. Playwright and Pa11y are local checks. See [the full checklist](../contributing.md).
 
 ## What to test
 
@@ -83,7 +63,7 @@ describe("isCancellableByTherapist", () => {
 |-------------|----------------|
 | `src/lib/**` business logic | Unit test (pure module if possible) |
 | Appointment status / eligibility | `tests/unit/appointment-eligibility.test.ts` pattern |
-| Credits / avoir math | `tests/unit/credits.test.ts` pattern |
+| Credits / avoir math | unit tests and the PostgreSQL suite in `tests/integration/` |
 | Booking flow / admin UI | Playwright e2e + `npm run audit:a11y` |
 | Visual / a11y change | `npm run audit:a11y` (blocking) |
 | API endpoint | Unit test the handler logic; e2e for the full flow |
@@ -95,5 +75,3 @@ describe("isCancellableByTherapist", () => {
 - **ALWAYS** run `npm run audit:a11y` before merging UI/visual changes (WCAG 2.1 AA is mandatory).
 - **PREFER** `[data-testid]` selectors in Playwright over CSS/text selectors.
 - **NEVER** hit real Supabase/Stripe/Google in unit tests — mock at the module boundary.
-- **NEVER** trust `memory-bank/conventions.md`'s "no automated tests" line — it's stale; tests exist.
-- **ALWAYS** stub `import.meta.env` in `tests/unit/setup.ts` before importing modules under test.
